@@ -926,6 +926,123 @@ body:not(.homemode) .app{zoom:.9}
 .home2 .h2main{margin-top:clamp(28px,4.4vh,56px)!important}
 .home2:has(.h2step) .h2main{margin-top:clamp(28px,4.4vh,56px)!important;gap:clamp(18px,3.6vh,44px)!important}
 .home2 .h2hero:not(.me){min-height:250px!important;padding-top:34px!important;padding-bottom:34px!important}
+/* p61: 1차 개편 */
+.softnote{margin:-4px 0 14px;padding:10px 14px;border-radius:14px;background:#F2F6FF;border:1px solid #DFE8FB;font-size:13.5px;color:#3B4A6B}
+.toptabs{margin:2px 0 18px;flex-wrap:wrap}
+.toptabs button{padding:8px 18px;font-weight:600;color:#3B4A6B}
+.toptabs button.on{color:#fff}
+.nextnote{background:linear-gradient(135deg,#F3F7FF,#E9F0FF);border-color:#D7E3FB;box-shadow:0 6px 18px rgba(103,128,186,.15)}
+.nextnote b{color:#1E3A8A}
+.nextnote p{margin:4px 0 0;color:#475569;font-size:13.5px}
+.nextnote .nn-k{display:block;font-size:12px;font-weight:700;color:#2350C8;letter-spacing:.02em;margin-bottom:2px}
+.nextnote a.btn{text-decoration:none}
+.progrows{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.progrow{display:grid;grid-template-columns:120px minmax(0,1fr) 180px 44px;gap:12px;align-items:center;font-size:13.5px}
+.progrow>span{color:var(--ink2)}
+.progrow a{font-size:13px;text-align:right}
+.pbar{height:8px;border-radius:99px;background:#E8EEF9;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FA2F5,#2350C8)}
+.worklog{list-style:none;margin:10px 0 0;padding:0}
+.worklog li{padding:6px 0;border-bottom:1px solid var(--line2,#EEF2F7);font-size:13.5px}
+.subh{font-size:14px;margin:16px 0 4px;color:var(--ink2)}
+.rdbar{display:flex;flex-direction:column;gap:12px}
+.rdstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rdstat div{padding:10px 14px;border-radius:14px;background:#F4F7FD}
+.rdstat b{display:block;font-size:20px;color:#1E3A8A}
+.rdstat span{font-size:12.5px;color:var(--ink3)}
+.rdfilter{display:flex;gap:8px;flex-wrap:wrap}
+.rdfilter input{flex:1 1 240px;min-width:0;width:auto;padding:9px 14px}
+.rdfilter select{flex:0 1 170px;width:auto;min-width:0}
+.rdlist{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.rdrow{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(103,128,186,.08)}
+.rdhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rdtt{min-width:0;flex:1 1 320px}
+.rdt{font-weight:700;font-size:15px;line-height:1.4}
+.rdside{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rdside select.rs{padding:4px 8px;border-radius:10px;font-size:13px;width:auto}
+.rdside select.rs.ing{background:#FEF3C7;color:#92400E}
+.rdside select.rs.done{background:#E3F6EA;color:#1F7A45}
+.rdbody{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.rdai,.rdme{border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.rdai{background:#F4F7FD}
+.rdai p{margin:4px 0}
+.rdme{background:#FFFBF2;border:1px solid #F4E7C9;display:flex;flex-direction:column}
+.rdme textarea{flex:1;min-height:90px;margin-top:6px;background:#fff}
+.who{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:99px}
+.who.ai{background:#E4EDFF;color:#2350C8}
+.who.me{background:#FDE9C8;color:#8A5300}
+.pvcard textarea#pv_all{min-height:320px;line-height:1.7}
+.pvch{margin-top:14px}
+.pvch label{display:flex;align-items:center;gap:8px;font-weight:700}
+.pvch label .hint{margin:0 0 0 auto;font-weight:400}
+.pvch textarea{margin-top:6px;line-height:1.65}
+.pvsum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pvsum li{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.pvsum em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink3)}
+.pvsum em.on{color:#1F7A45;font-weight:700}
+.prep-step .pv-sum{margin:0;font-size:13.5px}
+@media (max-width:760px){.rdbody{grid-template-columns:1fr}.progrow{grid-template-columns:1fr 44px}.progrow>span,.progrow .pbar{grid-column:1/-1}.rdstat{grid-template-columns:repeat(2,1fr)}}
+/* p62: 읽기 화면 */
+.rdx-top{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.rdx-tt h1{font-size:22px;line-height:1.35;margin:0}
+.rdx-tt .hint{margin:4px 0 0}
+.rdx{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.rdx-doc{min-width:0;background:#E9EEF7;border-radius:18px;padding:10px 12px 18px}
+.rdx-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 10px;position:sticky;top:0;z-index:5;background:#E9EEF7}
+.rdx-bar label.btn{cursor:pointer}
+.rdx-pages{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:320px}
+.rdx-page{position:relative;background:#fff;box-shadow:0 4px 16px rgba(31,42,68,.14);flex:none}
+.rdx-page canvas{position:absolute;inset:0;display:block}
+.rdx-page .pgno{position:absolute;right:-30px;top:4px;font-size:11px;color:#8A97AD}
+.rdx-empty{background:#fff;border-radius:16px;padding:28px;text-align:center;max-width:460px;margin:40px auto}
+.rdx-empty b{display:block;font-size:16px;margin-bottom:6px}
+.rdx-empty label.btn{cursor:pointer;display:inline-block;margin-top:10px}
+.rdx-loading{padding:40px}
+.textLayer{position:absolute;text-align:initial;inset:0;overflow:hidden;line-height:1;opacity:1;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:2}
+.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+.textLayer span.markedContent{top:0;height:0}
+.textLayer ::selection{background:rgba(35,80,200,.28)}
+.textLayer br::selection{background:transparent}
+.textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none}
+.textLayer .endOfContent.active{top:0}
+.annlayer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ann-r{position:absolute;mix-blend-mode:multiply;border-radius:2px}
+.ann-r.k-hl.c-y{background:rgba(255,213,0,.45)}
+.ann-r.k-hl.c-g{background:rgba(52,199,120,.38)}
+.ann-r.k-hl.c-r{background:rgba(255,90,90,.36)}
+.ann-r.k-hl.c-b{background:rgba(70,130,255,.32)}
+.ann-r.k-ul{border-bottom:2px solid #2350C8;background:transparent;mix-blend-mode:normal}
+.ann-r.on{outline:2px solid #2350C8;outline-offset:1px}
+.rdx-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
+.rdx-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rdx-card h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.rdx-card summary{cursor:pointer;font-weight:700;font-size:14px}
+.rdx-card textarea{width:100%}
+.rdx-card select.rs{width:auto;padding:4px 8px;border-radius:10px;font-size:13px}
+select.rs.ing{background:#FEF3C7;color:#92400E}
+select.rs.done{background:#E3F6EA;color:#1F7A45}
+.annlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ann{border:1px solid #E4EAF5;border-radius:12px;padding:8px 10px;background:#FBFCFF}
+.ann.on{border-color:#2350C8;box-shadow:0 0 0 2px rgba(35,80,200,.12)}
+.ann-h{display:flex;align-items:center;gap:6px}
+.ann-h select{width:auto;padding:2px 6px;font-size:12.5px;border-radius:8px}
+.ann-h .hint{margin:0}
+.ann-del{margin-left:auto;font-size:12px;color:#B42318}
+.ann-c{width:12px;height:12px;border-radius:3px;flex:none}
+.ann-c.c-y{background:#FFD500}.ann-c.c-g{background:#34C778}.ann-c.c-r{background:#FF5A5A}.ann-c.c-b{background:#4682FF}
+.ann-c.k-ul{background:none;border-bottom:3px solid #2350C8;border-radius:0;height:9px}
+.ann-c.k-note{background:#C9D6F0}
+.ann blockquote{margin:6px 0;padding:4px 8px;border-left:3px solid #D6DFF0;font-size:13px;color:#334155;cursor:pointer;line-height:1.5}
+.ann textarea{font-size:13px;min-height:44px;margin-top:4px}
+.rdx-tb{position:fixed;z-index:60;display:flex;gap:4px;padding:5px;border-radius:12px;background:#1F2A44;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rdx-tb[hidden]{display:none}
+.rdx-tb button{all:unset;cursor:pointer;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.rdx-tb button:hover{background:rgba(255,255,255,.14)}
+.rdx-tb .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.rdx-tb .sw.c-y{background:#FFD500}.rdx-tb .sw.c-g{background:#34C778}.rdx-tb .sw.c-r{background:#FF5A5A}.rdx-tb .sw.ul{border-bottom:2px solid #9DB8FF;height:8px;border-radius:0}
+.rdopenbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#F2F6FF;font-size:13.5px}
+.hlcount{background:#FFF4D6;color:#8A5300}
+@media (max-width:1100px){.rdx{grid-template-columns:1fr}.rdx-side{position:static;max-height:none}}
 </style>
 </head>
 <body>
@@ -4801,7 +4918,7 @@ function lenSection(){ensure6();if(typeof syncOutline==="function")syncOutline()
   const anySet=D.chapters.some(c=>+c.pages);const tot=totPages();const curAll=D.chapters.reduce((a,c)=>a+chChars(c),0);
   const bar=(cur,goal)=>goal?`<span class="pgbar"><i style="width:${Math.min(100,Math.round(cur/goal*100))}%"></i></span> ${Math.round(cur/goal*100)}%`:"";
   return `<section class="card ws-len" aria-labelledby="len_h">
-   <div class="row" style="justify-content:space-between"><h2 id="len_h" style="margin:0">3. 글 형태 · 분량 설정</h2><span class="hint">여기서 정한 분량대로 AI가 초록과 장을 씁니다 · 1장 = 아래한글 기본(A4·바탕 10pt·줄 간격 160%) 약 ${HWP_CPP.toLocaleString()}자(공백 포함)</span></div>
+   <div class="row" style="justify-content:space-between"><h2 id="len_h" style="margin:0">글 형태 · 분량 설정</h2><span class="hint">여기서 정한 분량대로 AI가 초록과 장을 씁니다 · 1장 = 아래한글 기본(A4·바탕 10pt·줄 간격 160%) 약 ${HWP_CPP.toLocaleString()}자(공백 포함)</span></div>
    <div class="typecards">${DOC_TYPE_LIST.map(t=>`<label class="${t===s.docType?"on":""}"><input type="radio" name="wr_type" value="${t}" ${t===s.docType?"checked":""}><b>${t}</b><small>본문 약 ${TYPE_PAGES[t]||"-"}장 · ${DOC_TYPES[t].cite==="apa"?"본문 괄호 인용":"각주·국문식"}</small></label>`).join("")}</div>
    <table class="pgtable lentable"><thead><tr><th>항목</th><th>희망 분량</th><th>목표</th><th>지금 쓴 분량</th></tr></thead><tbody>
     <tr class="absrow"><td><b>국문초록</b></td><td><span class="unit"><input type="number" min="100" step="50" id="len_ko" value="${L.absKo||""}" aria-label="국문초록 글자 수"><span>자</span></span></td><td class="hint">공백 포함 ${Number(L.absKo||0).toLocaleString()}자</td><td>${ko.toLocaleString()}자 ${bar(ko,+L.absKo)}</td></tr>
@@ -5723,6 +5840,356 @@ function h2Foot(){return `<footer class="h2foot"><div class="h2f-top"><div class
    <section class="h2card" id="h2_proj"><div class="h2head"><h2>내 프로젝트</h2><span class="hint">열기를 누르면 그 프로젝트의 대시보드로 들어갑니다</span></div>${historyTable()}</section></div>
    <input type="file" id="h_restore" hidden><button id="h_backup" hidden></button></div>`;};}
 {const _f=h2Foot;h2Foot=function(){let h=_f();if(G.profile)h=h.replace(/<div><h3>안내<\/h3>[\s\S]*?<\/div>(?=<div><h3>정책)/,"");return h;};}
+/* ===== p61: 11월 24일 피드백 1차 개편 — 연구자 중심 메뉴 구조 =====
+   대시보드 · 자료 수집 및 서가 · 독서 및 선행연구 분석 · 연구 설계 · 나의 관점 · 논문 집필 · 평가 및 수정·보완 · 최종 원고
+   기존 화면(collect·manage·topics·setup·write·evaluate·revise·manuscript·output·history)과 저장 키는 그대로 두고 메뉴·머리말·연결만 바꾼다. */
+MENU9.splice(0,MENU9.length,["dash","대시보드"],["collect","자료 수집 및 서가"],["reading","독서 및 선행연구 분석"],["setup","연구 설계"],["persp","나의 관점"],["write","논문 집필"],["evaluate","평가 및 수정·보완"],["manuscript","최종 원고"]);
+Object.assign(SUBVIEW,{manage:"collect",topics:"reading",classify:"reading",design:"reading",revise:"evaluate",output:"manuscript",refs:"manuscript",export:"manuscript",history:"dash"});
+Object.assign(VIEW_L,{collect:"자료 수집 및 서가",manage:"자료 수집 및 서가",reading:"독서 및 선행연구 분석",topics:"독서 및 선행연구 분석",classify:"독서 및 선행연구 분석",design:"독서 및 선행연구 분석",setup:"연구 설계",persp:"나의 관점",write:"논문 집필",evaluate:"평가 및 수정·보완",revise:"평가 및 수정·보완",manuscript:"최종 원고",output:"최종 원고",history:"히스토리"});
+Object.assign(ICONS,{reading:'<path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3V5z"/><path d="M21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7V5z"/>',
+  persp:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'});
+
+/* 단계: 논문 집필 = 준비·초록·전체 집필·논문 확인 / 최종 원고 안 = 참고문헌·양식 적용·출력 */
+const MS_STAGES=["refs","form","out"];
+stagesFor=function(mode){return mode==="output"?MS_STAGES.slice():["prep","abs","body","final"];};
+{const _g=go;go=function(v){if(v==="export"){WST="form";v="output";}if(v==="refs"){WST="refs";v="output";}
+  if(v==="write"&&MS_STAGES.includes(WST))v="output";if(v==="output"&&!MS_STAGES.includes(WST))WST="out";return _g(v);};}
+
+/* 화면 용어 통일 (입력칸 안의 글은 건드리지 않음) */
+const TERM_FIX=[["자료 수집 및 분석","자료 수집 및 서가"],["연구 설정","연구 설계"],["AI 집필","논문 집필"]];
+const fixStr=t=>{if(typeof t!=="string")return t;TERM_FIX.forEach(([a,b])=>{t=t.split(a).join(b);});return t;};
+function fixTerms(root){if(!root)return;const re=/자료 수집 및 분석|연구 설정|AI 집필/;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("textarea,script,style,[contenteditable],.nofix"))return NodeFilter.FILTER_REJECT;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{n.nodeValue=fixStr(n.nodeValue);});
+  root.querySelectorAll("[title],[placeholder],[aria-label]").forEach(e=>["title","placeholder","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v&&re.test(v))e.setAttribute(a,fixStr(v));}));}
+toast=(f=>function(m,...a){return f(fixStr(m),...a);})(toast);
+render=(f=>function(){f();try{fixTerms($("#view"));fixTerms($("#dlg"));}catch(e){}
+  document.querySelectorAll("#view [data-gov2]").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.gov2);});})(render);
+
+/* ---------- 자료 수집 및 서가 / 독서 및 선행연구 분석: 머리말·탭 ---------- */
+const HUBS={
+  collect:{h:"자료 수집 및 서가",lead:"학술자료를 모으고 서가에서 유형·연도·관련도로 관리합니다. 연구 주제를 정하기 전에도 모을 수 있습니다.",
+    tabs:[["collect","자료 모으기","KCI·드라이브·옵시디언·파일"],["manage","서가 관리","유형·연도·관련도·채택"]]},
+  reading:{h:"독서 및 선행연구 분석",lead:"자료를 직접 읽고 판단을 남깁니다. AI 분석과 연구자 의견은 나눠서 보여 줍니다.",
+    tabs:[["reading","독서 목록","읽기 상태·AI 분석·연구자 의견"],["topics","토픽·방향","토픽 분류·집필 자료 지정"]]}};
+hubHeader=function(v,lead){const g=(v==="reading"||v==="topics")?HUBS.reading:HUBS.collect;const P=papers();
+  const badge={collect:P.length?`${P.length}편`:"",manage:P.length?(P.some(p=>!p.relevance)?`미분류 ${P.filter(p=>!p.relevance).length}`:"분류 완료"):"",
+    reading:P.length?`검토 ${P.filter(p=>rsOf(p)==="검토 완료").length}/${P.length}`:"",
+    topics:(()=>{const n=P.filter(p=>isApproved(p)).length,st=TS().state;return n?(st==="saved"?"저장됨":`승인 ${n}`):"";})()};
+  return `<h1>${g.h}</h1><p class="lead">${g.lead}</p>
+   <div class="hubtabs" role="tablist" aria-label="${g.h}">${g.tabs.map(([k,t,d],i)=>`<button role="tab" data-hub="${k}" aria-selected="${k===v}"><span class="hn">${i+1}</span><span class="ht"><b>${t}</b><small>${d}</small></span>${badge[k]?`<em>${badge[k]}</em>`:""}</button>`).join('<span class="harrow" aria-hidden="true">›</span>')}</div>
+   ${lead?`<p class="hint sublead">${lead}</p>`:""}`;};
+const bindHub=()=>document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{if(b.dataset.hub!==current)go(b.dataset.hub);});
+["manage","topics"].forEach(k=>{const v0=VIEWS[k];VIEWS[k]=()=>{const h=v0();if(/class="hubtabs"/.test(h))return h;const m=h.match(/<h1>[^<]*<\/h1>(\s*<p class="lead">([\s\S]*?)<\/p>)?/);return m?h.replace(m[0],hubHeader(k,m[2]||"")):hubHeader(k,"")+h;};
+  const b0=BIND[k];BIND[k]=()=>{b0();bindHub();};});
+{const _v=VIEWS.collect;VIEWS.collect=()=>{let h=_v();if(!String(S.settings.topic||"").trim())h=h.replace(/(<div class="hubtabs"[\s\S]*?<\/div>)/,`$1<p class="softnote">연구 주제를 아직 정하지 않았어도 자료를 모을 수 있습니다. 연구 주제·핵심 키워드를 정하면 관련도 판단이 더 정확해집니다.</p>`);return h;};}
+/* 토픽·방향의 '집필 시작' — 나의 관점이 비었으면 나의 관점 메뉴로 */
+{const _b=BIND.topics;BIND.topics=()=>{_b();const g=$("#tp_go");if(g&&!(S.settings.view||"").trim())g.onclick=()=>{toast("나의 관점 메뉴에서 '나의 통합 관점'을 먼저 적어 주세요. 글의 방향을 잡는 기준입니다.");go("persp");};};}
+
+/* ---------- 독서 목록 (독서 및 선행연구 분석) ---------- */
+let RD={q:"",st:"all",type:"all",sort:"rel",n:30};
+const RS_L=["안 읽음","읽는 중","검토 완료"];
+const rsOf=p=>RS_L.includes(p.read_status)?p.read_status:"안 읽음";
+function rdList(){let L=papers().filter(p=>p.decision!=="제외");const q=RD.q.trim().toLowerCase();
+  if(q)L=L.filter(p=>`${p.title} ${p.authors||""} ${p.journal||""}`.toLowerCase().includes(q));
+  if(RD.st!=="all")L=L.filter(p=>rsOf(p)===RD.st);if(RD.type!=="all")L=L.filter(p=>(p.doc_type||"미확인")===RD.type);
+  const yr=p=>parseInt(String(p.year||"").slice(0,4))||0;
+  const S2={rel:(a,b)=>(b.relevance||0)-(a.relevance||0)||yr(b)-yr(a),year_desc:(a,b)=>yr(b)-yr(a),year_asc:(a,b)=>yr(a)-yr(b),title:(a,b)=>String(a.title).localeCompare(String(b.title),"ko")};
+  return L.slice().sort(S2[RD.sort]||S2.rel);}
+function aiBrief(p){const c=cardOf(p),out=[];if(p.relevance_reason)out.push(`<p><b>관련도 판단</b> ${esc(String(p.relevance_reason).slice(0,240))}</p>`);
+  if(c){[["purpose","연구 목적"],["method","연구 방법"],["claims","주요 결과"],["conclusion","결론·시사점"]].forEach(([k,l])=>{if(c[k]&&c[k]!=="미확인")out.push(`<p><b>${l}</b> ${esc(String(c[k]).slice(0,220))}</p>`);});if(c.basis)out.push(`<p class="hint">근거: ${esc(c.basis)}</p>`);}
+  if(p.ft&&p.ft.chars)out.push(`<p class="hint">AI가 원문 ${p.ft.pages?p.ft.pages+"쪽 · ":""}${p.ft.chars.toLocaleString()}자를 읽음</p>`);
+  return out.join("")||'<p class="hint">아직 AI 분석이 없습니다. 서가 관리에서 AI 분류를 하면 관련도 판단 근거가 여기에 나타납니다.</p>';}
+VIEWS.reading=()=>{const P=papers().filter(p=>p.decision!=="제외"),L=rdList(),cnt=s=>P.filter(p=>rsOf(p)===s).length;const opt=(arr,v)=>arr.map(([k,t])=>`<option value="${esc(k)}" ${v===k?"selected":""}>${esc(t)}</option>`).join("");
+  const rows=L.slice(0,RD.n).map(p=>{const ft=p.has_fulltext==="보유";const os=originals(p).length;return `<article class="rdrow" data-rd="${p.id}">
+   <div class="rdhead"><div class="rdtt"><button class="linkish rdt" data-doc="${p.id}">${esc(p.title||"(제목 없음)")}</button><div class="hint">${esc([p.authors,p.year,p.journal,p.doc_type].filter(Boolean).join(" · "))}</div></div>
+    <div class="rdside">${p.relevance?`<span class="grade g${p.relevance}" title="관련도">${p.relevance}</span>`:""}<span class="tag ${ft?"good":""}">원문 ${ft?"보유":"미확보"}</span>${os?`<button class="btn sm" data-ropen="${p.id}">원문 열기</button>`:""}
+     <label class="sr" for="rs_${p.id}">읽기 상태</label><select id="rs_${p.id}" data-rs="${p.id}" class="rs ${rsOf(p)==="검토 완료"?"done":rsOf(p)==="읽는 중"?"ing":""}">${RS_L.map(s=>`<option ${rsOf(p)===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+   <div class="rdbody"><div class="rdai"><span class="who ai">AI 분석</span>${aiBrief(p)}</div>
+    <div class="rdme"><label class="who me" for="rv_${p.id}">연구자 의견</label><textarea id="rv_${p.id}" data-rv="${p.id}" rows="4" placeholder="직접 읽고 판단한 내용 — 핵심 주장, 연구 방법과 한계, 나의 비판적 의견">${esc(p.my_view||"")}</textarea></div></div></article>`;}).join("");
+  return hubHeader("reading","")+`<section class="card rdbar"><div class="rdstat"><div><b>${P.length}</b><span>전체</span></div><div><b>${cnt("안 읽음")}</b><span>안 읽음</span></div><div><b>${cnt("읽는 중")}</b><span>읽는 중</span></div><div><b>${cnt("검토 완료")}</b><span>검토 완료</span></div></div>
+   <div class="rdfilter"><input type="search" id="rd_q" value="${esc(RD.q)}" placeholder="제목·저자·학술지 검색" aria-label="독서 목록 검색">
+    <select id="rd_st" aria-label="읽기 상태">${opt([["all","읽기 상태 전체"],...RS_L.map(s=>[s,s])],RD.st)}</select>
+    <select id="rd_type" aria-label="자료 유형">${opt([["all","자료 유형 전체"],...LIT_TYPES.map(t=>[t,t])],RD.type)}</select>
+    <select id="rd_sort" aria-label="정렬">${opt([["rel","관련도 높은 순"],["year_desc","최신 연도 순"],["year_asc","오래된 연도 순"],["title","제목 순"]],RD.sort)}</select></div>
+   <p class="hint" style="margin:8px 0 0">연구자 의견은 자료 상세의 '내 관점'과 같은 칸이며 입력하면 바로 저장됩니다. 제외한 자료는 보이지 않습니다.</p></section>
+   ${P.length?(L.length?`<div class="rdlist">${rows}</div>${L.length>RD.n?`<div class="row" style="justify-content:center"><button class="btn" id="rd_more">${L.length-RD.n}편 더 보기</button></div>`:""}`:'<p class="hint">조건에 맞는 자료가 없습니다.</p>'):`<section class="card"><p>아직 자료가 없습니다. <a href="#" data-gov2="collect">자료 수집 및 서가</a>에서 먼저 모으세요.</p></section>`}`;};
+let RD_T=null;
+BIND.reading=()=>{bindHub();const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  const q=$("#rd_q");if(q)q.oninput=()=>{clearTimeout(RD_T);RD_T=setTimeout(()=>{RD.q=q.value;RD.n=30;rer();const n=$("#rd_q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};
+  [["rd_st","st"],["rd_type","type"],["rd_sort","sort"]].forEach(([id,k])=>{const e=$("#"+id);if(e)e.onchange=()=>{RD[k]=e.value;RD.n=30;rer();};});
+  const mo=$("#rd_more");if(mo)mo.onclick=()=>{RD.n+=30;rer();};
+  document.querySelectorAll("#view [data-doc]").forEach(b=>b.onclick=()=>openItem(b.dataset.doc));
+  document.querySelectorAll("#view [data-ropen]").forEach(b=>b.onclick=()=>openFirstOriginal(b.dataset.ropen));
+  document.querySelectorAll("#view [data-rs]").forEach(s=>s.onchange=()=>{const p=S.items.find(i=>i.id===s.dataset.rs);if(!p)return;p.read_status=s.value;p.read_at=now();p.updated=now();logSync("reading","읽기 상태","ok",`${String(p.title).slice(0,30)} → ${s.value}`);save();rer();});
+  document.querySelectorAll("#view [data-rv]").forEach(t=>t.oninput=()=>{const p=S.items.find(i=>i.id===t.dataset.rv);if(!p)return;p.my_view=t.value;p.updated=now();clearTimeout(RD_T);RD_T=setTimeout(()=>{save();},700);});};
+
+/* ---------- 연구 설계 (기존 연구 설정 화면·저장 키 그대로) ---------- */
+let ST_T=null;
+{const _v=VIEWS.setup;VIEWS.setup=()=>{let h=_v();const s=S.settings;
+  h=h.replace(/<h1>연구 설정<\/h1><p class="lead">[\s\S]*?<\/p>/,`<h1>연구 설계</h1><p class="lead">연구 주제·배경·목적·질문·방법·목차를 정합니다. 선행연구를 읽은 뒤 정해도 되고, 이미 정했다면 바로 적어도 됩니다. 나의 관점은 <a href="#" data-gov2="persp">나의 관점</a> 메뉴에서 씁니다.</p>`);
+  let purpose="";h=h.replace(/<label for="st_purpose">연구 목적<\/label><textarea id="st_purpose" rows="\d+">([\s\S]*?)<\/textarea>/,(m,a)=>{purpose=a;return "";});
+  let au="";h=h.replace(/<section class="card aucard">[\s\S]*?<\/section>/,m=>{au=m;return "";});
+  h=h.replace(/<section class="card view"><h2>나의 관점<\/h2><p class="hint">[\s\S]*?<\/p><textarea id="st_view"[^>]*>[\s\S]*?<\/textarea>/,`<section class="card"><h2>연구 질문과 목차</h2><input type="hidden" id="st_view" value="${esc(s.view||"")}">`);
+  const bg=`<section class="card"><h2>연구 배경·목적·방법</h2>
+   <label for="st_bg">연구 배경</label><textarea id="st_bg" rows="4" placeholder="이 연구를 하게 된 학문적·사회적 배경">${esc(s.background||"")}</textarea>
+   <label for="st_purpose">연구 목적 및 필요성</label><textarea id="st_purpose" rows="4">${purpose}</textarea>
+   <label for="st_method">연구 대상 및 방법</label><textarea id="st_method" rows="3" placeholder="예: 영화 자막 3편의 한·베 번역본 / 문화소 분류 후 번역 전략 분석">${esc(s.method||"")}</textarea>
+   <label for="st_novelty">선행연구와의 차별성</label><textarea id="st_novelty" rows="3" placeholder="기존 연구가 다루지 않은 점, 이 연구가 새로 보태는 점">${esc(s.novelty||"")}</textarea></section>`;
+  h=h.replace(/(<section class="card"><h2>주제와 키워드<\/h2>[\s\S]*?<\/section>)/,"$1"+bg);
+  let len="";try{ensure6();const tp=totPages();len=`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">목표 집필 분량</h2><button class="btn sm" id="st_len" type="button">분량 정하기 →</button></div><p style="margin:10px 0 0">${esc(s.docType||"")} · 목표 <b>${tp}장</b> (아래한글 기준, 약 ${(tp*HWP_CPP).toLocaleString()}자)</p><p class="hint" style="margin:4px 0 0">장별 분량과 초록 분량은 논문 집필 → 준비에서 정합니다.</p></section>`;}catch(e){}
+  h=h.replace(/(<div class="row"><button class="btn primary" id="st_save">)/,len+au+"$1");
+  return h;};}
+{const _b=BIND.setup;BIND.setup=()=>{_b();const sv=$("#st_save");if(!sv)return;const orig=sv.onclick;
+  const readNew=()=>{const s=S.settings;[["st_bg","background"],["st_method","method"],["st_novelty","novelty"]].forEach(([id,k])=>{const e=$("#"+id);if(e)s[k]=e.value.trim();});};
+  ["st_bg","st_method","st_novelty"].forEach(id=>{const e=$("#"+id);if(e)e.addEventListener("input",()=>{readNew();clearTimeout(ST_T);ST_T=setTimeout(()=>save(),700);});});
+  sv.onclick=async ev=>{readNew();const topic=$("#st_topic").value.trim(),kw=splitKw($("#st_kw").value);if(topic&&kw.length)return orig.call(sv,ev);
+    /* 연구 주제·키워드가 아직 없어도 저장 (자료부터 모으는 흐름) */
+    const s=S.settings;Object.assign(s,{name:$("#st_name").value.trim()||s.name,target:$("#st_target").value.trim(),topic,subtitle:(($("#st_sub")||{}).value||"").trim(),keywords:kw,purpose:$("#st_purpose").value.trim(),questions:$("#st_q").value,outline:$("#st_o").value});
+    syncCoreFromSettings();ensure6();const D=S.design;[["title","topic"],["purpose","purpose"],["questions","questions"]].forEach(([k,sk])=>{if(s[sk]!==D.fields[k].value)setField(k,s[sk],"연구자");});
+    recordView("연구 설계");await flush();toast("연구 설계를 저장했습니다. 연구 주제·핵심 키워드는 정해지면 채워 주세요 — 자료 관련도 판단의 기준이 됩니다.");render();};
+  const ln=$("#st_len");if(ln)ln.onclick=()=>{WST="prep";go("write");};};}
+
+/* ---------- 나의 관점 (통합 관점 + 도출할 결론 + 챕터별 관점) ---------- */
+const PV_TPL="■ 문제의식\n\n\n■ 선행연구에 대한 비판적 관점\n\n\n■ 기존 연구와의 차별성\n\n\n■ 논문 전체의 핵심 주장\n\n\n■ 연구 결과에 대한 해석 방향\n\n";
+const nchar=t=>String(t||"").replace(/\s/g,"").length;
+VIEWS.persp=()=>{ensure6();try{syncOutline();}catch(e){}const s=S.settings,P=pw(),D=S.design;const filled=D.chapters.filter(c=>String(c.points||"").trim()).length,last=D.chapters.length-1;const cOk=String(P.conclusion||"").trim().length>=20;
+  const ph=i=>i===0?"예: 이 연구의 문제의식과 목적, 선행연구의 한계, 연구 대상과 방법, 논문의 구성":i===last?"예: 분석 결과 요약, 핵심 주장의 재확인, 시사점, 연구의 한계와 후속 연구":"장별 핵심 주장 / 분석 방향 / 활용할 선행연구·근거 / 나의 비판적 의견";
+  return `<h1>나의 관점</h1><p class="lead">논문 전체를 관통하는 관점과 장별 관점을 적습니다. 자료 분류·토픽 분석·논문 집필이 모두 이 관점을 기준으로 합니다.</p>
+  <section class="card pvcard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">나의 통합 관점</h2><span class="hint" id="pv_all_n">${nchar(s.view).toLocaleString()}자${S.viewHistory&&S.viewHistory.length>1?` · 이력 ${S.viewHistory.length}개`:""}</span></div>
+   <p class="hint">문제의식, 선행연구에 대한 비판적 관점, 기존 연구와의 차별성, 논문 전체의 핵심 주장, 연구 결과의 해석 방향을 충분히 적으세요.${String(s.view||"").trim()?"":' <button class="btn sm" id="pv_tpl" type="button">항목 틀 넣기</button>'}</p>
+   <label for="pv_all" class="sr">나의 통합 관점</label><textarea id="pv_all" rows="16" placeholder="예: 기존 연구는 문화소를 고정된 목록으로 다뤘다. 이 연구는 자막이라는 매체의 제약 속에서 번역 전략이 어떻게 달라지는지에 주목한다.">${esc(s.view||"")}</textarea></section>
+  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">도출하고자 하는 결론</h2><span class="tag ${cOk?"good":"warn"}" id="pv_concl_t">${cOk?"작성됨":"20자 이상 필요"}</span></div>
+   <p class="hint">이 연구가 도달할 것으로 예상하는 결론을 저자의 말로 적습니다(예측 결론). 논문 집필은 이 결론에서 벗어나지 않게 씁니다.</p>
+   <label for="pv_concl" class="sr">도출하고자 하는 결론</label><textarea id="pv_concl" rows="5">${esc(P.conclusion||"")}</textarea></section>
+  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">챕터별 관점</h2><span class="tag" id="pv_ch_t">${filled}/${D.chapters.length}장 작성</span></div>
+   <p class="hint">목차는 <a href="#" data-gov2="setup">연구 설계</a>에서 정합니다. 장마다 핵심 주장, 분석 방향, 활용할 선행연구·근거, 나의 비판적 의견을 적으세요. 논문 집필에서 그 장을 쓸 때 반드시 따릅니다.</p>
+   ${D.chapters.length?D.chapters.map((c,i)=>`<div class="pvch"><label for="pvc_${i}"><span class="pv-n">${i+1}</span>${esc(c.title.replace(/^\s*\d+\s*[.)]\s*/,""))}<span class="hint" data-pvcn="${c.ch_id}">${nchar(c.points).toLocaleString()}자</span></label><textarea id="pvc_${i}" data-pvc="${c.ch_id}" rows="7" placeholder="${esc(ph(i))}">${esc(c.points||"")}</textarea></div>`).join(""):'<p class="notice">연구 설계에서 목차를 2개 장 이상 정하면 장별로 적을 수 있습니다.</p>'}</section>
+  <p class="hint">입력하면 바로 저장됩니다. 통합 관점을 고치면 이전 관점은 이력으로 남습니다.</p>`;};
+let PV_T2=null,PV_T3=null,PV_T4=null;
+BIND.persp=()=>{const s=S.settings,P=pw();const a=$("#pv_all");
+  const saveView=()=>{ensure6();const v=a.value.trim();s.view=v;if(S.design.fields.view.value!==v)setField("view",v,"연구자");recordView("나의 관점");logSync("project","나의 관점","ok",v.slice(0,40));save();};
+  if(a)a.oninput=()=>{const n=$("#pv_all_n");if(n)n.textContent=`${nchar(a.value).toLocaleString()}자`;clearTimeout(PV_T2);PV_T2=setTimeout(saveView,900);};
+  if(a)a.onblur=()=>{clearTimeout(PV_T2);if(a.value.trim()!==(s.view||""))saveView();};
+  const tp=$("#pv_tpl");if(tp)tp.onclick=()=>{a.value=PV_TPL;a.focus();a.setSelectionRange(8,8);tp.remove();};
+  const c=$("#pv_concl");if(c)c.oninput=()=>{const v=c.value.trim();P.conclusion=v;P.conclusion_at=now();const t=$("#pv_concl_t");if(t){const ok=v.length>=20;t.className="tag "+(ok?"good":"warn");t.textContent=ok?"작성됨":"20자 이상 필요";}clearTimeout(PV_T3);PV_T3=setTimeout(()=>{logSync("write","예측 결론","ok",v.slice(0,40));save();},800);};
+  document.querySelectorAll("[data-pvc]").forEach(t=>t.oninput=()=>{const ch=dsChapter(t.dataset.pvc);if(!ch)return;ch.points=t.value;const n=document.querySelector(`[data-pvcn="${ch.ch_id}"]`);if(n)n.textContent=`${nchar(t.value).toLocaleString()}자`;
+    const f=S.design.chapters.filter(x=>String(x.points||"").trim()).length,tg=$("#pv_ch_t");if(tg)tg.textContent=`${f}/${S.design.chapters.length}장 작성`;clearTimeout(PV_T4);PV_T4=setTimeout(()=>{save();logSync("write","챕터별 관점","ok",ch.title);},700);});};
+
+/* ---------- 논문 집필: 준비 단계는 나의 관점 요약만 (입력은 나의 관점 메뉴) ---------- */
+prepPanel=function(){const P=pw(),st=prepState(),D=S.design;const filled=D.chapters.filter(c=>String(c.points||"").trim()).length,t=TS().state==="saved";const cOk=String(P.conclusion||"").trim().length>=20;
+  return `<section class="prep" aria-labelledby="prep_h"><div class="row" style="justify-content:space-between"><h2 id="prep_h" style="margin:0">집필 준비 <span class="hint">나의 관점과 도출할 결론은 나의 관점 메뉴에서 씁니다</span></h2>${st.ready?'<span class="tag">논문 집필 가능</span>':'<span class="tag red">논문 집필 잠김</span>'}</div>
+   <div class="tpgate ${t?"ok":""}">${t?`✓ 토픽·방향 저장됨 (${fmtTime(TS().at)}) · 토픽 자료 ${TS().topic||0}편 · 참고문헌 자료 ${TS().ref||0}편`:`토픽·방향을 아직 저장하지 않았습니다. <a href="#" id="pp_gotp">독서 및 선행연구 분석 → 토픽·방향에서 저장</a>해야 논문 집필이 열립니다.`}</div>
+   <div class="prep-grid two">
+    <div class="prep-step ${filled?"ok":""}"><div class="ps-head"><span class="ps-n">${filled?"✓":"1"}</span><b>챕터별 관점</b><span class="tag">${filled}/${D.chapters.length}장 작성</span></div>
+     <ul class="pvsum">${D.chapters.map((c,i)=>{const has=String(c.points||"").trim();return `<li><span class="pv-n">${i+1}</span>${esc(c.title.replace(/^\s*\d+\s*[.)]\s*/,""))}<em class="${has?"on":""}">${has?"작성됨":"비어 있음"}</em></li>`;}).join("")}</ul></div>
+    <div class="prep-step ${cOk?"ok":""}"><div class="ps-head"><span class="ps-n">${cOk?"✓":"2"}</span><b>도출하고자 하는 결론</b>${cOk?'<span class="tag">완료</span>':'<span class="tag warn">필요</span>'}</div>
+     <p class="pv-sum">${cOk?esc(String(P.conclusion).replace(/\s+/g," ").slice(0,160))+(String(P.conclusion).length>160?"…":""):"아직 적지 않았습니다. 20자 이상 적어야 논문 집필이 열립니다."}</p></div>
+   </div>
+   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" id="pp_goview" type="button">나의 관점에서 쓰기 →</button><button class="btn primary" id="pp_next" ${st.ready?"":"disabled title=\"조건을 마치면 열립니다\""}>다음: 초록 쓰기 →</button></div></section>`;};
+{const _b=BIND.write;BIND.write=()=>{_b();const g=$("#pp_goview");if(g)g.onclick=()=>go("persp");};}
+{const _v=VIEWS.write;VIEWS.write=()=>{if(current==="write"&&MS_STAGES.includes(WST)){current="output";return VIEWS.output();}let h=_v();
+  if(current!=="output")h=h.replace(/<h1>AI 집필<\/h1><p class="lead">[\s\S]*?<\/p>/,'<h1>논문 집필</h1><p class="lead">준비 → 초록 → 전체 집필 → 논문 확인 순서로 초안을 만들고 직접 다듬습니다. 다 쓰면 <b>평가 및 수정·보완</b> → <b>최종 원고</b>로 넘어갑니다. 임시저장한 작업은 <a href="#" data-gov2="history">히스토리</a>에 남습니다.</p>');
+  return h;};}
+
+/* ---------- 평가 및 수정·보완: 한 메뉴, 두 탭 ---------- */
+function evHead(act){const ev=lastEval();return `<h1>평가 및 수정·보완</h1><p class="lead">AI 평가를 확인하고 같은 메뉴에서 바로 고칩니다. 수정안은 고치기 전과 비교한 뒤 적용합니다.</p>
+  <div class="segtabs toptabs" role="tablist" aria-label="평가 및 수정·보완"><button role="tab" data-et="evaluate" aria-selected="${act==="evaluate"}" class="${act==="evaluate"?"on":""}">AI 평가${ev?` · ${ev.total.toFixed(1)}점`:""}</button><button role="tab" data-et="revise" aria-selected="${act==="revise"}" class="${act==="revise"?"on":""}">수정·보완</button></div>`;}
+[["evaluate","AI 평가"],["revise","수정·보완"]].forEach(([k,t])=>{const v0=VIEWS[k];VIEWS[k]=()=>{const h=v0();const re=new RegExp(`<h1>${t}</h1>(\\s*<p class="lead">[\\s\\S]*?</p>)?`);return re.test(h)?h.replace(re,evHead(k)):evHead(k)+h;};
+  const b0=BIND[k];BIND[k]=()=>{b0();document.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{if(b.dataset.et!==current)go(b.dataset.et);});};});
+
+/* ---------- 최종 원고: 미리보기·편집·참고문헌·양식 적용·출력 ---------- */
+const MS_TABS=[["preview","미리보기"],["edit","편집"],["refs","참고문헌"],["form","양식 적용"],["out","출력"]];
+function msHead(act){return `<h1>최종 원고</h1><p class="lead">논문 전체를 확인·편집하고, 끝에 붙는 참고문헌과 학술지 양식을 확인한 뒤 내려받습니다.</p>
+  <div class="segtabs toptabs" role="tablist" aria-label="최종 원고">${MS_TABS.map(([k,t])=>`<button role="tab" data-mt="${k}" aria-selected="${k===act}" class="${k===act?"on":""}">${t}</button>`).join("")}</div>`;}
+function bindMsTabs(){document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=async()=>{const k=b.dataset.mt;if(current==="manuscript"&&MSV.tab==="edit"&&!(S.finalMs&&S.finalMs.locked)){try{if(msSaveEdits())await flush();}catch(e){}}
+  if(k==="preview"||k==="edit"){MSV.tab=k;go("manuscript");}else{WST=k;go("output");}});}
+{const _v=VIEWS.manuscript;VIEWS.manuscript=()=>{let h=_v();h=h.replace(/<h1>최종 원고<\/h1><p class="lead">[\s\S]*?<\/p>/,msHead(MSV.tab==="edit"?"edit":"preview"));h=h.replace(/<div class="segtabs" role="tablist">[\s\S]*?<\/div>/,"");return h;};
+ const _b=BIND.manuscript;BIND.manuscript=()=>{_b();bindMsTabs();};}
+{const _v=VIEWS.output;VIEWS.output=()=>{if(["prep","abs","body","final"].includes(WST)){current="write";return VIEWS.write();}let h=_v();h=h.replace(/<h1>출력<\/h1><p class="lead">[\s\S]*?<\/p>/,msHead(WST));return h;};
+ const _b=BIND.output;BIND.output=()=>{_b();bindMsTabs();};}
+
+/* ---------- 대시보드: 새 연구 흐름에 맞춘 현황 ---------- */
+function designFill(){const s=S.settings;let op=0;try{op=outlineParts().length;}catch(e){}
+  const L=[["연구 주제",s.topic],["핵심 키워드",(s.keywords||[]).length],["연구 배경",s.background],["연구 목적",s.purpose],["연구 질문",s.questions],["연구 대상·방법",s.method],["선행연구와의 차별성",s.novelty],["목차",op>=2]];
+  const ok=v=>typeof v==="string"?!!v.trim():!!v;return {n:L.filter(x=>ok(x[1])).length,t:L.length,miss:L.filter(x=>!ok(x[1])).map(x=>x[0])};}
+function perspFill(){ensure6();const s=S.settings,D=S.design,P=pw();const ch=D.chapters.filter(c=>String(c.points||"").trim()).length;return {view:nchar(s.view),ch,cht:D.chapters.length,concl:String(P.conclusion||"").trim().length>=20};}
+function writeFill(){ensure6();const D=S.design;const chars=D.chapters.reduce((a,c)=>a+chChars(c),0);let tp=0;try{tp=totPages();}catch(e){}const done=D.chapters.filter(c=>String((S.writing[c.ch_id]||{}).text||"").trim()).length;return {chars,pages:pgOf(chars),tp,done,t:D.chapters.length};}
+function nextStep(){const P=papers(),s=S.settings,d=designFill(),pv=perspFill(),w=writeFill();const rd=P.filter(p=>rsOf(p)==="검토 완료").length;
+  if(!P.length)return ["자료부터 모아 보세요","연구 주제가 정해지지 않아도 됩니다. KCI 검색·구글 드라이브·파일로 관심 분야의 학술자료를 모으세요.","collect","자료 수집 및 서가로 →"];
+  if(!rd)return ["핵심 자료부터 직접 읽어 보세요","관련도가 높은 자료부터 읽고 읽기 상태와 나의 의견을 남기세요.","reading","독서 목록으로 →"];
+  if(!String(s.topic||"").trim()||d.n<4)return ["연구 설계를 채워 보세요",`비어 있는 항목: ${d.miss.slice(0,4).join(" · ")}`,"setup","연구 설계로 →"];
+  if(!pv.view||!pv.concl)return ["나의 관점을 적어 보세요",!pv.view?"논문 전체를 관통하는 나의 통합 관점이 비어 있습니다.":"도출하고자 하는 결론(예측 결론)을 20자 이상 적어야 논문 집필이 열립니다.","persp","나의 관점으로 →"];
+  if(TS().state!=="saved")return ["집필에 쓸 자료를 정하세요","독서 및 선행연구 분석 → 토픽·방향에서 토픽 자료를 저장해야 논문 집필이 열립니다.","topics","토픽·방향으로 →"];
+  if(w.done<w.t)return ["논문을 집필하세요",`${w.t}개 장 중 ${w.done}개 장을 썼습니다.`,"write","논문 집필로 →"];
+  if(!lastEval())return ["평가를 받아 보세요","AI가 장·절마다 평가하고 고칠 점을 알려 줍니다.","evaluate","평가 및 수정·보완으로 →"];
+  if(!(S.finalMs&&S.finalMs.locked))return ["최종 원고를 확인하세요","전체 원고를 읽고 저장(확정)한 뒤 내려받습니다.","manuscript","최종 원고로 →"];
+  return ["최종 원고를 내려받으세요","저장된 최종 원고를 한글·워드·PDF로 내려받을 수 있습니다.","manuscript","최종 원고로 →"];}
+const pbar=(n,t)=>{const r=t?Math.max(0,Math.min(100,Math.round(n/t*100))):0;return `<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r}"><i style="width:${r}%"></i></div>`;};
+{const _v=VIEWS.dash;VIEWS.dash=()=>{let h=_v();const P=papers(),core=P.filter(p=>(p.relevance||0)>=4&&p.decision!=="제외").length,ft=P.filter(p=>p.has_fulltext==="보유").length,rd=P.filter(p=>rsOf(p)==="검토 완료").length,ing=P.filter(p=>rsOf(p)==="읽는 중").length;
+  const rel=P.filter(p=>p.relevance),avg=rel.length?(rel.reduce((a,p)=>a+p.relevance,0)/rel.length).toFixed(1):"-";
+  const [nt,nd,nv,nb]=nextStep();
+  h=h.replace(/<div class="setupnote">[\s\S]*?<\/button><\/div>/,"");
+  h=h.replace('<section class="hero">',`<div class="setupnote nextnote"><div><span class="nn-k">다음 권장 작업</span><b>${nt}</b><p>${esc(nd)}</p></div><a href="#" class="btn primary" data-go="${nv}">${nb}</a></div><section class="hero">`);
+  const ic=h.match(/<i class="kico">[\s\S]*?<\/i>/g)||[];
+  h=h.replace(/<div class="kpis">[\s\S]*?<\/div><\/section>/,`<div class="kpis"><div>${ic[0]||""}<span>전체 등록 자료</span><b>${P.length}</b><small>서가에 등록된 전체</small></div><div>${ic[3]||""}<span>원문 확보 자료</span><b>${ft}</b><small>${P.length-ft}편은 서지정보만</small></div><div>${ic[1]||""}<span>독서·검토 완료</span><b>${rd}</b><small>읽는 중 ${ing}편</small></div><div>${ic[2]||""}<span>핵심 선행연구</span><b>${core}</b><small>관련도 4~5등급</small></div></div></section>`);
+  h=h.replace("<p class=\"hint\">1 = 거의 무관",`<p class="hint">평균 ${avg} · 1 = 거의 무관`);
+  const d=designFill(),pv=perspFill(),w=writeFill(),ev=lastEval(),fin=S.finalMs&&S.finalMs.locked;
+  const prog=`<section class="card progcard"><h2>연구 진행 현황</h2><div class="progrows">
+    <div class="progrow"><b>독서 및 검토</b><span>${P.length?`${rd}/${P.length}편 검토 완료`:"자료 없음"}</span>${pbar(rd,P.length)}<a href="#" data-go="reading">열기</a></div>
+    <div class="progrow"><b>연구 설계</b><span>${d.n}/${d.t}개 항목</span>${pbar(d.n,d.t)}<a href="#" data-go="setup">열기</a></div>
+    <div class="progrow"><b>나의 관점</b><span>통합 관점 ${pv.view.toLocaleString()}자 · 장별 ${pv.ch}/${pv.cht}장 · 결론 ${pv.concl?"작성됨":"미작성"}</span>${pbar((pv.view?1:0)+(pv.concl?1:0)+pv.ch,2+pv.cht)}<a href="#" data-go="persp">열기</a></div>
+    <div class="progrow"><b>논문 집필</b><span>${w.pages}장 / 목표 ${w.tp}장 · ${w.done}/${w.t}개 장 작성</span>${pbar(w.pages,w.tp)}<a href="#" data-go="write">열기</a></div>
+    <div class="progrow"><b>평가·최종 원고</b><span>${ev?`AI 평가 ${ev.total.toFixed(1)}점(${ev.n}차)`:"AI 평가 전"} · 최종 원고 ${fin?"저장됨":"미확정"}</span>${pbar((ev?1:0)+(fin?1:0),2)}<a href="#" data-go="${ev?"manuscript":"evaluate"}">열기</a></div></div></section>`;
+  h=h.replace(/<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">내 연구<\/h2>[\s\S]*?<\/section>/,prog);
+  const LOG=(S.log||[]).slice(0,5);
+  h=h.replace(/<section class="card"><h2>최근 수정한 자료<\/h2>([\s\S]*?)<\/section>/,(m,a)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 작업</h2><a href="#" data-go="history">히스토리 전체 보기 →</a></div>
+    ${LOG.length?`<ul class="worklog">${LOG.map(l=>`<li><span class="hint">${fmtTime(l.t)}</span> ${esc(fixStr(l.action||""))}${l.msg?` <span class="hint">· ${esc(String(l.msg).slice(0,50))}</span>`:""}</li>`).join("")}</ul>`:'<p class="hint">아직 작업 기록이 없습니다.</p>'}
+    <h3 class="subh">최근 수정한 자료</h3>${a}</section>`);
+  return h;};}
+
+/* ---------- 작동 방법 안내 ---------- */
+TOUR.splice(0,TOUR.length,
+ {v:"dash",sel:".nextnote",t:"다음 권장 작업",d:"지금 어디까지 왔는지 보고 다음에 할 일을 알려 줍니다. 순서는 자유롭게 오가도 됩니다."},
+ {v:"collect",sel:"#kq_title, .srctabs",t:"자료 수집 및 서가",d:"연구 주제를 정하기 전에도 KCI·구글 드라이브·파일로 자료를 모을 수 있습니다. 서가 관리에서 유형·연도·관련도로 정리합니다."},
+ {v:"reading",sel:".rdlist, .rdbar",t:"독서 및 선행연구 분석",d:"자료를 직접 읽고 읽기 상태와 연구자 의견을 남깁니다. AI 분석은 따로 구분해 보여 줍니다."},
+ {v:"setup",sel:"#st_topic",t:"연구 설계",d:"선행연구를 바탕으로 연구 주제·배경·목적·질문·방법·목차를 정합니다."},
+ {v:"persp",sel:"#pv_all",t:"나의 관점",d:"논문 전체를 관통하는 통합 관점과 장별 관점, 도출할 결론을 적습니다. 논문 집필이 이 관점을 따릅니다."},
+ {v:"write",sel:".wstabs",t:"논문 집필",d:"준비 → 초록 → 전체 집필 → 논문 확인 순서로 초안을 만들고 직접 다듬습니다."},
+ {v:"evaluate",sel:".toptabs",t:"평가 및 수정·보완",d:"AI 평가를 보고 같은 메뉴의 수정·보완 탭에서 바로 고칩니다."},
+ {v:"manuscript",sel:".toptabs",t:"최종 원고",d:"전체 원고 확인·편집, 참고문헌, 양식 적용, 출력이 한곳에 있습니다."},
+ {v:null,sel:null,t:"끝 — 이제 자유롭게",d:"안내는 화면만 비추고 자료는 바꾸지 않습니다. 오른쪽 위 ? 버튼으로 언제든 다시 볼 수 있습니다."});
+
+/* ---------- 대문 진행 단계도 새 흐름으로 ---------- */
+H2_STEPS.splice(0,H2_STEPS.length,
+ ["프로젝트 만들기","논문 한 편 = 프로젝트 하나","새 프로젝트를 만들면 구글 드라이브에 같은 이름의 연구 폴더가 생깁니다."],
+ ["자료 수집 및 서가","KCI·드라이브·파일","주제를 정하기 전에도 관심 분야의 학술자료를 모으고 서가에서 관리합니다."],
+ ["독서 및 선행연구 분석","직접 읽고 판단","자료를 직접 읽고 읽기 상태와 나의 의견을 남깁니다. AI 분석은 따로 구분해 보여 줍니다."],
+ ["연구 설계","주제·질문·목차","선행연구를 바탕으로 연구 주제·배경·질문·방법·목차와 분량을 정합니다."],
+ ["나의 관점","통합 관점·장별 관점","논문 전체를 관통하는 관점과 장별 관점, 도출할 결론을 적습니다."],
+ ["논문 집필","관점을 반영한 초안","나의 관점과 분량에 맞춰 초록과 장별 본문 초안을 만들고 직접 다듬습니다."],
+ ["평가 및 수정·보완","평가 보고 바로 고치기","AI가 장·절마다 평가하고, 같은 화면에서 수정안을 비교해 적용합니다."],
+ ["최종 원고","확인·양식·출력","원고와 참고문헌을 확인하고 학술지 양식을 입혀 한글·워드·PDF로 내려받습니다."]);
+H2_GO.splice(0,H2_GO.length,"dash","collect","reading","setup","persp","write","evaluate","manuscript");
+
+/* p61b: 단계 이름 정리 */
+ST_ALL.prep[2]="분량·집필 준비 확인";
+{const _v=VIEWS.write;VIEWS.write=()=>{let h=_v();if(WST==="form"&&WMODE==="output"&&!/id="aif_run"/.test(h))h=h.replace('<div class="formgrid">',aifBox()+'<div class="formgrid">');return h;};}
+/* ===== p62: 읽기 화면 — 논문을 누르면 PDF 열람 · 하이라이트 · 밑줄 · 메모 · 이 논문에 대한 나의 관점 =====
+   저장: S.annots[자료id] = [{id,page,rects:[[x,y,w,h](0~1)],text,kind:"hl"|"ul"|"note",color,tag,memo,at}]
+   PDF: 연결된 원문(옵시디언·드라이브) 또는 이 브라우저에 올린 PDF(IndexedDB "pdf:프로젝트:자료") */
+if(!SNAP_KEYS.includes("annots"))SNAP_KEYS.push("annots");
+let RDR={id:null,doc:null,name:"",src:"",err:"",loading:false,zoom:1,scale:1,focus:null,sel:null,back:"reading"};
+const ANN_TAGS=["하이라이트","핵심 주장","연구 방법","한계","대치 관점","나의 크리틱"];
+function annsOf(id){S.annots=S.annots||{};return S.annots[id]||(S.annots[id]=[]);}
+const annCount=id=>((S&&S.annots||{})[id]||[]).length;
+const pdfKey=id=>`pdf:${S.id}:${id}`;
+const isPdfBuf=b=>{try{const u=new Uint8Array(b,0,5);return String.fromCharCode(...u)==="%PDF-";}catch(e){return false;}};
+async function readerBuffer(it){let loc=null;try{loc=await dbGet("data",pdfKey(it.id));}catch(e){}if(loc&&loc.buf)return {buf:loc.buf,name:loc.name||"PDF",src:"이 브라우저에 올린 PDF"};
+  const o=await originalBuffer(it);return o?Object.assign(o,{src:"연결된 원문"}):null;}
+function openReader(id){if(RDR.id!==id)RDR={id,doc:null,name:"",src:"",err:"",loading:false,zoom:1,scale:1,focus:null,sel:null,back:current==="reader"?RDR.back:current};else if(current!=="reader")RDR.back=current;
+  const it=S.items.find(i=>i.id===id);if(it&&(!it.read_status||it.read_status==="안 읽음")){it.read_status="읽는 중";it.read_at=now();save();}
+  const d=$("#dlg");if(d&&d.open)d.close();go("reader");}
+Object.assign(SUBVIEW,{reader:"reading"});VIEW_L.reader="독서 및 선행연구 분석";
+
+function annItem(a){return `<div class="ann ${RDR.focus===a.id?"on":""}" data-ann="${a.id}"><div class="ann-h"><span class="ann-c k-${a.kind} c-${a.color}" aria-hidden="true"></span>
+  <label class="sr" for="at_${a.id}">구분</label><select id="at_${a.id}" data-atag="${a.id}">${ANN_TAGS.map(t=>`<option ${a.tag===t?"selected":""}>${t}</option>`).join("")}</select>
+  <span class="hint">${a.page?a.page+"쪽"+(a.kind==="ul"?" · 밑줄":""):"메모"}</span><button class="linkbtn ann-del" data-adel="${a.id}" aria-label="삭제">삭제</button></div>
+  ${a.text?`<blockquote data-ago="${a.id}" title="눌러서 PDF의 그 위치로">${esc(a.text.length>280?a.text.slice(0,280)+"…":a.text)}</blockquote>`:""}
+  <label class="sr" for="am_${a.id}">메모</label><textarea id="am_${a.id}" data-amemo="${a.id}" rows="2" placeholder="메모 — 이 부분에 대한 나의 생각, 대치되는 관점">${esc(a.memo||"")}</textarea></div>`;}
+function annListHTML(){const A=annsOf(RDR.id).slice().sort((a,b)=>(a.page||9999)-(b.page||9999)||(a.rects[0]?a.rects[0][1]:0)-(b.rects[0]?b.rects[0][1]:0));
+  return A.length?A.map(annItem).join(""):'<p class="hint">PDF에서 글을 드래그해 고르면 하이라이트·밑줄·메모를 남길 수 있습니다.</p>';}
+
+VIEWS.reader=()=>{const it=S.items.find(i=>i.id===RDR.id);if(!it)return `<h1>읽기</h1><p>자료를 찾을 수 없습니다. <a href="#" data-gov2="reading">독서 목록으로</a></p>`;
+  const A=annsOf(it.id),rs=rsOf(it);
+  const status=RDR.err==="nofile"?`<div class="rdx-empty"><b>연결된 PDF 원문이 없습니다</b><p>이 논문의 PDF를 올리면 여기서 읽으며 하이라이트·메모를 남길 수 있습니다. 올린 PDF는 이 브라우저에만 보관됩니다.</p><label class="btn primary" for="rdx_file">PDF 올리기</label></div>`
+    :RDR.err==="notpdf"?`<div class="rdx-empty"><b>연결된 원문이 PDF가 아닙니다</b><p>하이라이트는 PDF에서만 됩니다. 같은 논문의 PDF를 올려 주세요.</p><label class="btn primary" for="rdx_file">PDF 올리기</label></div>`
+    :RDR.err?`<div class="rdx-empty"><b>PDF를 열지 못했습니다</b><p>${esc(RDR.err)}</p><label class="btn" for="rdx_file">다른 PDF 올리기</label></div>`
+    :'<p class="hint rdx-loading">PDF를 여는 중…</p>';
+  return `<div class="rdx-top"><button class="btn sm" id="rdx_back">← ${esc(VIEW_L[RDR.back]&&RDR.back!=="reading"?VIEW_L[RDR.back]:"독서 목록")}</button>
+   <div class="rdx-tt"><h1>${esc(it.title||"(제목 없음)")}</h1><p class="hint">${esc([it.authors,it.year,it.journal,it.doc_type].filter(Boolean).join(" · "))}</p></div></div>
+  <div class="rdx"><div class="rdx-doc"><div class="rdx-bar"><span class="hint" id="rdx_meta">${RDR.doc?`${esc(RDR.src)} · ${RDR.doc.numPages}쪽`:""}</span>
+     <span class="row"><button class="btn sm" id="rdx_zo" aria-label="작게">－</button><span class="hint" id="rdx_zv">${Math.round(RDR.zoom*100)}%</span><button class="btn sm" id="rdx_zi" aria-label="크게">＋</button>
+     <label class="btn sm" for="rdx_file">PDF ${RDR.doc?"바꾸기":"올리기"}</label><input type="file" id="rdx_file" accept="application/pdf,.pdf" hidden></span></div>
+    <div id="rdx_pages" class="rdx-pages">${status}</div></div>
+   <aside class="rdx-side">
+    <section class="rdx-card"><div class="row" style="justify-content:space-between"><label for="rdx_rs" style="margin:0">읽기 상태</label><select id="rdx_rs" class="rs ${rs==="검토 완료"?"done":rs==="읽는 중"?"ing":""}">${RS_L.map(s=>`<option ${rs===s?"selected":""}>${s}</option>`).join("")}</select></div></section>
+    <section class="rdx-card"><h2><span class="who me">연구자</span> 이 논문에 대한 나의 관점</h2><label class="sr" for="rdx_view">이 논문에 대한 나의 관점</label><textarea id="rdx_view" rows="6" placeholder="핵심 주장, 연구 방법과 한계, 내 연구와의 관계, 나의 비판적 의견">${esc(it.my_view||"")}</textarea></section>
+    <section class="rdx-card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">하이라이트·메모 <span class="tag" id="rdx_n">${A.length}</span></h2><button class="btn sm" id="rdx_note">＋ 메모만 쓰기</button></div>
+     <div id="rdx_list" class="annlist">${annListHTML()}</div></section>
+    <details class="rdx-card"><summary><span class="who ai">AI 분석</span> 보기</summary>${aiBrief(it)}</details>
+   </aside></div><div id="rdx_tb" class="rdx-tb" hidden role="toolbar" aria-label="고른 글에 표시">
+    <button data-mk="hl:y:하이라이트"><i class="sw c-y"></i>하이라이트</button><button data-mk="hl:g:핵심 주장"><i class="sw c-g"></i>핵심 주장</button><button data-mk="ul:b:하이라이트"><i class="sw ul"></i>밑줄</button><button data-mk="hl:r:대치 관점"><i class="sw c-r"></i>대치 관점</button><button data-mk="hl:y:나의 크리틱:memo">✎ 메모</button></div>`;};
+
+async function rdxLoad(it){RDR.loading=true;RDR.err="";try{const got=await readerBuffer(it);if(!got){RDR.err="nofile";return;}if(!isPdfBuf(got.buf)){RDR.err="notpdf";return;}
+    const lib=await loadPdfJs();RDR.doc=await lib.getDocument({data:new Uint8Array(got.buf.slice(0)),cMapUrl:`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_V}/cmaps/`,cMapPacked:true,standardFontDataUrl:`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_V}/standard_fonts/`}).promise;RDR.name=got.name;RDR.src=got.src;}
+  catch(e){RDR.err=e.message||String(e);}finally{RDR.loading=false;}}
+let RDX_IO=null;
+async function rdxRender(){const box=$("#rdx_pages");if(!box||!RDR.doc)return;const id=RDR.id;box.innerHTML="";const W=Math.max(320,box.clientWidth-28);const p1=await RDR.doc.getPage(1);const v1=p1.getViewport({scale:1});
+  if(RDR.id!==id)return;RDR.scale=W/v1.width*RDR.zoom;const m=$("#rdx_meta");if(m)m.textContent=`${RDR.src} · ${RDR.doc.numPages}쪽`;const fl=document.querySelector('label[for="rdx_file"].btn.sm');if(fl)fl.textContent="PDF 바꾸기";
+  for(let i=1;i<=RDR.doc.numPages;i++){const d=document.createElement("div");d.className="rdx-page";d.dataset.page=i;d.style.width=v1.width*RDR.scale+"px";d.style.height=v1.height*RDR.scale+"px";d.innerHTML=`<span class="pgno">${i}</span>`;box.appendChild(d);}
+  if(RDX_IO)RDX_IO.disconnect();RDX_IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.st){e.target.dataset.st="1";rdxPage(e.target).catch(()=>{});}}),{rootMargin:"800px"});
+  box.querySelectorAll(".rdx-page").forEach(d=>RDX_IO.observe(d));}
+async function rdxPage(d){const n=+d.dataset.page,doc=RDR.doc;const pg=await doc.getPage(n);const vp=pg.getViewport({scale:RDR.scale});d.style.width=vp.width+"px";d.style.height=vp.height+"px";
+  const r=window.devicePixelRatio||1,c=document.createElement("canvas");c.width=Math.floor(vp.width*r);c.height=Math.floor(vp.height*r);c.style.width=vp.width+"px";c.style.height=vp.height+"px";d.appendChild(c);
+  await pg.render({canvasContext:c.getContext("2d"),viewport:vp,transform:r!==1?[r,0,0,r,0,0]:null}).promise;if(doc!==RDR.doc)return;
+  const al=document.createElement("div");al.className="annlayer";d.appendChild(al);
+  const tl=document.createElement("div");tl.className="textLayer";tl.style.setProperty("--scale-factor",vp.scale);d.appendChild(tl);
+  try{const tc=await pg.getTextContent();await window.pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise;}catch(e){}
+  d.dataset.done="1";drawAnns(d);}
+function drawAnns(d){const n=+d.dataset.page,al=d.querySelector(".annlayer");if(!al)return;al.innerHTML="";
+  annsOf(RDR.id).filter(a=>a.page===n).forEach(a=>a.rects.forEach(r=>{const x=document.createElement("div");x.className=`ann-r k-${a.kind} c-${a.color}${RDR.focus===a.id?" on":""}`;x.dataset.annr=a.id;
+    Object.assign(x.style,{left:r[0]*100+"%",top:r[1]*100+"%",width:r[2]*100+"%",height:r[3]*100+"%"});al.appendChild(x);}));}
+const redrawAll=()=>document.querySelectorAll('#rdx_pages .rdx-page[data-done="1"]').forEach(drawAnns);
+function mergeRects(L){const out=[];L.sort((a,b)=>a[1]-b[1]||a[0]-b[0]).forEach(r=>{const o=out.find(q=>Math.abs(q[1]-r[1])<0.006&&Math.abs(q[3]-r[3])<0.012&&r[0]<=q[0]+q[2]+0.02);
+  if(o){const x2=Math.max(o[0]+o[2],r[0]+r[2]);o[0]=Math.min(o[0],r[0]);o[2]=x2-o[0];}else out.push(r.slice());});return out.map(r=>r.map(v=>Math.round(v*10000)/10000));}
+function rdxRefreshList(){const l=$("#rdx_list");if(!l)return;l.innerHTML=annListHTML();const n=$("#rdx_n");if(n)n.textContent=annsOf(RDR.id).length;bindAnnList();redrawAll();}
+let RDX_T=null;
+function bindAnnList(){const A=annsOf(RDR.id),find=id=>A.find(a=>a.id===id);
+  document.querySelectorAll("#rdx_list [data-atag]").forEach(s=>s.onchange=()=>{const a=find(s.dataset.atag);if(a){a.tag=s.value;save();}});
+  document.querySelectorAll("#rdx_list [data-amemo]").forEach(t=>{t.oninput=()=>{const a=find(t.dataset.amemo);if(!a)return;a.memo=t.value;clearTimeout(RDX_T);RDX_T=setTimeout(save,600);};t.onfocus=()=>{if(RDR.focus!==t.dataset.amemo){RDR.focus=t.dataset.amemo;document.querySelectorAll("#rdx_list .ann").forEach(x=>x.classList.toggle("on",x.dataset.ann===RDR.focus));redrawAll();}};});
+  document.querySelectorAll("#rdx_list [data-adel]").forEach(b=>b.onclick=()=>{const a=find(b.dataset.adel);if(!a)return;if((a.memo||"").trim()&&!confirm("메모가 있는 표시입니다. 지울까요?"))return;S.annots[RDR.id]=A.filter(x=>x!==a);logSync("reading","하이라이트 삭제","ok",(a.text||a.memo||"").slice(0,30));save();rdxRefreshList();});
+  document.querySelectorAll("#rdx_list [data-ago]").forEach(q=>q.onclick=()=>gotoAnn(q.dataset.ago));}
+function gotoAnn(id){const a=annsOf(RDR.id).find(x=>x.id===id);if(!a||!a.page)return;RDR.focus=id;const d=document.querySelector(`#rdx_pages .rdx-page[data-page="${a.page}"]`);
+  if(d){const top=d.getBoundingClientRect().top+window.scrollY+(a.rects[0]?a.rects[0][1]*d.offsetHeight:0)-140;window.scrollTo({top,behavior:"smooth"});}
+  document.querySelectorAll("#rdx_list .ann").forEach(x=>x.classList.toggle("on",x.dataset.ann===id));redrawAll();}
+function focusAnn(id){RDR.focus=id;document.querySelectorAll("#rdx_list .ann").forEach(x=>x.classList.toggle("on",x.dataset.ann===id));redrawAll();const el=document.querySelector(`#rdx_list .ann[data-ann="${id}"]`);if(el){el.scrollIntoView({block:"nearest",behavior:"smooth"});const t=el.querySelector("textarea");if(t)t.focus({preventScroll:true});}}
+function addAnn(kind,color,tag,withMemo){const s=RDR.sel;if(!s)return;const a={id:"A"+uid(),page:s.page,rects:s.rects,text:s.text.slice(0,2000),kind,color,tag,memo:"",at:now()};annsOf(RDR.id).push(a);
+  logSync("reading",kind==="ul"?"밑줄":"하이라이트","ok",`${a.page}쪽 · ${a.text.slice(0,30)}`);save();RDR.sel=null;try{window.getSelection().removeAllRanges();}catch(e){}hideTb();RDR.focus=a.id;rdxRefreshList();if(withMemo)focusAnn(a.id);}
+function hideTb(){const t=$("#rdx_tb");if(t)t.hidden=true;}
+function rdxSelection(e){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount){RDR.sel=null;hideTb();rdxHit(e);return;}const rg=s.getRangeAt(0);
+  const el=n=>n&&(n.nodeType===1?n:n.parentElement);const pd=el(rg.startContainer)&&el(rg.startContainer).closest(".rdx-page");if(!pd||!$("#rdx_pages").contains(pd)){hideTb();return;}
+  const pr=pd.getBoundingClientRect();const raw=[...rg.getClientRects()].filter(r=>r.width>1&&r.height>1&&r.top>=pr.top-2&&r.bottom<=pr.bottom+2).map(r=>[(r.left-pr.left)/pr.width,(r.top-pr.top)/pr.height,r.width/pr.width,r.height/pr.height]);
+  const text=s.toString().replace(/\s+/g," ").trim();if(!raw.length||!text){hideTb();return;}
+  RDR.sel={page:+pd.dataset.page,rects:mergeRects(raw),text};const t=$("#rdx_tb");if(!t)return;t.hidden=false;const last=rg.getBoundingClientRect();
+  const x=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,(e&&e.clientX||last.left)-t.offsetWidth/2)),y=last.bottom+10+t.offsetHeight<innerHeight?last.bottom+10:Math.max(8,last.top-t.offsetHeight-10);Object.assign(t.style,{left:x+"px",top:Math.max(8,Math.min(innerHeight-t.offsetHeight-8,y))+"px"});}
+function rdxHit(e){if(!e)return;const pd=e.target.closest&&e.target.closest(".rdx-page");if(!pd)return;const pr=pd.getBoundingClientRect(),x=(e.clientX-pr.left)/pr.width,y=(e.clientY-pr.top)/pr.height,n=+pd.dataset.page;
+  const a=annsOf(RDR.id).find(a=>a.page===n&&a.rects.some(r=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-0.004&&y<=r[1]+r[3]+0.004));if(a)focusAnn(a.id);}
+BIND.reader=()=>{const it=S.items.find(i=>i.id===RDR.id);const bk=$("#rdx_back");if(bk)bk.onclick=()=>go(RDR.back&&RDR.back!=="reader"?RDR.back:"reading");if(!it)return;
+  const rs=$("#rdx_rs");rs.onchange=()=>{it.read_status=rs.value;it.read_at=now();it.updated=now();rs.className="rs "+(rs.value==="검토 완료"?"done":rs.value==="읽는 중"?"ing":"");logSync("reading","읽기 상태","ok",`${String(it.title).slice(0,30)} → ${rs.value}`);save();};
+  const v=$("#rdx_view");v.oninput=()=>{it.my_view=v.value;it.updated=now();clearTimeout(RDX_T);RDX_T=setTimeout(save,600);};
+  $("#rdx_note").onclick=()=>{const a={id:"A"+uid(),page:0,rects:[],text:"",kind:"note",color:"b",tag:"나의 크리틱",memo:"",at:now()};annsOf(it.id).push(a);save();RDR.focus=a.id;rdxRefreshList();focusAnn(a.id);};
+  const zf=k=>{RDR.zoom=Math.max(0.6,Math.min(2,Math.round((RDR.zoom+k)*10)/10));const zv=$("#rdx_zv");if(zv)zv.textContent=Math.round(RDR.zoom*100)+"%";rdxRender();};$("#rdx_zo").onclick=()=>zf(-0.1);$("#rdx_zi").onclick=()=>zf(0.1);
+  $("#rdx_file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();if(!isPdfBuf(buf))return toast("PDF 파일만 올릴 수 있습니다.");
+    try{await dbPut("data",pdfKey(it.id),{buf,name:f.name,at:now()});}catch(er){return toast("PDF를 보관하지 못했습니다: "+er.message);}
+    if(it.has_fulltext!=="보유")it.has_fulltext="보유";logSync("reading","PDF 올리기","ok",f.name);await flush();RDR.doc=null;RDR.err="";const y=window.scrollY;render();window.scrollTo(0,y);};
+  bindAnnList();
+  document.querySelectorAll("#rdx_tb [data-mk]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const [k,c,t,m]=b.dataset.mk.split(":");addAnn(k,c,t,!!m);};});
+  const box=$("#rdx_pages");box.onmouseup=e=>setTimeout(()=>rdxSelection(e),10);
+  if(!window.__rdxScroll){window.__rdxScroll=true;window.addEventListener("scroll",()=>{if(current==="reader")hideTb();},{passive:true});}
+  if(RDR.doc)rdxRender();else if(!RDR.err&&!RDR.loading){const id=it.id;rdxLoad(it).then(()=>{if(current!=="reader"||RDR.id!==id)return;if(RDR.doc)rdxRender();else{const y=window.scrollY;render();window.scrollTo(0,y);}});}};
+
+/* 독서 목록: 제목을 누르면 읽기 화면 · 하이라이트 수 표시 */
+{const _v=VIEWS.reading;VIEWS.reading=()=>{let h=_v();return h.replace(/<button class="linkish rdt" data-doc="([^"]+)">/g,(m,id)=>`<button class="linkish rdt" data-rdopen="${id}" title="읽기 화면 열기 — PDF에 하이라이트·메모">`)
+   .replace(/(<div class="rdside">)/g,"$1").replace(/<article class="rdrow" data-rd="([^"]+)">([\s\S]*?)<div class="rdside">/g,(m,id,mid)=>{const n=annCount(id);return `<article class="rdrow" data-rd="${id}">${mid}<div class="rdside"><button class="btn sm primary" data-rdopen="${id}">읽기</button>${n?`<span class="tag hlcount" title="하이라이트·메모">✎ ${n}</span>`:""}<button class="btn sm" data-doc="${id}">상세</button>`;});};
+ const _b=BIND.reading;BIND.reading=()=>{_b();document.querySelectorAll("#view [data-rdopen]").forEach(b=>b.onclick=()=>openReader(b.dataset.rdopen));};}
+/* 서가 관리 표: 제목 옆 '읽기' 버튼 */
+{const _b=BIND.manage;BIND.manage=()=>{_b();document.querySelectorAll("#view tr[data-mg]").forEach(tr=>{const id=tr.dataset.mg,t=tr.querySelector("b.t");if(!t||tr.querySelector(".rdopen"))return;const p=S.items.find(i=>i.id===id);if(!p||p.kind!=="paper")return;
+   const n=annCount(id),b=document.createElement("button");b.className="fopen rdopen";b.textContent=n?`읽기 ✎${n}`:"읽기";b.title="읽기 화면 — PDF에 하이라이트·메모";b.onclick=e=>{e.stopPropagation();openReader(id);};(tr.querySelector(".fopen")||t).insertAdjacentElement("afterend",b);});};}
+/* 자료 상세 창: 읽기 화면 열기 */
+{const _o=openItem;openItem=function(id){_o(id);const it=S.items.find(i=>i.id===id);const body=$("#dlgBody");if(!it||it.kind!=="paper"||!body||body.querySelector(".rdopenbar"))return;
+  const n=annCount(id);body.insertAdjacentHTML("afterbegin",`<div class="rdopenbar"><span>${n?`하이라이트·메모 ${n}개`:"PDF를 읽으며 하이라이트·메모를 남기세요"}</span><button class="btn primary sm" id="dlg_rdopen">읽기 화면 열기</button></div>`);$("#dlg_rdopen").onclick=()=>openReader(id);};}
+
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
