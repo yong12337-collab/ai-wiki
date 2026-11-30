@@ -1146,6 +1146,118 @@ select.rs.done{background:#E3F6EA;color:#1F7A45}
 .pvsec-h h2{font-size:22px;margin:10px 0 2px}
 .pvsec-h .hint{margin:0 0 14px}
 #w_pv{margin-top:6px;line-height:1.6}
+/* p66: 목차 칸 */
+.oled{margin-top:4px}
+.olist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.olrow{display:grid;grid-template-columns:28px minmax(0,1fr) 32px 32px 32px;gap:6px;align-items:center}
+.oln{width:26px;height:26px;border-radius:50%;background:#E4EDFF;color:#2350C8;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.olrow input{margin:0}
+.olb{all:unset;cursor:pointer;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#475569;background:#F1F4FA;font-size:14px}
+.olb:hover{background:#E4EAF5}.olb:focus-visible{outline:2px solid #2350C8}
+.olb[disabled]{opacity:.3;cursor:default}
+.olb.del{color:#B42318}
+.olfoot{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.olfoot .hint{margin:0}
+/* p67 */
+.wout{float:right;position:relative;z-index:6;margin-top:4px}
+.woutmenu summary{list-style:none;cursor:pointer}
+.woutmenu summary::-webkit-details-marker{display:none}
+.woutlist{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px rgba(31,42,68,.18);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:220px}
+.woutlist .btn{justify-content:flex-start;text-align:left}
+.woutlist p{margin:0 0 4px;font-size:12px}
+.woutlist a{font-size:12px;margin-top:4px}
+/* p68: 심사 반영 · 저장 막대 */
+.savebar{position:sticky;bottom:14px;z-index:20;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:18px 0 0;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(31,42,68,.14);width:fit-content;margin-left:auto}
+.savebar .hint{margin:0 6px 0 0}
+.rvround{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;flex-wrap:wrap}
+.rvround label{margin:0;font-weight:700}
+.rvround select{width:auto}
+.rvsum{padding:18px 20px}
+.rvsum.empty{padding:14px 18px}
+.rvsum-top{display:flex;gap:18px;align-items:center}
+.rvring{width:92px;height:92px;flex:none}
+.rvsum-n{display:flex;flex-direction:column;gap:4px}
+.rvsum-n>b{font-size:17px;color:#1E3A8A}
+.rvsum-n>span{color:var(--ink2);font-size:13.5px}
+.rvleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:2px}
+.rvleg i,.rvlegdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rvgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;margin-top:16px}
+.rvgrid h3{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.rvrow{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.rvlab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.rvcnt{font-size:12.5px;color:var(--ink3);text-align:right}
+.rvbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#EEF2F9;min-width:80px}
+.rvbar i{display:block;height:100%}
+.rvch .rvbar{width:160px}
+.rvchips{display:flex;gap:4px;flex-wrap:wrap}
+.rvchip{all:unset;cursor:pointer;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.rvchip:focus-visible{outline:2px solid #2350C8}
+.rvfblk{border:1px solid #EEF2F7;border-radius:14px;padding:10px 12px;margin-top:10px;background:#FCFDFF}
+.rvform{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px}
+.rvsel{width:auto;padding:3px 8px;font-size:13px;border-width:2px}
+.rvitem.flash{box-shadow:0 0 0 3px rgba(35,80,200,.35)}
+.rvdraft{margin-top:12px}
+.rvdraft textarea{line-height:1.7}
+.rvprop{margin-top:10px;border:1px solid #DDE7FB;background:#F7FAFF;border-radius:12px;padding:10px 12px}
+.rvedit{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid #E4EAF5;font-size:13.5px;font-weight:400}
+.rvedit input{width:auto;margin-top:3px}
+.rvedit del{display:block;color:#B42318;background:#FDECEC;text-decoration:line-through;padding:2px 4px;border-radius:4px}
+.rvedit ins{display:block;color:#1F7A45;background:#E3F6EA;text-decoration:none;padding:2px 4px;border-radius:4px;margin-top:3px}
+.rvedit em{display:block;font-style:normal;font-size:12px;color:var(--ink3);margin-top:3px}
+.rvedit.nf{opacity:.55}
+.rvframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
+.aucard .row>div .hint{display:block;margin-top:2px}
+@media (max-width:860px){.rvgrid,.rvform{grid-template-columns:1fr}.rvrow{grid-template-columns:110px 1fr 40px}}
+/* p69: 버튼 색 체계 */
+:root{--b-ai:#16A34A;--b-ai2:#15803D;--b-save:#E5484D;--b-save2:#C9373C;--b-go:#2350C8}
+.btn{transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+.btn:active:not([disabled]){transform:translateY(1px)}
+.btn.btn-ai{background:linear-gradient(135deg,#22B35B,var(--b-ai2))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 3px 10px rgba(22,163,74,.25)}
+.btn.btn-ai:hover:not([disabled]){filter:brightness(1.06);box-shadow:0 5px 14px rgba(22,163,74,.32)}
+.btn.btn-ai .aispark{margin-right:5px;font-size:.9em;opacity:.95}
+.btn.btn-save{background:linear-gradient(135deg,#EE5A5F,var(--b-save2))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 3px 10px rgba(229,72,77,.25)}
+.btn.btn-save:hover:not([disabled]){filter:brightness(1.05)}
+.btn.btn-temp{background:#FFF1F1!important;border:1px solid #F5C2C4!important;color:#B4232A!important}
+.btn.btn-del{background:#fff!important;border:1px solid #F1C9C6!important;color:#B42318!important;box-shadow:none}
+.btn.btn-del:hover:not([disabled]){background:#FFF5F4!important}
+.btn.btn-go{background:var(--b-go)!important;border-color:var(--b-go)!important;color:#fff!important}
+.btn.btn-go:hover:not([disabled]){filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none!important;filter:none}
+.btn.ftbtn{display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:#1F2937!important;border:1px solid #DDE3EE!important;font-weight:600;box-shadow:0 1px 3px rgba(31,42,68,.06)}
+.btn.ftbtn:hover:not([disabled]){border-color:#B9C6E0!important;box-shadow:0 4px 12px rgba(31,42,68,.1)}
+.fticon{width:20px;height:24px;flex:none}
+.btn.big.ftbtn .fticon{width:24px;height:29px}
+.menusep{margin:10px 8px 4px;padding-top:10px;border-top:1px dashed #D5DDEB;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8A97AD}
+#menu button.mreview{background:linear-gradient(135deg,#F6F2FF,#EEF2FF)}
+#menu button.mreview[aria-current="true"]{background:linear-gradient(135deg,#E9E1FF,#DCE6FB)}
+#menu button.mreview svg{stroke:#6D4FD6}
+.mbadge{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;background:#F2B84B;color:#5A3B00;border-radius:99px;padding:1px 7px}
+.btnlegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink3)}
+.btnlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* p70: 연한 색 계열 */
+.btn.btn-ai{background:#EAF7EF!important;border:1px solid #BFE5CD!important;color:#1E7A45!important;box-shadow:none!important}
+.btn.btn-ai:hover:not([disabled]){background:#DDF2E5!important;border-color:#A6D9B9!important;filter:none}
+.btn.btn-ai .aispark{color:#3BA66A;opacity:1}
+.btn.btn-save{background:#FDECEC!important;border:1px solid #F4C7C8!important;color:#B83A3F!important;box-shadow:none!important}
+.btn.btn-save:hover:not([disabled]){background:#FBE0E1!important;border-color:#EDB0B2!important;filter:none}
+.btn.btn-temp{background:#FFF8F8!important;border:1px solid #F6DADB!important;color:#C0585C!important}
+.btn.btn-del{background:#fff!important;border:1px solid #F3D9D7!important;color:#C0504A!important}
+.btn.btn-go{background:#EDF3FF!important;border:1px solid #C9D9FB!important;color:#2C55B8!important;box-shadow:none!important}
+.btn.btn-go:hover:not([disabled]){background:#E1EBFF!important;filter:none}
+.segtabs button.on,.admtabs button.on{background:#E6EEFF!important;color:#2348A8!important;font-weight:700}
+.fticon{opacity:.82}
+.mbadge{background:#FDF0D5;color:#9A6A12;border:1px solid #F3DDAE}
+#menu button.mreview{background:#F8F6FE}
+#menu button.mreview[aria-current="true"]{background:#EFEBFC}
+#menu button.mreview svg{stroke:#8A74DB}
+.morelink{font-size:13px;font-weight:600;color:#3B63C4;text-decoration:none;padding:4px 10px;border-radius:99px;background:#EEF3FF}.morelink:hover{background:#E1EAFF}
+/* p71: 중복 배너 제거 · 출력은 버튼만 */
+.pinned[aria-label="연구 기준"]{display:none!important}
+.ws-out>h2,.ws-out>p.hint,.ws-out>label.radio,.ws-out>h3,.ws-out>table{display:none!important}
+.ws-out{padding:22px 24px!important}
+.ws-out .fxdl{margin:0!important}
+
+
 </style>
 </head>
 <body>
@@ -2866,7 +2978,7 @@ VIEWS.write=()=>{ensure6();const D=S.design;if(!DS.ch||!dsChapter(DS.ch))DS.ch=(
   const cnt=c=>{const x=S.writing[c.ch_id]||{};return {chars:(x.text||"").replace(/\s/g,"").length,cites:(x.citations||[]).length,flags:(x.flags||[]).filter(f=>f.status==="검토 필요").length};};
   return `<div class="pinned" role="note" aria-label="연구 기준"><b>연구 목적</b> ${esc(D.fields.purpose.value)||'<span class="hint">미입력</span>'}<br><b>핵심 관점</b> ${esc(D.fields.view.value)||'<span class="hint">미입력</span>'}<br><b>연구 질문</b> ${esc(D.fields.questions.value.split("\n").join(" / "))||'<span class="hint">미입력</span>'}${D.confirmed_at?` <span class="hint">· 설계 v${D.version} 기준</span>`:` <span class="tag warn">설계 미확정</span>`}</div>
   <h1>집필</h1><p class="lead">확정한 목차의 장마다 따로 쓰고 저장합니다. 인용은 [@문헌ID] 표시로 연결되며, 쪽수는 원문을 확인한 경우에만 기록합니다.</p>
-  ${!D.chapters.length?`<div class="notice">목차가 없습니다. 연구 설계에서 목차를 만드세요.</div>`:`<div class="wgrid"><div class="panel chlist"><h3 style="margin-top:0">목차</h3>${D.chapters.map((c,i)=>{const n=cnt(c);return `<button class="chbtn" data-chsel="${c.ch_id}" aria-current="${c.ch_id===DS.ch}"><b>${i+1}. ${esc(c.title)}</b><span>${n.chars.toLocaleString()}자 · 인용 ${n.cites}${n.flags?` · <em>검토 ${n.flags}</em>`:""}</span></button>`;}).join("")}
+  ${!D.chapters.length?`<div class="notice">목차가 없습니다. 연구 설계에서 목차를 만드세요.</div>`:`<div class="wgrid"><div class="panel chlist"><h3 style="margin-top:0">목차</h3>${D.chapters.map((c,i)=>{const n=cnt(c);return `<button class="chbtn" data-chsel="${c.ch_id}" aria-current="${c.ch_id===DS.ch}"><b>${chT(i,c.title)}</b><span>${n.chars.toLocaleString()}자 · 인용 ${n.cites}${n.flags?` · <em>검토 ${n.flags}</em>`:""}</span></button>`;}).join("")}
     <button class="btn sm" id="w_flow" style="margin-top:8px">전체 흐름 보기</button><button class="btn sm" id="w_revall">전체 검토</button><button class="btn sm" id="w_html">원고 내려받기(HTML)</button><button class="btn sm" id="w_txt">TXT</button>
     ${(S.archivedChapters||[]).length?`<p class="hint">보관된 장 ${S.archivedChapters.length}개</p>`:""}${(S.drafts||[]).length?`<p class="hint">이전 버전의 초안 ${S.drafts.length}개는 그대로 보관돼 있습니다.</p>`:""}</div>
   <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(ch.title)}</h2><span class="hint">${w.updated?"마지막 저장 "+fmtTime(w.updated):"아직 저장 안 함"} · 버전 ${w.versions.length}</span></div>
@@ -2899,12 +3011,12 @@ BIND.write=()=>{const D=S.design;if(!D.chapters.length)return;const ch=dsChapter
 };
 function flowDialog(){const D=S.design;const qs=D.fields.questions.value.split("\n").filter(Boolean);
   $("#dlgBody").innerHTML=`<h2>전체 논리 흐름</h2><p class="hint">장마다 다루는 논점·주장·근거 수와 연구 질문과의 연결을 한눈에 봅니다.</p><table class="cmp"><thead><tr><th>장</th><th>핵심 논점</th><th>주장(상태)</th><th>분량·인용</th><th>연구 질문 연결</th><th>검토</th></tr></thead><tbody>${D.chapters.map((c,i)=>{const w=S.writing[c.ch_id]||{};const t=tokSet((w.text||"")+" "+c.points);const qc=qs.map((q,j)=>overlap(tokSet(q),t)>=0.3?`Q${j+1}`:"").filter(Boolean);
-    return `<tr><td><b>${i+1}. ${esc(c.title)}</b></td><td style="white-space:pre-wrap">${esc(c.points.slice(0,160))}</td><td>${c.claim_ids.map(claimById).filter(Boolean).map(x=>`${esc(x.text.slice(0,30))} (${claimStatus(x)})`).join("<br>")||"-"}</td><td>${(w.text||"").replace(/\s/g,"").length.toLocaleString()}자 · 인용 ${(w.citations||[]).length}</td><td>${qc.join(", ")||'<span class="tag warn">연결 약함</span>'}</td><td>${(w.flags||[]).filter(f=>f.status==="검토 필요").length}</td></tr>`;}).join("")}</tbody></table>
+    return `<tr><td><b>${chT(i,c.title)}</b></td><td style="white-space:pre-wrap">${esc(c.points.slice(0,160))}</td><td>${c.claim_ids.map(claimById).filter(Boolean).map(x=>`${esc(x.text.slice(0,30))} (${claimStatus(x)})`).join("<br>")||"-"}</td><td>${(w.text||"").replace(/\s/g,"").length.toLocaleString()}자 · 인용 ${(w.citations||[]).length}</td><td>${qc.join(", ")||'<span class="tag warn">연결 약함</span>'}</td><td>${(w.flags||[]).filter(f=>f.status==="검토 필요").length}</td></tr>`;}).join("")}</tbody></table>
   <p class="hint">${qs.map((q,j)=>`Q${j+1}. ${esc(q)}`).join("<br>")}</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="fl_close">닫기</button></div>`;$("#dlg").showModal();$("#fl_close").onclick=()=>$("#dlg").close();}
 function citedDocs(){const ids=new Set();for(const c of S.design.chapters){const w=S.writing[c.ch_id];if(w)parseCites(w.text).forEach(x=>ids.add(x.doc_id));}return [...ids].map(litById).filter(Boolean);}
 function renderCites(text){return esc(text).replace(/\[@([A-Za-z0-9_\-]+)(?:,\s*(?:p\.?|pp\.?|쪽)\s*([0-9\-–]+))?\]/g,(m,id,pg)=>{const d=litById(id);if(!d)return `(문헌 확인 필요)`;const a=String(d.authors||"저자 미상").split(/[,;]/)[0].trim();return `(${esc(a)}${String(d.authors||"").includes(",")?" 외":""}, ${d.year||"연도 미상"}${pg?`, ${esc(pg)}쪽†`:""})`;});}
 function manuscriptHTML(){const D=S.design,refs=citedDocs().sort((a,b)=>String(a.authors).localeCompare(String(b.authors),"ko")),st=refStyle();
-  const body=D.chapters.map((c,i)=>{const w=S.writing[c.ch_id]||{};return `<h2>${i+1}. ${esc(c.title)}</h2>`+String(w.text||"").split(/\n{2,}/).map(b=>{const out=[];let para=[];const fl=()=>{if(para.length){out.push(`<p>${para.map(renderCites).join("<br>")}</p>`);para=[];}};for(const ln of b.split("\n")){if(/^#{2,}\s/.test(ln)){fl();if(!/^##\s/.test(ln)||ln.replace(/^#+\s*/,"")!==c.title)out.push(`<h3>${esc(ln.replace(/^#+\s*/,""))}</h3>`);}else if(ln.trim())para.push(ln);}fl();return out.join("");}).join("");}).join("\n");
+  const body=D.chapters.map((c,i)=>{const w=S.writing[c.ch_id]||{};return `<h2>${chT(i,c.title)}</h2>`+String(w.text||"").split(/\n{2,}/).map(b=>{const out=[];let para=[];const fl=()=>{if(para.length){out.push(`<p>${para.map(renderCites).join("<br>")}</p>`);para=[];}};for(const ln of b.split("\n")){if(/^#{2,}\s/.test(ln)){fl();if(!/^##\s/.test(ln)||ln.replace(/^#+\s*/,"")!==c.title)out.push(`<h3>${esc(ln.replace(/^#+\s*/,""))}</h3>`);}else if(ln.trim())para.push(ln);}fl();return out.join("");}).join("");}).join("\n");
   const unver=D.chapters.flatMap(c=>((S.writing[c.ch_id]||{}).flags||[]).filter(f=>f.status==="검토 필요").map(f=>`${c.title}: [${f.type}] ${f.sentence.slice(0,80)}`));
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(D.fields.title.value)}</title><style>body{font-family:"Malgun Gothic",sans-serif;max-width:760px;margin:40px auto;line-height:1.8;padding:0 20px}h1{font-size:24px}h2{font-size:19px;margin-top:2em}.note{font-size:13px;color:#666;border-top:1px solid #ccc;margin-top:3em;padding-top:1em}</style></head><body><h1>${esc(D.fields.title.value)}</h1>${body}<h2>참고문헌</h2>${refs.map(p=>`<p>${esc(cite(p,st))}</p>`).join("")}<div class="note"><p>참고문헌 양식: ${esc(refStyleLabel())}. † 표시 쪽수는 원문 확인 기록이 없는 경우 다시 확인하세요.</p>${unver.length?`<p>남은 검토 항목 ${unver.length}건:<br>${unver.map(s=>renderCites(s)).join("<br>")}</p>`:""}</div></body></html>`;}
 function manuscriptText(){const D=S.design;return [D.fields.title.value,"",...D.chapters.map((c,i)=>`${i+1}. ${c.title}\n\n${(S.writing[c.ch_id]||{}).text||""}`),"","참고문헌",...citedDocs().map(p=>cite(p,refStyle()))].join("\n");}
@@ -3489,7 +3601,7 @@ VIEWS.review=()=>{ensure6();const D=S.design;const rows=[];D.chapters.forEach((c
   return `<h1>검토·수정</h1><p class="lead">모든 장의 근거·인용·관련성 검토와 주장별 근거 상태를 한곳에서 봅니다. 표시는 내용을 지우지 않습니다.</p>
   <div class="row" style="margin-bottom:14px"><button class="btn primary" id="rv_all">전체 다시 검토</button>${G.apiKey?`<button class="btn" id="rv_ai">AI 피드백 받기(선택한 장)</button><select id="rv_ch" style="width:auto">${D.chapters.map(c=>`<option value="${c.ch_id}">${esc(c.title)}</option>`).join("")}</select>`:'<span class="hint">AI 피드백은 Claude API 키가 필요합니다</span>'}<span class="progress" id="rv_prog"></span></div>
   <div class="kpis"><div><span>남은 검토</span><b class="${open.length?"warnnum":""}">${open.length}</b><small>전체 ${rows.length}건</small></div><div><span>검증 필요 주장</span><b>${cl.filter(x=>x.st==="검증 필요").length}</b><small>주장 ${cl.length}개</small></div><div><span>인용</span><b>${D.chapters.reduce((a,c)=>a+((S.writing[c.ch_id]||{}).citations||[]).length,0)}</b><small>원문 확인 ${D.chapters.reduce((a,c)=>a+((S.writing[c.ch_id]||{}).citations||[]).filter(x=>x.verified).length,0)}</small></div><div><span>분량</span><b>${D.chapters.reduce((a,c)=>a+String((S.writing[c.ch_id]||{}).text||"").replace(/\s/g,"").length,0).toLocaleString()}</b><small>자</small></div></div>
-  <section><h2>검토 항목</h2>${rows.length?`<div class="tablewrap"><table><thead><tr><th>장</th><th>종류</th><th>문장</th><th>상태</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.f.status!=="검토 필요"?"done":""}"><td>${r.i+1}. ${esc(r.c.title)}</td><td><span class="tag ${/근거|미검증|오류/.test(r.f.type)?"red":"warn"}">${esc(r.f.type)}</span></td><td>${esc(r.f.sentence.slice(0,120))}<div class="hint">${esc(r.f.reason)}</div></td><td><select data-rvf="${r.c.ch_id}|${r.fi}">${["검토 필요","해결","의도대로 유지"].map(s=>`<option ${s===r.f.status?"selected":""}>${s}</option>`).join("")}</select> <button class="btn sm" data-rvgo="${r.c.ch_id}">고치기</button></td></tr>`).join("")}</tbody></table></div>`:'<p class="hint">검토 항목이 없습니다. 장을 쓰고 "전체 다시 검토"를 누르세요.</p>'}</section>
+  <section><h2>검토 항목</h2>${rows.length?`<div class="tablewrap"><table><thead><tr><th>장</th><th>종류</th><th>문장</th><th>상태</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.f.status!=="검토 필요"?"done":""}"><td>${chT(r.i,r.c.title)}</td><td><span class="tag ${/근거|미검증|오류/.test(r.f.type)?"red":"warn"}">${esc(r.f.type)}</span></td><td>${esc(r.f.sentence.slice(0,120))}<div class="hint">${esc(r.f.reason)}</div></td><td><select data-rvf="${r.c.ch_id}|${r.fi}">${["검토 필요","해결","의도대로 유지"].map(s=>`<option ${s===r.f.status?"selected":""}>${s}</option>`).join("")}</select> <button class="btn sm" data-rvgo="${r.c.ch_id}">고치기</button></td></tr>`).join("")}</tbody></table></div>`:'<p class="hint">검토 항목이 없습니다. 장을 쓰고 "전체 다시 검토"를 누르세요.</p>'}</section>
   <section><h2>주장별 근거</h2>${cl.length?`<ul class="plist">${cl.map(x=>`<li><span class="cst cst-${x.st.replace(/[^가-힣]/g,"")}">${x.st}</span> ${x.c.parent?"└ ":""}${esc(x.c.text)} <button class="btn sm" data-rvcl="${x.c.claim_id}">근거 관리</button></li>`).join("")}</ul>`:'<p class="hint">주장이 없습니다. 연구 설계 상세에서 추가할 수 있습니다.</p>'}</section>
   ${S.reviewAI?`<section><h2>AI 피드백 <span class="hint">${esc(S.reviewAI.ch)} · ${fmtTime(S.reviewAI.at)}</span></h2><div class="out">${esc(S.reviewAI.text)}</div></section>`:""}`;};
 BIND.review=()=>{$("#rv_all").onclick=async()=>{S.design.chapters.forEach(c=>reviewChapter(c.ch_id));await flush();toast("모든 장을 검토했습니다.");render();};
@@ -4266,7 +4378,7 @@ let HSEL=new Set();
 VIEWS.history=()=>{const L=S.drafts||[];HSEL=new Set([...HSEL].filter(id=>L.some(x=>x.id===id)));return `<h1>히스토리</h1><p class="lead">AI 집필 → 논문 확인에서 임시저장한 원고가 쌓입니다. 누르면 상세보기, <b>불러오기</b>를 누르면 저장한 단계로 돌아가 이어서 할 수 있습니다.</p>
   ${L.length?`<section class="card"><div class="row hbar"><label class="chk"><input type="checkbox" id="hs_all" ${HSEL.size&&HSEL.size===L.length?"checked":""}> 전체 선택</label><span class="hint">${HSEL.size}개 선택됨 · 전체 ${L.length}개</span><button class="btn sm danger" id="hs_del" ${HSEL.size?"":"disabled"}>선택 삭제</button></div>
    <div class="tablewrap"><table class="htable2"><thead><tr><th></th><th>저장 시각</th><th>제목 · 메모</th><th>글 형태</th><th>진행</th><th></th></tr></thead><tbody>${L.map(sn=>{const st=snapStats(sn);return `<tr data-sn="${sn.id}" class="${HSEL.has(sn.id)?"sel":""}"><td><input type="checkbox" class="hs_ck" data-id="${sn.id}" ${HSEL.has(sn.id)?"checked":""} aria-label="선택"></td><td class="nowrap"><b>${fmtKDate(sn.t)}</b>${sn.auto?'<div><span class="tag warn">자동 저장</span></div>':""}</td><td><b>${esc(sn.title||"(제목 없음)")}</b>${sn.note?`<div class="hint">${esc(sn.note)}</div>`:""}</td><td>${esc(sn.docType)}</td><td class="hint">목차 ${st.chapters}장 · 본문 ${st.chars.toLocaleString()}자<br>참고문헌 ${st.refs}편 · 초록 ${st.abs}</td><td class="nowrap"><button class="btn sm" data-hv="${sn.id}">상세보기</button><button class="btn sm primary" data-hl="${sn.id}">불러오기</button></td></tr>`;}).join("")}</tbody></table></div></section>`
-  :`<section class="card"><p class="hint" style="margin:0">아직 임시저장한 원고가 없습니다. <b>AI 집필 → 5 논문 확인</b>에서 <b>임시저장</b>을 누르면 여기에 쌓입니다.</p><button class="btn primary" style="margin-top:12px" id="hs_go">AI 집필로 가기 →</button></section>`}`;};
+  :`<section class="card"><p class="hint" style="margin:0">아직 임시저장한 원고가 없습니다. <b>AI 집필 → 4 논문 확인</b>에서 <b>임시저장</b>을 누르면 여기에 쌓입니다.</p><button class="btn primary" style="margin-top:12px" id="hs_go">AI 집필로 가기 →</button></section>`}`;};
 BIND.history=()=>{const L=S.drafts||[],find=id=>L.find(x=>x.id===id);const g=$("#hs_go");if(g)g.onclick=()=>{WST="final";go("write");};
   const all=$("#hs_all");if(all)all.onchange=()=>{HSEL=all.checked?new Set(L.map(x=>x.id)):new Set();render();};
   document.querySelectorAll(".hs_ck").forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{c.checked?HSEL.add(c.dataset.id):HSEL.delete(c.dataset.id);render();};});
@@ -6146,7 +6258,7 @@ const pbar=(n,t)=>{const r=t?Math.max(0,Math.min(100,Math.round(n/t*100))):0;ret
     <div class="progrow"><b>평가·최종 원고</b><span>${ev?`AI 평가 ${ev.total.toFixed(1)}점(${ev.n}차)`:"AI 평가 전"} · 최종 원고 ${fin?"저장됨":"미확정"}</span>${pbar((ev?1:0)+(fin?1:0),2)}<a href="#" data-go="${ev?"manuscript":"evaluate"}">열기</a></div></div></section>`;
   h=h.replace(/<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">내 연구<\/h2>[\s\S]*?<\/section>/,prog);
   const LOG=(S.log||[]).slice(0,5);
-  h=h.replace(/<section class="card"><h2>최근 수정한 자료<\/h2>([\s\S]*?)<\/section>/,(m,a)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">최근 작업</h2><a href="#" data-go="history">히스토리 전체 보기 →</a></div>
+  h=h.replace(/<section class="card"><h2>최근 수정한 자료<\/h2>([\s\S]*?)<\/section>/,(m,a)=>`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">히스토리</h2><a href="#" data-go="history" class="morelink">+ 더보기</a></div>
     ${LOG.length?`<ul class="worklog">${LOG.map(l=>`<li><span class="hint">${fmtTime(l.t)}</span> ${esc(fixStr(l.action||""))}${l.msg?` <span class="hint">· ${esc(String(l.msg).slice(0,50))}</span>`:""}</li>`).join("")}</ul>`:'<p class="hint">아직 작업 기록이 없습니다.</p>'}
     <h3 class="subh">최근 수정한 자료</h3>${a}</section>`);
   return h;};}
@@ -6458,7 +6570,7 @@ evHead=function(act){const ev=lastEval(),R=(S.reviews||[]),open=R.filter(r=>r.st
 let RVW={busy:""};
 const RV_ST=["미반영","반영함","반영하지 않음"];
 VIEWS.reviews=()=>{const R=S.reviews||[],D=S.design;ensure6();const rounds=[...new Set(R.map(r=>r.round))].sort();
-  const chOpt=sel=>`<option value="">전체</option>${D.chapters.map((c,i)=>`<option value="${c.ch_id}" ${sel===c.ch_id?"selected":""}>${i+1}. ${esc(c.title)}</option>`).join("")}`;
+  const chOpt=sel=>`<option value="">전체</option>${D.chapters.map((c,i)=>`<option value="${c.ch_id}" ${sel===c.ch_id?"selected":""}>${chT(i,c.title)}</option>`).join("")}`;
   return evHead("reviews")+`<section class="card"><h2>실제 심사 의견 넣기 <span class="tag rvreal">실제 심사</span></h2><p class="hint">학술지·학위논문 심사에서 받은 의견을 붙여 넣으세요. 의견이 여러 개면 빈 줄로 나눕니다. AI 평가와 섞이지 않게 따로 관리합니다.</p>
     <div class="rvform"><div><label for="rv_round">심사 차수</label><input type="text" id="rv_round" value="${esc(rounds[rounds.length-1]||"1차 심사")}"></div><div><label for="rv_who">심사위원</label><input type="text" id="rv_who" value="심사위원 1"></div><div><label for="rv_ch">관련 장</label><select id="rv_ch">${chOpt("")}</select></div></div>
     <label for="rv_text">심사 의견</label><textarea id="rv_text" rows="5" placeholder="예: 2장의 이론적 배경이 연구 질문과 직접 연결되지 않습니다.&#10;&#10;예: 분석 대상 선정 기준을 밝혀 주십시오."></textarea>
@@ -6662,6 +6774,188 @@ TERM_FIX.push(["자료 수집 및 서가","자료 수집"],["선행연구 검토
 H2_STEPS.forEach(x=>{x[0]=x[0].replace("자료 수집 및 서가","자료 수집").replace("평가 및 수정·보완","평가 및 수정");});
 TOUR.forEach(x=>{if(x.t)x.t=fixStr(x.t);if(x.d)x.d=fixStr(x.d);});
 H2_STEPS[2][0]="자료 검토";H2_STEPS[2][1]="원문 읽기·하이라이트·메모";H2_STEPS[3][1]="자료 검토 안에서 종합";
+/* ===== p66: 목차를 '/'로 쓰지 않고 칸으로 — ＋ 장 추가 · 위아래 이동 · 삭제 (저장 형식은 그대로) ===== */
+TERM_FIX.push(["챕터별 관점","장별 관점"]);
+function splitOl(v){return String(v||"").split(/\s*\/\s*|\n+/).map(x=>x.trim()).filter(Boolean);}
+function mountOl(ta){if(!ta||ta.dataset.ol)return;ta.dataset.ol="1";ta.hidden=true;const lb=document.querySelector(`label[for="${ta.id}"]`);
+  const box=document.createElement("div");box.className="oled";ta.after(box);let internal=false;
+  const cur=()=>[...box.querySelectorAll(".olrow input")].map(i=>i.value);
+  const sync=()=>{const v=cur().map(x=>x.replace(/\//g,"·").trim()).filter(Boolean).join(" / ");if(ta.value===v)return;internal=true;ta.value=v;ta.dispatchEvent(new Event("input",{bubbles:true}));internal=false;};
+  const draw=(items,focus)=>{if(!items.length)items=[""];const n=items.length;
+    box.innerHTML=`<ol class="olist">${items.map((t,i)=>`<li class="olrow"><span class="oln" aria-hidden="true">${i+1}</span><input type="text" value="${esc(t)}" placeholder="${i+1}장 제목 (예: ${["서론","이론적 배경","연구 방법","분석 결과","결론"][Math.min(i,4)]})" aria-label="${i+1}번째 장 제목">
+      <button type="button" class="olb" data-up ${i?"":"disabled"} aria-label="${i+1}번째 장 위로" title="위로">↑</button><button type="button" class="olb" data-dn ${i<n-1?"":"disabled"} aria-label="${i+1}번째 장 아래로" title="아래로">↓</button><button type="button" class="olb del" data-del aria-label="${i+1}번째 장 삭제" title="삭제">✕</button></li>`).join("")}</ol>
+      <div class="olfoot"><button type="button" class="btn sm oladd">＋ 장 추가</button><span class="hint">장 제목 칸에서 Enter를 누르면 아래에 새 장이 생깁니다 · ${items.filter(x=>x.trim()).length}개 장</span></div>`;
+    box.querySelectorAll(".olrow").forEach((r,i)=>{const inp=r.querySelector("input");
+      inp.oninput=()=>{sync();const h=box.querySelector(".olfoot .hint");if(h)h.textContent=`장 제목 칸에서 Enter를 누르면 아래에 새 장이 생깁니다 · ${cur().filter(x=>x.trim()).length}개 장`;};
+      inp.onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();const it=cur();it.splice(i+1,0,"");draw(it,i+1);}else if(e.key==="Backspace"&&!inp.value&&cur().length>1){e.preventDefault();const it=cur();it.splice(i,1);draw(it,Math.max(0,i-1));sync();}};
+      r.querySelector("[data-up]").onclick=()=>{const it=cur();[it[i-1],it[i]]=[it[i],it[i-1]];draw(it,i-1);sync();};
+      r.querySelector("[data-dn]").onclick=()=>{const it=cur();[it[i+1],it[i]]=[it[i],it[i+1]];draw(it,i+1);sync();};
+      r.querySelector("[data-del]").onclick=()=>{const it=cur();if((it[i]||"").trim()&&!confirm(`'${it[i]}' 장을 목차에서 뺄까요?`))return;it.splice(i,1);draw(it,Math.min(i,it.length-1));sync();};});
+    box.querySelector(".oladd").onclick=()=>{const it=cur();it.push("");draw(it,it.length-1);};
+    if(focus!=null){const f=box.querySelectorAll(".olrow input")[focus];if(f)f.focus();}};
+  draw(splitOl(ta.value));ta.addEventListener("input",()=>{if(!internal)draw(splitOl(ta.value));});
+  if(lb&&/구분/.test(lb.textContent))lb.textContent="목차";
+  if(lb)lb.onclick=e=>{e.preventDefault();const f=box.querySelector(".olrow input");if(f)f.focus();};}
+{const _b=BIND.setup;BIND.setup=()=>{_b();mountOl($("#st_o"));};}
+{const _s=startDialog;startDialog=function(){_s();const ta=$("#sd_o");mountOl(ta);const ty=$("#sd_type");if(ty){const o=ty.onchange;ty.onchange=e=>{o&&o(e);ta.dispatchEvent(new Event("input"));};}};}
+
+/* ===== p67: 논문 집필에서 바로 출력 ===== */
+{const _v=VIEWS.write;VIEWS.write=()=>{let h=_v();if(current!=="write")return h;
+  const menu=`<div class="wout"><details class="woutmenu"><summary class="btn primary">지금 원고 출력 ▾</summary><div class="woutlist" role="menu"><p class="hint">지금까지 쓴 원고를 양식 적용 상태 그대로 내려받습니다.</p>
+   <button class="btn" role="menuitem" data-wfd="pdf">PDF</button><button class="btn" role="menuitem" data-wfd="hwpx">한글 (HWPX)</button><button class="btn" role="menuitem" data-wfd="docx">워드 (DOCX)</button><button class="btn" role="menuitem" data-wfd="html">HTML</button><button class="btn" role="menuitem" data-wfd="md">Markdown</button>
+   <a href="#" data-gov2="output" class="hint">참고문헌·양식 확인은 최종 원고 → 출력에서 →</a></div></details></div>`;
+  return h.replace(/(<h1>논문 집필<\/h1>)/,menu+"$1");};
+ const _b=BIND.write;BIND.write=()=>{_b();document.querySelectorAll("[data-wfd]").forEach(b=>b.onclick=async()=>{const ws=$("#w_save");if(ws&&ws.onclick){try{await ws.onclick();}catch(e){}}
+   const d=b.closest("details");if(d)d.open=false;try{await finalDownload(b.dataset.wfd);logSync("write","집필 중 출력","ok",b.dataset.wfd.toUpperCase());}catch(e){toast("출력 실패: "+e.message);}});
+  document.addEventListener("click",e=>{const d=document.querySelector(".woutmenu[open]");if(d&&!d.contains(e.target))d.open=false;},{once:true});};}
+/* ===== p68: 심사 반영 메뉴 · 저장 버튼 우측 하단 · 창 바깥 누르면 닫기 · 저자 기본 1명 ===== */
+MENU9.push(["review","심사 반영"]);
+ICONS.review='<path d="M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1z"/><path d="M8 6H6a1 1 0 00-1 1v13a1 1 0 001 1h12a1 1 0 001-1V7a1 1 0 00-1-1h-2"/><path d="M9 14l2 2 4-4"/>';
+VIEW_L.review="심사 반영";SUBVIEW.reviews="review";VIEW_L.reviews="심사 반영";
+{const _g=go;go=function(v){if(v==="reviews")v="review";return _g(v);};}
+/* 평가 및 수정은 다시 두 탭 (AI 평가 · 수정·보완) */
+evHead=function(act){const ev=lastEval();return `<h1>평가 및 수정</h1><p class="lead">AI 평가를 보고 같은 메뉴에서 바로 고칩니다. 고친 뒤 최종 원고를 확정하고, 실제 심사를 받으면 <b>심사 반영</b>에서 반영합니다.</p>
+  <div class="segtabs toptabs" role="tablist" aria-label="평가 및 수정"><button role="tab" data-et="evaluate" aria-selected="${act==="evaluate"}" class="${act==="evaluate"?"on":""}">AI 평가${ev?` · ${ev.total.toFixed(1)}점`:""}</button><button role="tab" data-et="revise" aria-selected="${act==="revise"}" class="${act==="revise"?"on":""}">수정·보완</button></div>`;};
+
+/* ---------- 심사 반영 ---------- */
+const RVS=["미반영","반영함","반영하지 않음"],RVC={"미반영":"#F2B84B","반영함":"#34A86B","반영하지 않음":"#A7B0C0"};
+let RVT={tab:"input",round:"",form:null,prop:{},busy:""};
+const RV=()=>S.reviews||(S.reviews=[]);
+function rvRounds(){const r=[...new Set(RV().map(x=>x.round))];if(RVT.round&&!r.includes(RVT.round))r.push(RVT.round);return r.length?r:["1차 심사"];}
+function rvRound(){const r=rvRounds();if(!r.includes(RVT.round))RVT.round=r[r.length-1];return RVT.round;}
+function rvMs(round){S.reviewMs=S.reviewMs||{};let m=S.reviewMs[round];if(!m){ensure6();m=S.reviewMs[round]={ch:Object.fromEntries(S.design.chapters.map(c=>[c.ch_id,(S.writing[c.ch_id]||{}).text||""])),base_at:(S.finalMs&&S.finalMs.at)||now(),at:now(),applied:null};}
+  S.design.chapters.forEach(c=>{if(!(c.ch_id in m.ch))m.ch[c.ch_id]=(S.writing[c.ch_id]||{}).text||"";});return m;}
+function rvForm(){if(!RVT.form)RVT.form=[{who:`심사위원 ${new Set(RV().filter(r=>r.round===rvRound()).map(r=>r.who)).size+1}`,ch:"",text:""}];return RVT.form;}
+function chName(id){const i=S.design.chapters.findIndex(c=>c.ch_id===id);return i<0?"논문 전체":`${i+1}. ${S.design.chapters[i].title.replace(/^\s*\d+\s*[.)]\s*/,"")}`;}
+function stackBar(L){const t=L.length||1;return `<div class="rvbar" role="img" aria-label="${RVS.map(s=>`${s} ${L.filter(r=>r.status===s).length}건`).join(", ")}">${RVS.map(s=>{const n=L.filter(r=>r.status===s).length;return n?`<i style="width:${n/t*100}%;background:${RVC[s]}" title="${s} ${n}건"></i>`:"";}).join("")}</div>`;}
+function rvSummary(round){const L=RV().filter(r=>r.round===round);if(!L.length)return `<section class="card rvsum empty"><p class="hint" style="margin:0">아직 이번 차수의 심사 의견이 없습니다. 아래에서 심사 의견을 넣으면 반영 현황이 여기에 한눈에 정리됩니다.</p></section>`;
+  const n=s=>L.filter(r=>r.status===s).length,done=n("반영함")+n("반영하지 않음"),pct=Math.round(done/L.length*100);const C=2*Math.PI*34;
+  const ring=`<svg viewBox="0 0 84 84" class="rvring" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#EEF2F9" stroke-width="12"/>${(()=>{let off=0;return RVS.map(s=>{const v=n(s)/L.length*C;const c=`<circle cx="42" cy="42" r="34" fill="none" stroke="${RVC[s]}" stroke-width="12" stroke-dasharray="${v} ${C-v}" stroke-dashoffset="${-off}" transform="rotate(-90 42 42)"/>`;off+=v;return v?c:"";}).join("");})()}<text x="42" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="#1E3A8A">${pct}%</text></svg>`;
+  const who=[...new Set(L.map(r=>r.who))],chs=[...new Set(L.map(r=>r.ch_id||""))].sort((a,b)=>S.design.chapters.findIndex(c=>c.ch_id===a)-S.design.chapters.findIndex(c=>c.ch_id===b));
+  return `<section class="card rvsum"><div class="rvsum-top">${ring}<div class="rvsum-n"><b>${esc(round)} · 의견 ${L.length}건</b><span>처리 ${done}건 (${pct}%)</span><div class="rvleg">${RVS.map(s=>`<span><i style="background:${RVC[s]}"></i>${s} <b>${n(s)}</b></span>`).join("")}</div></div></div>
+   <div class="rvgrid"><div><h3>심사위원별</h3>${who.map(w=>{const W=L.filter(r=>r.who===w);return `<div class="rvrow"><span class="rvlab">${esc(w)}</span>${stackBar(W)}<span class="rvcnt">${W.filter(r=>r.status!=="미반영").length}/${W.length}</span></div>`;}).join("")}</div>
+    <div><h3>목차별</h3>${chs.map(id=>{const W=L.filter(r=>(r.ch_id||"")===id);return `<div class="rvrow"><button class="linkish rvlab" data-rvjump="${id||"all"}">${esc(chName(id))}</button><span class="rvchips">${W.map(r=>`<button class="rvchip" style="background:${RVC[r.status]}" data-rvfocus="${r.id}" title="${esc(r.who)}: ${esc(r.text.slice(0,60))} — ${r.status}"></button>`).join("")}</span><span class="rvcnt">${W.filter(r=>r.status!=="미반영").length}/${W.length}</span></div>`;}).join("")}</div></div></section>`;}
+function rvTabs(){return `<div class="segtabs toptabs" role="tablist" aria-label="심사 반영">${[["input","심사 의견"],["fix","목차별 수정"],["ms","심사 반영 원고"]].map(([k,t])=>`<button role="tab" data-rvt="${k}" aria-selected="${RVT.tab===k}" class="${RVT.tab===k?"on":""}">${t}</button>`).join("")}</div>`;}
+function rvItem(r,opt={}){return `<div class="rvitem st-${RVS.indexOf(r.status)}" data-rv="${r.id}" id="rvi_${r.id}"><div class="row" style="justify-content:space-between"><span><span class="tag rvreal">${esc(r.who||"심사위원")}</span> <span class="hint">${esc(chName(r.ch_id))}</span></span>
+   <span class="row"><label class="sr" for="rvs_${r.id}">반영 여부</label><select id="rvs_${r.id}" data-rvs="${r.id}" class="rvsel" style="border-color:${RVC[r.status]}">${RVS.map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}</select>${opt.del?`<button class="linkbtn ann-del" data-rvdel="${r.id}">삭제</button>`:""}</span></div>
+  <p class="rvtext">${esc(r.text)}</p>
+  ${r.ai?`<div class="rvai"><span class="who ai">AI 수정 방향</span><p>${esc(r.ai)}</p></div>`:""}
+  <label for="rvr_${r.id}" class="hint" style="margin:6px 0 2px">수정 내용 <span class="hint">— 어떻게 고쳤는지(답변서에 들어감)</span></label><textarea id="rvr_${r.id}" data-rvr="${r.id}" rows="2" placeholder="예: 2.3절에 분석 대상 선정 기준을 한 문단 추가하였습니다.">${esc(r.response||"")}</textarea>
+  <div class="row" style="margin-top:6px"><button class="btn sm" data-rvai="${r.id}" ${G.apiKey?"":"disabled title=\"Claude API 키가 필요합니다\""}>${RVT.busy===r.id?"AI가 보는 중…":r.ai?"AI 수정 방향 다시":"AI 수정 방향 보기"}</button></div></div>`;}
+VIEWS.review=()=>{ensure6();const round=rvRound(),L=RV().filter(r=>r.round===round),D=S.design;const m=rvMs(round);
+  const head=`<h1>심사 반영</h1><p class="lead">최종 원고로 받은 실제 심사 의견을 넣고, 목차별로 고친 뒤 <b>반영하기</b>를 누르면 처음 최종 원고와는 별도의 <b>심사 반영 원고</b>가 만들어집니다.</p>
+   <div class="rvround"><label for="rv_round_sel">심사 차수</label><select id="rv_round_sel">${rvRounds().map(r=>`<option ${r===round?"selected":""}>${esc(r)}</option>`).join("")}</select><button class="btn sm" id="rv_round_new">＋ 새 차수</button>${m.applied?`<span class="tag good">반영 원고 ${fmtTime(m.applied)}</span>`:""}</div>${rvTabs()}`;
+  const chOpt=sel=>`<option value="">논문 전체</option>${D.chapters.map((c,i)=>`<option value="${c.ch_id}" ${sel===c.ch_id?"selected":""}>${chT(i,c.title)}</option>`).join("")}`;
+  let body="";
+  if(RVT.tab==="input"){const F=rvForm();
+    body=rvSummary(round)+`<section class="card rvin"><div class="row" style="justify-content:space-between"><h2 style="margin:0">심사 의견 넣기 <span class="tag rvreal">실제 심사</span></h2><button class="btn sm" id="rvf_add">＋ 심사 의견 추가</button></div>
+     <p class="hint">심사위원마다 칸을 하나씩 씁니다. 한 칸에 의견이 여러 개면 빈 줄로 나누면 각각 따로 들어갑니다.</p>
+     ${F.map((f,i)=>`<div class="rvfblk" data-rvf="${i}"><div class="rvform"><div><label for="rvf_who_${i}">심사위원</label><input type="text" id="rvf_who_${i}" data-rvfk="who" value="${esc(f.who)}"></div><div><label for="rvf_ch_${i}">관련 장</label><select id="rvf_ch_${i}" data-rvfk="ch">${chOpt(f.ch)}</select></div>${F.length>1?`<button class="linkbtn ann-del" data-rvfdel="${i}" style="align-self:end">이 칸 지우기</button>`:"<span></span>"}</div>
+      <label for="rvf_t_${i}">심사 의견</label><textarea id="rvf_t_${i}" data-rvfk="text" rows="4" placeholder="예: 2장의 이론이 연구 질문과 연결되지 않습니다.&#10;&#10;예: 분석 대상 선정 기준을 밝혀 주십시오.">${esc(f.text)}</textarea></div>`).join("")}</section>
+     ${L.length?`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">넣은 의견 ${L.length}건</h2><button class="btn sm" id="rv_copy">답변서 복사</button></div>${L.map(r=>rvItem(r,{del:true})).join("")}</section>`:""}`;}
+  else if(RVT.tab==="fix"){const groups=[...D.chapters.map(c=>c.ch_id),""];
+    body=rvSummary(round)+(L.length?groups.map(id=>{const W=L.filter(r=>(r.ch_id||"")===id);if(!W.length&&id==="")return "";const P=RVT.prop[id];const txt=id?m.ch[id]||"":"";
+      return `<section class="card rvch" id="rvch_${id||"all"}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(chName(id))}</h2><span class="row">${stackBar(W)}<span class="rvcnt">${W.filter(r=>r.status!=="미반영").length}/${W.length}</span></span></div>
+       ${W.length?W.map(r=>rvItem(r)).join(""):'<p class="hint">이 장에 대한 심사 의견은 없습니다. 필요하면 아래 원고를 직접 고치세요.</p>'}
+       ${id?`<details class="sub rvdraft" ${W.length?"open":""}><summary>이 장의 심사 반영 원고 <span class="hint">— 처음 최종 원고는 그대로 두고 여기서 고칩니다 · ${bodyChars(txt).toLocaleString()}자</span></summary>
+        <label for="rvd_${id}" class="sr">이 장의 심사 반영 원고</label><textarea id="rvd_${id}" data-rvd="${id}" rows="10">${esc(txt)}</textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sm primary" data-rvprop="${id}" ${W.length&&G.apiKey?"":"disabled"} title="${!G.apiKey?"Claude API 키가 필요합니다":!W.length?"이 장의 심사 의견이 없습니다":""}">${RVT.busy==="p:"+id?"AI가 수정안을 만드는 중…":"심사 의견 반영 AI 수정안"}</button><button class="btn sm" data-rvreset="${id}">처음 최종 원고로 되돌리기</button></div>
+        ${P?`<div class="rvprop"><b>AI 수정안 ${P.length}곳</b> <span class="hint">고를 것만 체크하고 적용하세요. 원고에서 찾지 못한 곳은 적용할 수 없습니다.</span>${P.map((e,k)=>{const found=txt.includes(e.find);return `<label class="rvedit ${found?"":"nf"}"><input type="checkbox" data-rvek="${id}|${k}" ${found?"checked":"disabled"}><span><del>${esc(e.find)}</del><ins>${esc(e.replace)}</ins><em>${esc(e.why||"")}${e.op?` · ${esc((RV().find(r=>r.id===e.op)||{}).who||"")}`:""}${found?"":" · 원고에서 찾지 못함"}</em></span></label>`;}).join("")}
+         <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm" data-rvpx="${id}">버리기</button><button class="btn sm primary" data-rvpa="${id}">고른 수정안 적용</button></div></div>`:""}</details>`:""}</section>`;}).join(""):`<section class="card"><p class="hint">먼저 <b>심사 의견</b> 탭에서 의견을 넣으세요.</p></section>`);}
+  else{const changed=D.chapters.filter(c=>(m.ch[c.ch_id]||"")!==((S.writing[c.ch_id]||{}).text||"")).length;
+    body=`<section class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">심사 반영 원고 <span class="hint">${esc(round)}</span></h2><p class="hint" style="margin:4px 0 0">${m.applied?`${fmtTime(m.applied)}에 반영 · `:"아직 반영하기를 누르지 않았습니다 · "}처음 최종 원고와 다른 장 ${changed}개 · 의견 ${L.length}건 중 처리 ${L.filter(r=>r.status!=="미반영").length}건</p></div>
+      <div class="wout" style="float:none"><details class="woutmenu"><summary class="btn primary">심사 반영 원고 출력 ▾</summary><div class="woutlist" role="menu">${["pdf","hwpx","docx","html","md"].map(k=>`<button class="btn" role="menuitem" data-rvfd="${k}">${{pdf:"PDF",hwpx:"한글 (HWPX)",docx:"워드 (DOCX)",html:"HTML",md:"Markdown"}[k]}</button>`).join("")}</div></details></div></div>
+      <iframe class="rvframe" id="rv_frame" title="심사 반영 원고 미리보기"></iframe></section>`;}
+  return head+body+`<div class="savebar"><span class="hint">${RVT.tab==="ms"?"원래 최종 원고는 최종 원고 메뉴에 그대로 있습니다.":"입력하면 임시로 기억되고, 저장을 눌러야 확정됩니다."}</span><button class="btn" id="rv_save">${RVT.tab==="input"?"의견 저장":"저장"}</button>${RVT.tab==="ms"?`<button class="btn primary" id="rv_back">목차별 수정으로</button>`:`<button class="btn primary" id="rv_apply">반영하기 →</button>`}</div>`;};
+function withRvTexts(round,fn){const m=rvMs(round),keep={};S.design.chapters.forEach(c=>{const w=S.writing[c.ch_id];if(!w)return;keep[c.ch_id]=w.text;w.text=m.ch[c.ch_id]||"";});
+  const restore=()=>Object.entries(keep).forEach(([id,t])=>{S.writing[id].text=t;});try{const r=fn();if(r&&r.then)return r.finally(restore);restore();return r;}catch(e){restore();throw e;}}
+async function rvAiEdits(id){const round=rvRound(),m=rvMs(round),W=RV().filter(r=>r.round===round&&r.ch_id===id&&r.status!=="반영하지 않음");const ch=dsChapter(id);
+  const r=parseJSON(await callClaude(`${projectContext()}\n연구자의 통합 관점: ${String(S.settings.view||"(없음)").slice(0,1200)}\n\n「${ch.title}」 장에 대한 실제 심사위원 의견과 연구자가 정한 수정 내용입니다.\n${W.map(r=>`(${r.id}) ${r.who}: ${r.text}\n   → 연구자 수정 내용: ${r.response||"(아직 없음)"}`).join("\n")}\n\n[현재 원고]\n${(m.ch[id]||"").slice(0,30000)}\n\n심사 의견을 반영하도록 원고에서 고칠 곳을 제안하세요. 연구자의 수정 내용이 있으면 그대로 따르세요. 인용 표시 [@id]와 각주 [^...]는 유지하고, 새 출처·쪽수·직접 인용문을 지어내지 마세요.\n반드시 JSON만: {"edits":[{"op":"근거가 된 의견 id","find":"현재 원고에 있는 문장을 한 글자도 바꾸지 말고 그대로(30~200자)","replace":"고친 문장(문단을 더할 때는 원래 문장 + 새 문단)","why":"한 줄"}]} 2~10개`,6000));
+  RVT.prop[id]=(r.edits||[]).filter(e=>e&&e.find&&e.replace);}
+BIND.review=()=>{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};const round=rvRound(),m=rvMs(round);const find=id=>RV().find(r=>r.id===id);
+  document.querySelectorAll("[data-rvt]").forEach(b=>b.onclick=()=>{RVT.tab=b.dataset.rvt;render();window.scrollTo(0,0);});
+  const rs=$("#rv_round_sel");rs.onchange=()=>{RVT.round=rs.value;RVT.form=null;RVT.prop={};render();};
+  $("#rv_round_new").onclick=()=>{const R=rvRounds();const nx=`${(parseInt(R[R.length-1])||R.length)+1}차 심사`;const v=prompt("새 심사 차수 이름",nx);if(!v)return;RVT.round=v.trim();RVT.form=null;RVT.tab="input";
+    const prev=S.reviewMs&&S.reviewMs[R[R.length-1]];if(prev&&prev.applied){S.reviewMs[RVT.round]={ch:Object.assign({},prev.ch),base_at:prev.applied,at:now(),applied:null};}render();};
+  /* 입력 폼 */
+  const F=RVT.form;if(F){document.querySelectorAll("[data-rvf]").forEach(bl=>{const i=+bl.dataset.rvf;bl.querySelectorAll("[data-rvfk]").forEach(e=>e.oninput=e.onchange=()=>{F[i][e.dataset.rvfk]=e.value;});});
+    document.querySelectorAll("[data-rvfdel]").forEach(b=>b.onclick=()=>{F.splice(+b.dataset.rvfdel,1);rer();});}
+  const ad=$("#rvf_add");if(ad)ad.onclick=()=>{const F=rvForm();const used=new Set([...RV().filter(r=>r.round===round).map(r=>r.who),...F.map(f=>f.who)]);let k=1;while(used.has(`심사위원 ${k}`))k++;F.push({who:`심사위원 ${k}`,ch:"",text:""});rer();setTimeout(()=>{const t=document.querySelector(`#rvf_t_${F.length-1}`);if(t)t.focus();},50);};
+  document.querySelectorAll("[data-rvs]").forEach(s=>s.onchange=()=>{const r=find(s.dataset.rvs);if(r){r.status=s.value;r.st_at=now();save();rer();}});
+  document.querySelectorAll("[data-rvr]").forEach(t=>t.oninput=()=>{const r=find(t.dataset.rvr);if(r){r.response=t.value;clearTimeout(RD_T);RD_T=setTimeout(save,600);}});
+  document.querySelectorAll("[data-rvdel]").forEach(b=>b.onclick=()=>{if(!confirm("이 심사 의견을 지울까요?"))return;S.reviews=RV().filter(r=>r.id!==b.dataset.rvdel);save();rer();});
+  document.querySelectorAll("[data-rvai]").forEach(b=>b.onclick=async()=>{const r=find(b.dataset.rvai);if(!r)return;RVT.busy=r.id;rer();try{const t=r.ch_id?rvMs(round).ch[r.ch_id]:"";await reviewAI(r);logSync("write","심사 의견 AI 수정 방향","ok",r.text.slice(0,30));await flush();}catch(e){toast("AI 수정 방향 실패: "+e.message);}RVT.busy="";rer();});
+  document.querySelectorAll("[data-rvjump],[data-rvfocus]").forEach(b=>b.onclick=()=>{const id=b.dataset.rvfocus;const go2=()=>{const el=id?$("#rvi_"+id):$("#rvch_"+b.dataset.rvjump);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1500);}};if(RVT.tab!=="fix"){RVT.tab="fix";render();setTimeout(go2,60);}else go2();});
+  const cp=$("#rv_copy");if(cp)cp.onclick=async()=>{const L=RV().filter(r=>r.round===round);const txt=`${S.settings.topic||S.settings.name} — ${round} 답변서\n\n`+L.map((r,i)=>`${i+1}. [${r.who}] (${chName(r.ch_id)}) ${r.text}\n→ ${r.status}: ${r.response||"(수정 내용 작성 필요)"}`).join("\n\n");try{await navigator.clipboard.writeText(txt);toast("답변서를 복사했습니다.");}catch(e){toast("복사하지 못했습니다.");}};
+  /* 목차별 수정 */
+  document.querySelectorAll("[data-rvd]").forEach(t=>t.oninput=()=>{m.ch[t.dataset.rvd]=t.value;m.at=now();clearTimeout(RD_T);RD_T=setTimeout(save,700);});
+  document.querySelectorAll("[data-rvreset]").forEach(b=>b.onclick=()=>{if(!confirm("이 장을 처음 최종 원고로 되돌릴까요? 심사 반영으로 고친 내용이 사라집니다."))return;m.ch[b.dataset.rvreset]=(S.writing[b.dataset.rvreset]||{}).text||"";save();rer();});
+  document.querySelectorAll("[data-rvprop]").forEach(b=>b.onclick=async()=>{const id=b.dataset.rvprop;RVT.busy="p:"+id;rer();try{await rvAiEdits(id);logSync("write","심사 반영 AI 수정안","ok",chName(id));}catch(e){toast("AI 수정안 실패: "+e.message);}RVT.busy="";rer();});
+  document.querySelectorAll("[data-rvpx]").forEach(b=>b.onclick=()=>{delete RVT.prop[b.dataset.rvpx];rer();});
+  document.querySelectorAll("[data-rvpa]").forEach(b=>b.onclick=()=>{const id=b.dataset.rvpa,P=RVT.prop[id]||[];let t=m.ch[id]||"",n=0;
+    document.querySelectorAll(`[data-rvek^="${id}|"]:checked`).forEach(c=>{const e=P[+c.dataset.rvek.split("|")[1]];if(e&&t.includes(e.find)){t=t.replace(e.find,e.replace);n++;const r=find(e.op);if(r&&r.status==="미반영"){r.status="반영함";r.st_at=now();}}});
+    m.ch[id]=t;m.at=now();delete RVT.prop[id];logSync("write","심사 반영 수정안 적용","ok",`${chName(id)} ${n}곳`);save();toast(`${n}곳을 고쳤습니다. 반영 여부도 '반영함'으로 바꿨습니다.`);rer();});
+  /* 저장 · 반영하기 */
+  const sv=$("#rv_save");sv.onclick=async()=>{let added=0;if(RVT.tab==="input"&&RVT.form){RVT.form.forEach(f=>{f.text.split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean).forEach(t=>{RV().push({id:"RV"+uid(),round,who:f.who.trim()||"심사위원",ch_id:f.ch,text:t,status:"미반영",response:"",ai:"",at:now()});added++;});});if(added)RVT.form=null;}
+    logSync("write","심사 반영 저장","ok",`${round}${added?` · 의견 ${added}건 추가`:""}`);await flush();toast(added?`심사 의견 ${added}건을 저장했습니다.`:"저장했습니다.");rer();};
+  const ap=$("#rv_apply");if(ap)ap.onclick=async()=>{if(RVT.tab==="input"&&RVT.form&&RVT.form.some(f=>f.text.trim()))await sv.onclick();const L=RV().filter(r=>r.round===round);
+    if(!L.length)return toast("먼저 심사 의견을 넣으세요.");const open=L.filter(r=>r.status==="미반영").length;if(open&&!confirm(`아직 '미반영'인 의견이 ${open}건 있습니다. 지금 상태로 심사 반영 원고를 만들까요?`))return;
+    m.applied=now();try{takeSnapshot(`${round} 심사 반영`,true,"manuscript");}catch(e){}logSync("write","심사 반영하기","ok",`${round} · 처리 ${L.length-open}/${L.length}`);await flush();RVT.tab="ms";render();window.scrollTo(0,0);toast("심사 반영 원고를 만들었습니다. 처음 최종 원고는 그대로 남아 있습니다.");};
+  const bk=$("#rv_back");if(bk)bk.onclick=()=>{RVT.tab="fix";render();};
+  /* 반영 원고 미리보기·출력 */
+  const fr=$("#rv_frame");if(fr){try{fr.srcdoc=withRvTexts(round,()=>printHtml(finalModel()));}catch(e){fr.srcdoc=`<p style="font-family:sans-serif">미리보기를 만들지 못했습니다: ${esc(e.message)}</p>`;}}
+  document.querySelectorAll("[data-rvfd]").forEach(b=>b.onclick=async()=>{const d=b.closest("details");if(d)d.open=false;try{await withRvTexts(round,()=>finalDownload(b.dataset.rvfd));logSync("write","심사 반영 원고 출력","ok",b.dataset.rvfd.toUpperCase());}catch(e){toast("출력 실패: "+e.message);}});};
+TOUR.splice(TOUR.length-1,0,{v:"review",sel:".toptabs",t:"심사 반영",d:"최종 원고로 받은 실제 심사 의견을 넣고, 목차별로 고친 뒤 반영하기를 누르면 별도의 심사 반영 원고가 만들어집니다."});
+{const _n=nextStep;nextStep=function(){const r=_n();if(r[0]==="최종 원고를 내려받으세요"&&(S.reviews||[]).some(x=>x.status==="미반영"))return ["심사 의견을 반영하세요",`미반영 심사 의견 ${(S.reviews||[]).filter(x=>x.status==="미반영").length}건이 있습니다.`,"review","심사 반영으로 →"];return r;};}
+
+/* ---------- 저장 버튼은 우측 하단 ---------- */
+{const _b=BIND.setup;BIND.setup=()=>{_b();const sv=$("#st_save");if(sv&&sv.parentElement&&!sv.parentElement.classList.contains("savebar")){sv.parentElement.classList.add("savebar");}};}
+/* ---------- 창 바깥을 누르면 닫기 ---------- */
+document.addEventListener("mousedown",e=>{const d=$("#dlg");if(d&&d.open&&e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){d.close();}}
+  ["#aif_overlay","#adm_panel"].forEach(sel=>{const o=$(sel);if(o&&e.target===o&&o.offsetParent!==null){const x=o.querySelector("#aifp_x,[id$='_x'],[id$='close'],button[aria-label='닫기']")||[...o.querySelectorAll("button")].find(b=>/^(닫기|✕|×)$/.test(b.textContent.trim()));if(x)x.click();else o.remove();}});
+  const pop=$("#h2_pop");if(pop&&!pop.contains(e.target)&&!e.target.closest("[data-h2pop]")){const x=$("#h2_popx");if(x)x.click();}},true);
+{const d=$("#dlg");if(d)d.addEventListener("close",()=>{if(current&&S&&["manage","collect","reading"].includes(current)){}});}
+
+/* ---------- 저자: 기본 1명 · 카드 우측 상단 '저자 추가' ---------- */
+authorsOf=function(){const s=S.settings;if(!Array.isArray(s.authors)||!s.authors.length){const p=G.profile||{},F=S.front||{};s.authors=[{name:F.author||p.name||"",en:"",aff:F.affiliation||p.affil||"",role:"제1저자",email:""}];}
+  if(!s.__auclean){if(s.authors.length>1)s.authors=s.authors.filter((a,i)=>i===0||String(a.name||a.en||a.aff||a.email||"").trim());s.__auclean=true;}return s.authors;};
+authorsCard=function(){const A=authorsOf();return `<section class="card aucard"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">저자</h2><span class="hint">논문 첫 장의 저자 줄, 영문 초록, 맨 끝 저자 정보에 들어갑니다</span></div><button class="btn sm" id="au_add" type="button">＋ 저자 추가</button></div>
+  <div class="aulist">${A.map((a,i)=>`<div class="aurow" data-ai="${i}"><span class="aulab">저자 ${i+1}</span>
+   <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름 (예: 장용철)" aria-label="저자 ${i+1} 이름">
+   <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름 (예: Jang Yongcheol)" aria-label="저자 ${i+1} 영문 이름">
+   <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속 (예: 한국외국어대학교 ○○학과 석사과정)" aria-label="저자 ${i+1} 소속">
+   <select data-af="role" aria-label="저자 ${i+1} 역할">${ROLES_AU.map(r=>`<option ${a.role===r?"selected":""}>${r}</option>`).join("")}</select>
+   <input type="text" data-af="email" value="${esc(a.email)}" placeholder="이메일(선택)" aria-label="저자 ${i+1} 이메일">
+   ${i>=1?`<button class="btn sm" data-audel="${i}" aria-label="저자 ${i+1} 지우기">✕</button>`:"<span></span>"}</div>`).join("")}</div></section>`;};
+/* 자료 검토의 메모 이름: '자료에 대한 관점' (저자의 관점은 연구 설계) */
+ANN_TAGS.splice(ANN_TAGS.indexOf("나의 관점"),1,"자료에 대한 관점");
+{const _v=VIEWS.reader;VIEWS.reader=()=>_v().replace("＋ 나의 관점 메모","＋ 자료에 대한 관점").replace("이 논문에 대한 나의 관점·크리틱·대치 관점을 모두 여기 메모로 남깁니다.","이 자료에 대한 관점·크리틱·대치 관점을 여기 메모로 남깁니다. 논문 전체에 대한 저자의 관점은 연구 설계에서 씁니다.");
+ const _b=BIND.reader;BIND.reader=()=>{_b();const n=$("#rdx_note"),it=S.items.find(i=>i.id===RDR.id);if(n&&it)n.onclick=()=>{const book=/단행본/.test(it.doc_type||"");const a={id:"A"+uid(),page:0,rects:[],text:"",kind:"note",color:"b",tag:book?"인사이트 리뷰":"자료에 대한 관점",memo:"",at:now()};annsOf(it.id).push(a);save();RDR.focus=a.id;rdxRefreshList();focusAnn(a.id);};};}
+{const _a=annsOf;annsOf=function(id){const A=_a(id);A.forEach(a=>{if(a.tag==="나의 관점")a.tag="자료에 대한 관점";});return A;};}
+
+/* ===== p69: 버튼 색 통일(AI=초록 · 저장=빨강 · 삭제=빨간 글씨 · 이동=파랑) · 출력 파일 아이콘 · 사이드바 심사 단계 구분 ===== */
+const BTN_RULES=[
+  ["del",/삭제|지우기|초기화|버리기|되돌리기|빼기/],
+  ["temp",/임시\s?저장/],
+  ["save",/저장/],
+  ["ai",/(^|[^가-힣A-Za-z])AI(?![가-힣]*\s?분석\s?보기)|평가 받기|다시 평가|종합 분석|제안 받기|원문으로 서지|양식 파악|수정안 만들기|수정안 일괄|AI 수정안|분류하기|추천대로/]];
+TERM_FIX.push(["원문 읽기으로","원문 읽기로"],["검토 메모으로","검토 메모로"]);
+function ftIcon(k){const M={pdf:["#E5484D","PDF"],hwpx:["#1C8FC7","HWP"],docx:["#2B63D9","DOC"],html:["#EE6A2B","HTML"],md:["#334155","MD"]};const m=M[k];if(!m)return "";
+  return `<svg class="fticon" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 1h15l7 7v23a2 2 0 01-2 2H3a2 2 0 01-2-2V3a2 2 0 012-2z" fill="#fff" stroke="${m[0]}" stroke-width="1.6"/><path d="M18 1v5a2 2 0 002 2h5" fill="none" stroke="${m[0]}" stroke-width="1.6"/><rect x="0" y="17" width="${m[1].length>3?28:24}" height="11" rx="2.5" fill="${m[0]}"/><text x="${m[1].length>3?14:12}" y="25.4" text-anchor="middle" font-size="${m[1].length>3?7.2:8}" font-weight="800" fill="#fff" font-family="Arial,sans-serif">${m[1]}</text></svg>`;}
+function styleButtons(root){(root||document).querySelectorAll(".btn:not([data-bc])").forEach(b=>{b.dataset.bc="1";const t=(b.textContent||"").trim();
+  const fk=b.dataset.fd||b.dataset.wfd||b.dataset.rvfd||b.dataset.out;if(fk&&ftIcon(fk)&&!b.querySelector(".fticon")){b.insertAdjacentHTML("afterbegin",ftIcon(fk));b.classList.add("ftbtn");return;}
+  if(b.tagName==="SUMMARY"||b.closest(".vtoggle,.segtabs,.hubtabs,.tchips"))return;
+  if(b.classList.contains("danger")){b.classList.add("btn-del");return;}
+  for(const [k,re] of BTN_RULES){if(re.test(t)){b.classList.add("btn-"+k);if(k==="ai"&&!b.querySelector(".aispark"))b.insertAdjacentHTML("afterbegin",'<span class="aispark" aria-hidden="true">✦</span>');return;}}
+  if(/→\s*$|^다음[: ]|열기$/.test(t))b.classList.add("btn-go");});}
+let STB_RAF=0;new MutationObserver(()=>{if(STB_RAF)return;STB_RAF=requestAnimationFrame(()=>{STB_RAF=0;styleButtons(document);decorateMenu();});}).observe(document.body,{childList:true,subtree:true});
+function decorateMenu(){const m=$("#menu");if(!m||!S)return;const b=m.querySelector('button[data-v="review"]');if(!b)return;
+  if(!m.querySelector(".menusep"))b.insertAdjacentHTML("beforebegin",'<div class="menusep" role="presentation"><span>심사 단계</span></div>');b.classList.add("mreview");
+  const n=(S.reviews||[]).filter(r=>r.status==="미반영").length;let bd=b.querySelector(".mbadge");if(n){if(!bd){bd=document.createElement("em");bd.className="mbadge";b.appendChild(bd);}if(bd.textContent!==String(n)){bd.textContent=n;bd.title=`미반영 심사 의견 ${n}건`;}}else if(bd)bd.remove();}
+render=(f=>function(){f();try{styleButtons(document);decorateMenu();}catch(e){}})(render);
+
+/* p72: 장 제목에 이미 번호(Ⅰ. 1. 제1장 등)가 있으면 앞 번호를 붙이지 않음 */
+function chT(i,t){t=String(t||"");return /^\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]+|[IVXL]+|\d+|제\s*\d+\s*[장부편]|[가-하])\s*[.)．]/.test(t)||/^\s*제\s*\d+\s*[장부편]/.test(t)?esc(t):`${i+1}. ${esc(t)}`;}
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
