@@ -1532,6 +1532,25 @@ label[for="st_o"]{display:none!important}
 #menu button{color:#2E2E2E}
 #menu .nmeta{color:#6A6A66}
 [data-wst][aria-selected="true"]{box-shadow:inset 0 0 0 1.5px #9A9A96,8px 8px 20px rgba(170,170,170,.26)!important}
+/* p91 */
+#view h1 + p.lead{display:none!important}
+#view .hero h1 + p.lead{display:block!important}
+#view h1{display:flex;align-items:center;gap:14px}
+.ptico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:0 0 auto}
+/* 단계 칸 폭 통일 */
+.hubtabs button,.hubtabs.wstabs button{flex:0 0 250px!important;width:250px!important;min-width:0;min-height:72px}
+.hubtabs .ht{min-width:0;flex:1}
+.hubtabs .ht small{white-space:normal;display:block;line-height:1.35}
+#view h1{margin-bottom:24px!important}
+#pp_goview{display:none!important}
+/* 선택 표시: 진한 테두리 대신 연한 회색 */
+[data-wst][aria-selected="true"],.hubtabs button[aria-selected="true"]{background:linear-gradient(180deg,#F2F2F1,#E8E8E6)!important;box-shadow:0 8px 20px rgba(120,120,120,.22),inset 0 1px 0 #fff!important;border-color:#E2E2DF!important}
+.typecards label.on{background:linear-gradient(180deg,#F2F2F1,#E6E6E3)!important;border:1px solid #DCDCD8!important;box-shadow:0 8px 20px rgba(120,120,120,.2),inset 0 1px 0 #fff!important}
+.typecards label.on b,.typecards label.on small{color:#1E1E1E!important}
+.ppnote{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#FFF8E8;border:1px solid #F5E3B5;color:#6B4E12}
+.ppnote a{color:#6B4E12;font-weight:700}
+/* 자료 모으기 아래 간격 */
+.hubtabs + .srctabs,.hubtabs ~ .srctabs{margin-top:26px!important}
 </style></head>
 <body>
 <div class="app">
@@ -7333,6 +7352,23 @@ PANES.pdf={html:()=>`<div class="panel"><h2>PDF 올리기</h2>${dropZoneHTML()}<
     h=h.replace(/(<textarea id="st_novelty"[\s\S]*?<\/textarea>)/,"$1"+m[0].replace("연구 질문 (한 줄에 하나)","연구 질문 <small>(한 줄에 하나)</small>"));
     h=h.replace("<h2>연구 질문과 목차</h2>","<h2>목차</h2>");}
   return h;};}
+/* p91: 설명 문구 정리 · 집필 준비 간소화 · 페이지 제목 아이콘 */
+{const _w=VIEWS.write;VIEWS.write=()=>{let h=_w();
+  h=h.replace(/(<h2 id="prep_h"[^>]*>집필 준비)\s*<span class="hint">[\s\S]*?<\/span>/,"$1");
+  {const i=h.indexOf('<div class="prep-grid two">'),j=h.indexOf('<div class="row" style="justify-content:space-between;margin-top:10px">',i);
+   if(i>=0&&j>i){const g=h.slice(i,j);const need=/class="tag warn"/.test(g);
+    h=h.slice(0,i)+(need?`<p class="ppnote">연구 설계의 <b>도출하고자 하는 결론</b>을 20자 이상 적어야 논문 집필이 열립니다. <a href="#" data-gov2="setup">연구 설계로 가기</a></p>`:"")+h.slice(j);}}
+  h=h.replace(/<button class="btn btn-go" id="pp_goview"[^>]*>[\s\S]*?<\/button>/,"<span></span>");
+  return h;};}
+function decorateTitle(){const h=document.querySelector("#view > h1, #view .tb + h1, #view h1:not(.hero h1)");if(!h||h.closest(".hero")||h.querySelector(".ptico"))return;
+  const b=document.querySelector('#menu button[aria-current="true"] .mi svg');if(!b)return;
+  const col=getComputedStyle(b).stroke!=="none"?getComputedStyle(b).stroke:getComputedStyle(b).color;
+  const i=document.createElement("span");i.className="ptico";i.setAttribute("aria-hidden","true");i.innerHTML=b.outerHTML;
+  const sv=i.firstChild;sv.setAttribute("width","24");sv.setAttribute("height","24");sv.style.stroke=col;sv.style.color=col;
+  i.style.background=col.replace(/^rgb\(/,"rgba(").replace(/\)$/,",.14)");i.style.boxShadow=`inset 0 0 0 1px ${col.replace(/^rgb\(/,"rgba(").replace(/\)$/,",.22)")}`;
+  sv.querySelectorAll("rect,path,circle").forEach((e,k)=>{if(k===0)e.setAttribute("fill",col.replace(/^rgb\(/,"rgba(").replace(/\)$/,",.25)"));});
+  h.prepend(i);}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{decorateTitle();}catch(e){}return x;};}
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
