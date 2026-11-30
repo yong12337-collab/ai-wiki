@@ -1470,7 +1470,69 @@ html:has(.home2),body:has(.home2),body:has(.home2.land){background:#F7F7F5 linea
 .home2 .h2f-cols h3{color:#9A9890!important}
 .home2 .h2f-cols a,.home2 .h2f-cols .linkbtn{color:#363633!important}
 .home2 .h2bar,.home2 .h2hero,.home2 .h2card{box-shadow:8px 8px 20px rgba(170,170,170,.30),-8px -8px 20px rgba(255,255,255,.9)!important}
-.home2 .h2bar,.home2.land .h2bar{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;padding-left:6px!important;padding-right:0!important}</style></head>
+.home2 .h2bar,.home2.land .h2bar{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;padding-left:6px!important;padding-right:0!important}/* p89: 로그인 후 메인 틀 제거 */
+.h2hero.me{position:relative;background:transparent!important;box-shadow:none!important;border:0!important;padding:18px 6px 8px!important;display:block!important}
+.h2hero.me h1.sm{font-size:26px;margin:0 0 6px}
+.h2hero.me .h2stats{display:flex!important;gap:44px;margin-top:22px}
+.h2hero.me .h2stats div{background:transparent!important;box-shadow:none!important;padding:0!important;text-align:left!important;border-radius:0!important}
+.h2hero.me .h2stats b{font-size:26px}
+.h2hero.me .h2stats b,.h2hero.me .h2stats b.dt{height:36px;display:flex!important;align-items:flex-end;line-height:1.2}.h2hero.me .h2stats b.dt{font-size:18px}
+#h2_proj .h2head{align-items:center}
+.h2hero.me .h2stats span{font-size:12.5px}
+.mnew{position:absolute;top:22px;right:6px;border:0;border-radius:999px;padding:11px 22px;background:#131313;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(19,19,19,.18)}
+.mnew:hover{background:#3C3C3C}
+#h2_proj{background:transparent!important;box-shadow:none!important;border:0!important;padding:0 6px!important}
+#h2_proj .h2head h2{display:flex;align-items:center;gap:10px;font-size:18px}
+.mpic{display:inline-flex;width:26px;height:26px}.mpic svg{width:26px;height:26px}
+@media(max-width:700px){.mnew{position:static;margin-top:14px}.h2hero.me .h2stats{gap:24px}}
+/* p90: 레이아웃·가독성 */
+.app>nav{height:auto!important;max-height:calc(100vh - 32px);overflow:auto;align-self:start}
+.nextnote{display:none!important}
+.mnew{background:linear-gradient(180deg,#FFFFFF,#F1F1F0)!important;color:#2E2E2E!important;border:1px solid #E2E2E0!important;box-shadow:6px 6px 16px rgba(170,170,170,.28),-6px -6px 16px rgba(255,255,255,.9)!important}
+.mnew:hover{background:#fff!important}
+/* KPI 아이콘 채움 · 보조 글자 */
+.kpis div:nth-child(1) .kico{color:#F08A3E;background:#FFF2E6;box-shadow:inset 0 0 0 1px #FDE1C8}
+.kpis div:nth-child(2) .kico{color:#3FAE6A;background:#EAF7EF;box-shadow:inset 0 0 0 1px #CDEBD8}
+.kpis div:nth-child(3) .kico{color:#D9A00F;background:#FFF8DD;box-shadow:inset 0 0 0 1px #F8E8A8}
+.kpis div:nth-child(4) .kico{color:#E5585D;background:#FDEDED;box-shadow:inset 0 0 0 1px #F8D3D4}
+.kpis div:nth-child(1) .kico svg>*:first-child{fill:#FDD3B0}
+.kpis div:nth-child(2) .kico svg>*:first-child{fill:#B9E6C9}
+.kpis div:nth-child(3) .kico svg>*:first-child{fill:#FBE28A}
+.kpis div:nth-child(4) .kico svg>*:first-child{fill:#FAC5C6}
+.kpis small{color:#2E2E2E!important;font-weight:600}
+/* 관련도 등급 무지개 */
+.vbars i.g1{background:#EF7A7E!important}.vbars i.g2{background:#F4A261!important}.vbars i.g3{background:#F2C94C!important}.vbars i.g4{background:#6CC08B!important}.vbars i.g5{background:#6A9CF0!important}
+/* 자료 수집 단계 칸 — 글자에 맞게 */
+.hubtabs{justify-content:flex-start}
+.hubtabs button{flex:0 0 auto!important;padding:10px 16px!important;border-radius:14px!important;gap:10px!important}
+.hubtabs button .ht small{font-size:12px}
+/* 목차: 화살표 없애고 장 추가 오른쪽 아래 */
+.olb[data-up],.olb[data-dn]{display:none!important}
+.olrow{grid-template-columns:28px minmax(0,1fr) 32px!important}
+label[for="st_o"]{display:none!important}
+.mgwrap ~ .wsbar,#view .wsbar:has(#mg_save){position:sticky;bottom:14px;z-index:5;display:flex!important;justify-content:flex-end;background:rgba(255,255,255,.95)!important;border:1px solid #E6E6E3!important;width:max-content;margin-left:auto!important;padding:10px 12px!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+.olrow input{padding-top:8px!important;padding-bottom:8px!important}
+.olfoot{display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+/* 칸별 내부 스크롤 */
+.olist{max-height:300px;overflow:auto;padding-right:4px}
+#view .tablewrap{max-height:62vh;overflow:auto}
+#view .tablewrap thead th{position:sticky;top:0;z-index:1;background:#FAFAF9}
+.gallery,.rdlist,.ntlist{max-height:66vh;overflow:auto;padding-right:4px}
+#view textarea{max-height:46vh;overflow:auto}
+#view .olist::-webkit-scrollbar,#view .tablewrap::-webkit-scrollbar,.gallery::-webkit-scrollbar,.rdlist::-webkit-scrollbar,.ntlist::-webkit-scrollbar,#view textarea::-webkit-scrollbar{width:8px;height:8px}
+#view .olist::-webkit-scrollbar-thumb,#view .tablewrap::-webkit-scrollbar-thumb,.gallery::-webkit-scrollbar-thumb,.rdlist::-webkit-scrollbar-thumb,.ntlist::-webkit-scrollbar-thumb,#view textarea::-webkit-scrollbar-thumb{background:#D5D5D2;border-radius:8px}
+/* 가독성: 바탕은 그대로, 카드는 흰색+선명한 경계, 글자는 진하게 */
+:root{--ink:#1E1E1E;--ink2:#3A3A3A;--ink3:#565656}
+#view .card,#view .panel,#view section.hero{background:#FFFFFF!important;border:1px solid #E6E6E3!important;box-shadow:0 2px 12px rgba(0,0,0,.05)!important}
+#view .hint,#view .lead,#view .sublead,#view label{color:#4E4E4E!important}
+#view .hint b,#view .lead b{color:#262626!important}
+#view textarea,#view input[type=text],#view input[type=search],#view input:not([type]),#view select{background:#FBFBFA!important;border:1px solid #D6D6D2!important;color:#1E1E1E!important;box-shadow:none!important}
+#view textarea:focus,#view input:focus,#view select:focus{border-color:#8E8E8A!important;background:#fff!important;outline:none}
+#view ::placeholder{color:#8C8C88!important}
+#menu button{color:#2E2E2E}
+#menu .nmeta{color:#6A6A66}
+[data-wst][aria-selected="true"]{box-shadow:inset 0 0 0 1.5px #9A9A96,8px 8px 20px rgba(170,170,170,.26)!important}
+</style></head>
 <body>
 <div class="app">
 <nav aria-label="메뉴">
@@ -7245,6 +7307,32 @@ const LREV_IC=['<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6
 function landReview(){return `<section class="lcard lrev" id="h2_review"><div class="lhead"><h2><i class="lstack lrevic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="3" fill="#8A8F99" stroke="#111" stroke-width="1.6"/><path d="M9 3.5h6v3H9z" fill="#5E636D" stroke="#111" stroke-width="1.4"/><path d="M9 13.2l2.2 2.2 4-4.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>심사 반영</h2></div>
  <ol class="lsteps lrsteps">${LREV.map(([t,s,d],i)=>`<li class="lstep"><div class="lstop"><span class="lno">${i+1}</span><span class="lttl"><b>${t}</b><small>${s}</small></span><svg class="lic" viewBox="0 0 24 24" aria-hidden="true">${LREV_IC[i]}</svg></div><p>${d}</p></li>`).join("")}</ol></section>`;}
 {const _s=landSteps;landSteps=function(){return _s()+landReview();};}
+/* p89: 로그인 후 메인 — 틀 제거, 새 프로젝트 버튼 우측 상단, 통계 라벨 변경 */
+{const _h=home2;home2=function(){let h=_h();if(!G.profile)return h;
+  h=h.replace(/<button class="cta sm" id="h_new">[\s\S]*?<\/button>/,'<button class="mnew" id="h_new">새 프로젝트 작성하기</button>');
+  h=h.replace(/(<p class="h2lead">)([\s\S]*?)(<\/p>)/,(m,a,b,c)=>{b=b.replace(/\s*·?\s*진행 중인 프로젝트 \d+개/,"").replace(/\s*·\s*$/,"");return b.trim()?a+b+c:"";});
+  h=h.replace('<span>모은 자료</span>','<span>수집 자료</span>').replace('<span>최근 작업</span>','<span>최근 자료</span>');
+  h=h.replace('<div class="h2head"><h2>내 프로젝트</h2>','<div class="h2head"><h2><i class="mpic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#FAC5C6" stroke="#E5585D" stroke-width="1.7" stroke-linejoin="round"/></svg></i>내 프로젝트</h2>');
+  return h;};}
+/* p90: 수집·서가·설계 정리 — PDF 탭, 안내문 제거, 서가 하단 저장바, 연구 질문 이동 */
+if(!SOURCES.some(s=>s[0]==="pdf"))SOURCES.push(["pdf","PDF"]);
+PANES.pdf={html:()=>`<div class="panel"><h2>PDF 올리기</h2>${dropZoneHTML()}</div>`,bind:()=>{}};
+{const _si=srcIcon;srcIcon=function(k){if(k==="pdf")return '<i class="srcico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4" fill="#FDECEC"/><path d="M6.5 4.8h5l2.7 2.7v7.7h-7.7z" fill="#F8C9CA" stroke="#D9484D" stroke-width="1.3" stroke-linejoin="round"/><path d="M11.5 4.8v2.7h2.7" fill="none" stroke="#D9484D" stroke-width="1.3" stroke-linejoin="round"/></svg></i>';return _si(k);};}
+{const _v=VIEWS.collect;VIEWS.collect=()=>{let h=_v();
+  h=h.replace(/<div class="dropzone" id="dz"[\s\S]*?<span class="progress" id="dz_prog"><\/span><\/div>/,"");
+  h=h.replace(/<p class="softnote">[\s\S]*?<\/p>/g,"").replace(/<p class="hint sublead">[\s\S]*?<\/p>/g,"");
+  return h;};}
+{const _v=VIEWS.manage;VIEWS.manage=()=>{let h=_v();
+  h=h.replace(/<details class="card fnrule"[\s\S]*?<\/details>/,"");
+  h=h.replace(/(<div class="wsbar[^"]*">)<span class="hint">[\s\S]*?<\/span>(<span class="row">)/,"$1$2");
+  h=h.replace(/(id="mg_edit"[^>]*>)수정하기</,"$1수정<").replace(/(id="mg_save"[^>]*>)저장 → 토픽·방향</,"$1저장<");
+  return h;};}
+{const _v=VIEWS.setup;VIEWS.setup=()=>{let h=_v();
+  const m=h.match(/<label for="st_q">[\s\S]*?<\/label><textarea id="st_q"[\s\S]*?<\/textarea>/);
+  if(m){h=h.replace(m[0],"");
+    h=h.replace(/(<textarea id="st_novelty"[\s\S]*?<\/textarea>)/,"$1"+m[0].replace("연구 질문 (한 줄에 하나)","연구 질문 <small>(한 줄에 하나)</small>"));
+    h=h.replace("<h2>연구 질문과 목차</h2>","<h2>목차</h2>");}
+  return h;};}
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
