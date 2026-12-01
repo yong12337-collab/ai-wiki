@@ -1551,6 +1551,38 @@ label[for="st_o"]{display:none!important}
 .ppnote a{color:#6B4E12;font-weight:700}
 /* 자료 모으기 아래 간격 */
 .hubtabs + .srctabs,.hubtabs ~ .srctabs{margin-top:26px!important}
+/* p92 */
+.formgrid{grid-template-columns:1fr!important}
+#view .wsbar{display:flex!important;justify-content:flex-end;width:max-content;margin-left:auto!important;position:sticky;bottom:14px;z-index:5;background:rgba(255,255,255,.95)!important;border:1px solid #E6E6E3!important;padding:10px 12px!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+.formgrid > .fxbox:first-child{display:none!important}
+.aifhint{margin:0 0 10px!important}
+.btn.btn-next{min-width:52px;padding-left:16px!important;padding-right:16px!important;font-size:18px!important;font-weight:700;background:#E8F1FD!important;border:1px solid #C9DDF8!important;color:#2F5FA8!important;box-shadow:none!important}
+.btn.btn-next:hover:not([disabled]){background:#DCEAFC!important}
+.btn.btn-next[disabled]{opacity:.5}
+/* p93 */
+.mnew{background:#ECECEA!important;border:1px solid #E0E0DD!important;color:#2E2E2E!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
+.mnew:hover{background:#E4E4E1!important}
+.hero-art stop:first-child{stop-color:#FCE7A6}.hero-art stop:last-child{stop-color:#F2C94C}
+.hero-art ellipse{fill:#FFF6DA}
+.hero-art rect:first-of-type{stroke:#F3E2AE}
+#view .wsbar,#view .savebar{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+.btn.btn-next{position:relative;overflow:hidden;border-radius:999px!important;padding:10px 20px!important;font-size:14px!important;font-weight:700;background:#3B6FD8!important;border:1px solid #3B6FD8!important;color:#fff!important;box-shadow:0 6px 16px rgba(59,111,216,.28)!important;min-width:0}
+.btn.btn-next:hover:not([disabled]){background:#3263C8!important}
+.btn.btn-next[disabled]{opacity:.45}
+/* p94: 원래 회색 입체 버튼 · 같은 모양의 하늘-파랑 다음 버튼 · 관련도 막대 가늘게 */
+.mnew{position:absolute;overflow:hidden;border-radius:22px!important;padding:12px 24px!important;font-weight:800!important;font-size:14px!important;color:#3F3F3F!important;background:linear-gradient(180deg,#F2F2F2,#E7E7E7)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 16px 34px rgba(124,124,124,.32),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -4px 10px rgba(124,124,124,.18)!important;transition:transform .18s,box-shadow .18s}
+.mnew::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.mnew:hover{background:linear-gradient(180deg,#F2F2F2,#E7E7E7)!important;transform:translateY(-3px) scale(1.025);box-shadow:0 22px 44px rgba(124,124,124,.4),inset 0 2px 0 #fff,inset 0 -4px 10px rgba(124,124,124,.2)!important}
+.mnew:hover::after{animation:shine .8s ease forwards}
+.btn.btn-next{position:relative;overflow:hidden;display:inline-flex!important;align-items:center;gap:8px;border-radius:22px!important;padding:11px 22px!important;font-size:14px!important;font-weight:800!important;color:#1E4C8F!important;background:linear-gradient(180deg,#D6EBFF,#A9D0FA)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 30px rgba(74,134,214,.30),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 10px rgba(74,134,214,.20)!important;transition:transform .18s,box-shadow .18s}
+.btn.btn-next:hover:not([disabled]){background:linear-gradient(180deg,#D6EBFF,#A9D0FA)!important;transform:translateY(-3px) scale(1.025);box-shadow:0 20px 40px rgba(74,134,214,.38),inset 0 2px 0 #fff,inset 0 -4px 10px rgba(74,134,214,.22)!important}
+.btn.btn-next svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vbars i{width:38%!important;max-width:30px;border-radius:8px 8px 0 0}
+.mnew,.mnew:hover{background:linear-gradient(180deg,#E3E3E3,#D6D6D6)!important;border:0!important;color:#333!important}
+.mnew{box-shadow:0 14px 30px rgba(110,110,110,.30),inset 0 -3px 8px rgba(110,110,110,.16)!important}
+.mnew:hover{box-shadow:0 20px 40px rgba(110,110,110,.38),inset 0 -3px 8px rgba(110,110,110,.18)!important}
+.btn.btn-next{border:0!important;box-shadow:0 14px 30px rgba(74,134,214,.30),inset 0 -4px 10px rgba(74,134,214,.20)!important}
+.btn.btn-next:hover:not([disabled]){box-shadow:0 20px 40px rgba(74,134,214,.38),inset 0 -4px 10px rgba(74,134,214,.22)!important}
 </style></head>
 <body>
 <div class="app">
@@ -7369,6 +7401,70 @@ function decorateTitle(){const h=document.querySelector("#view > h1, #view .tb +
   sv.querySelectorAll("rect,path,circle").forEach((e,k)=>{if(k===0)e.setAttribute("fill",col.replace(/^rgb\(/,"rgba(").replace(/\)$/,",.25)"));});
   h.prepend(i);}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{decorateTitle();}catch(e){}return x;};}
+/* p92: 구형 HWP(5.0) 글자 읽기 · 양식 가져오기 화면 정리 · 하단 버튼 통일 · 심사 반영 메뉴 표시 */
+SUBVIEW.review="review";
+async function hwpText(buf){const u=new Uint8Array(buf),dv=new DataView(buf);
+  if(dv.getUint32(0,true)!==0xE011CFD0)throw new Error("HWP 파일 형식이 아닙니다.");
+  const ssz=1<<dv.getUint16(0x1E,true),mss=1<<dv.getUint16(0x20,true),cutoff=dv.getUint32(0x38,true);
+  const sec=n=>(n+1)*ssz;const END=0xFFFFFFFA;
+  const fatSecs=[];for(let i=0;i<109;i++){const v=dv.getUint32(0x4C+i*4,true);if(v<END)fatSecs.push(v);}
+  let di=dv.getUint32(0x44,true),dn=dv.getUint32(0x48,true);while(dn-->0&&di<END){const o=sec(di);for(let i=0;i<ssz/4-1;i++){const v=dv.getUint32(o+i*4,true);if(v<END)fatSecs.push(v);}di=dv.getUint32(o+ssz-4,true);}
+  const fat=[];fatSecs.forEach(s=>{const o=sec(s);for(let i=0;i<ssz/4;i++)fat.push(dv.getUint32(o+i*4,true));});
+  const chain=(st,t)=>{const r=[];let c=st,g=0;while(c<END&&g++<1e6){r.push(c);c=t[c];}return r;};
+  const read=(st,size)=>{const out=new Uint8Array(size);let p=0;for(const s of chain(st,fat)){const n=Math.min(ssz,size-p);if(n<=0)break;out.set(u.subarray(sec(s),sec(s)+n),p);p+=n;}return out;};
+  const dirB=(()=>{const c=chain(dv.getUint32(0x30,true),fat);const a=new Uint8Array(c.length*ssz);c.forEach((s,i)=>a.set(u.subarray(sec(s),sec(s)+ssz),i*ssz));return a;})();
+  const ddv=new DataView(dirB.buffer);const E=[];for(let o=0;o+128<=dirB.length;o+=128){const nl=ddv.getUint16(o+0x40,true);let name="";for(let i=0;i<Math.max(0,nl/2-1);i++)name+=String.fromCharCode(ddv.getUint16(o+i*2,true));
+    E.push({name,type:dirB[o+0x42],l:ddv.getUint32(o+0x44,true),r:ddv.getUint32(o+0x48,true),c:ddv.getUint32(o+0x4C,true),st:ddv.getUint32(o+0x74,true),size:ddv.getUint32(o+0x78,true)});}
+  const root=E[0];const ms=read(root.st,root.size);
+  const mfat=[];chain(dv.getUint32(0x3C,true),fat).forEach(s=>{const o=sec(s);for(let i=0;i<ssz/4;i++)mfat.push(dv.getUint32(o+i*4,true));});
+  const readMini=(st,size)=>{const out=new Uint8Array(size);let p=0;for(const s of chain(st,mfat)){const n=Math.min(mss,size-p);if(n<=0)break;out.set(ms.subarray(s*mss,s*mss+n),p);p+=n;}return out;};
+  const stream=e=>e.size<cutoff?readMini(e.st,e.size):read(e.st,e.size);
+  const kids=i=>{const r=[];const walk=k=>{if(k>=E.length||k===0xFFFFFFFF)return;const e=E[k];walk(e.l);r.push(e);walk(e.r);};walk(E[i].c);return r;};
+  const top=kids(0);const fh=top.find(e=>e.name==="FileHeader");if(!fh)throw new Error("HWP 머리 정보를 찾지 못했습니다.");
+  const fhb=stream(fh);const props=new DataView(fhb.buffer).getUint32(36,true);
+  if(props&2)throw new Error("암호가 걸린 HWP는 읽을 수 없습니다.");
+  const bt=top.find(e=>e.name==="BodyText"&&e.type===1);if(!bt)throw new Error(props&4?"배포용 HWP는 읽을 수 없습니다. HWPX나 PDF로 저장해 올려 주세요.":"본문을 찾지 못했습니다.");
+  const secs=kids(E.indexOf(bt)).filter(e=>/^Section\d+$/.test(e.name)).sort((a,b)=>+a.name.slice(7)-+b.name.slice(7));
+  const inflate=async b=>{const ds=new DecompressionStream("deflate-raw");const w=ds.writable.getWriter();w.write(b);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer());};
+  const CH=new Set([0,10,13,24,25,26,27,28,29,30,31]);let text="";
+  for(const s of secs){let b=stream(s);if(props&1)b=await inflate(b);const v=new DataView(b.buffer,b.byteOffset,b.byteLength);let p=0;
+    while(p+4<=b.length){const h=v.getUint32(p,true);p+=4;const tag=h&0x3FF;let sz=h>>>20;if(sz===0xFFF){sz=v.getUint32(p,true);p+=4;}
+      if(tag===67){let t="";for(let i=0;i+1<sz;){const c=v.getUint16(p+i,true);if(c<32){if(CH.has(c)){if(c===13||c===10)t+="\n";i+=2;}else i+=16;}else{t+=String.fromCharCode(c);i+=2;}}text+=t.endsWith("\n")?t:t+"\n";}
+      p+=sz;}}
+  return {text:text.trim()};}
+/* AI 양식 파악: HWP도 받기 */
+{const _a=aiReadFormat;aiReadFormat=async function(){const files=AIF.files.slice();const hw=files.filter(f=>/\.hwp$/i.test(f.name));
+  if(!hw.length)return _a.apply(this,arguments);
+  let extra="";for(const f of hw){const t=(await hwpText(await f.arrayBuffer())).text;extra+=`\n\n[${f.name}의 본문]\n${t.slice(0,12000)}`;}
+  const keepF=AIF.files,keepR=AIF.rules;AIF.files=files.filter(f=>!/\.hwp$/i.test(f.name));AIF.rules=(keepR||"")+extra;
+  try{return await _a.apply(this,arguments);}finally{AIF.files=keepF;AIF.rules=keepR;}};}
+/* 양식 가져오기 화면 */
+{const _v=VIEWS.write;VIEWS.write=()=>{let h=_v();if(WST!=="form")return h;
+  h=h.replace(/<h2 style="margin:0">양식 적용<\/h2><span class="hint">[\s\S]*?<\/span>/,'<h2 style="margin:0">양식 가져오기</h2>');
+  h=h.replace(/<h3>AI로 양식 파악하기 <span class="tag">추천<\/span><\/h3><p class="hint">[\s\S]*?<\/p>/,'<p class="hint aifhint">HWP · HWPX · PDF 양식 파일을 올리면 AI가 양식을 파악합니다.</p>');
+  h=h.replace('id="aif_files" accept=".pdf,.docx,.dotx,.hwpx"','id="aif_files" accept=".hwp,.hwpx,.pdf,.docx,.dotx"');
+  h=h.replace(/<h3>② 양식 정보 직접 입력<\/h3><p class="hint">[\s\S]*?<\/p>/,'<h3>직접 양식 정보 입력</h3>');
+  return h;};}
+{const _b=BIND.write;BIND.write=()=>{_b();if(WST!=="form")return;const fi=$("#aif_files");if(!fi)return;const prev=fi.onchange;
+  fi.onchange=async e=>{prev&&prev(e);for(const f of [...fi.files]){if(/\.(hwpx|docx|dotx)$/i.test(f.name)){try{await handleTemplateFile(f);await flush();}catch(er){}}}};}}
+/* 하단 버튼 통일 */
+function unifyBars(){document.querySelectorAll("#view .wsbar > .hint").forEach(e=>e.remove());
+  document.querySelectorAll("#view button").forEach(b=>{const t=b.textContent.trim();
+    if(/^다음\s*[:：]/.test(t)&&!b.classList.contains("btn-next")){const lab=t.replace(/\s*→\s*$/,"");b.title=lab;b.setAttribute("aria-label",lab);b.textContent="→";b.classList.add("btn-next");b.classList.remove("btn-go","primary");}
+    else if(t==="양식 초기화")b.textContent="초기화";});}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{unifyBars();}catch(e){}return x;};}
+/* p93: 연구 설계 하단 버튼(초기화·임시저장·저장) · 다음 버튼 글자 */
+function setupBar(){if(current!=="setup")return;const sv=$("#st_save");if(!sv||sv.dataset.p93)return;sv.dataset.p93="1";sv.textContent="저장";
+  const mk=(id,cls,t)=>{const b=document.createElement("button");b.className="btn "+cls;b.id=id;b.type="button";b.textContent=t;return b;};
+  const rs=mk("st_reset","btn-del","초기화"),tp=mk("st_temp","btn-temp","임시저장");sv.before(rs,tp);
+  tp.onclick=async()=>{const note=(prompt("임시저장 메모(선택)","")||"").trim();const sn=takeSnapshot(note,false,"setup");await flush();toast(`${fmtKDate(sn.t)}에 임시저장했습니다. 히스토리에서 이어서 할 수 있습니다.`);};
+  rs.onclick=async()=>{if(!confirm("연구 설계 칸을 비웁니다. 지우기 전 상태는 히스토리에 자동으로 남습니다. 계속할까요?"))return;
+    takeSnapshot("초기화 전 자동 저장",true,"setup");await flush();
+    ["st_topic","st_sub","st_kw","st_bg","st_purpose","st_method","st_novelty","st_q"].forEach(id=>{const e=document.getElementById(id);if(e)e.value="";});
+    toast("칸을 비웠습니다. 저장을 눌러야 반영됩니다.");};}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{setupBar();document.querySelectorAll("#view .btn-next").forEach(b=>{if(b.textContent==="→")b.textContent="다음 →";});}catch(e){}return x;};}
+/* p94: 다음 버튼 — 굵은 화살표 */
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll("#view .btn-next").forEach(b=>{if(!b.querySelector("svg"))b.innerHTML='다음<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';});}catch(e){}return x;};}
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
