@@ -7791,6 +7791,10 @@ async function runChCheck(ch){const w=S.writing[ch.ch_id];
   TERM_FIX.forEach(p=>{if(p[1]==="선행연구 검토")p[1]="자료 분석";});
   const NF=h=>String(h).replace(/class="(chbtn|ollist[^"]*|tpgrid|ccres|adt|chhist|olsec|tpt|dsgt)"/g,'class="$1 nofix"').replace(/(<div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0")>/,'$1 class="nofix">');
   Object.keys(VIEWS).forEach(k=>{const f=VIEWS[k];if(typeof f!=="function"||f.__nf)return;const g=function(){return NF(f.apply(this,arguments));};g.__nf=1;VIEWS[k]=g;});})();
+/* 사이드바 '챕터별 집필'을 누르면 통합 집필(양식·출력)에 머물지 않고 집필 단계로 */
+let WJ_LAST="prep";
+{const _g=go;go=function(v){if(v==="write"&&["prep","abs","body","final"].includes(WST))WJ_LAST=WST;return _g.apply(this,arguments);};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#menu button[data-v="write"]');if(b&&!["prep","abs","body","final"].includes(WST))WST=WJ_LAST||"prep";},true);
 
 /* ===== p98: 4차 — 자료 유형 5종 · 텍스트 직접 등록 · 웹 자료 · 스캔본 AI 글자 인식 · PDF 파일명-서지 자동 연결 · RISS 찾기 · Drive 폴더 이름 ===== */
 if(!LIT_TYPES.includes("웹 자료"))LIT_TYPES.splice(LIT_TYPES.indexOf("기사·기타"),0,"웹 자료");
