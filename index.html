@@ -7604,6 +7604,7 @@ ${c}`;
   document.querySelectorAll("[data-ccput]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.ccput.split("|");put(k,id);b.textContent="넣음 ✓";});
   const al=$("#cc_all");if(al)al.onclick=()=>{document.querySelectorAll("[data-ccput]").forEach(b=>{const [k,id]=b.dataset.ccput.split("|");put(k,id);b.textContent="넣음 ✓";});toast("칸에 넣었습니다. 고친 뒤 저장을 누르세요.");};};}
 /* ===== p96: 2차 — 자료 분석 대시보드 · 선행연구 분석 결과표 · 참고문헌 기반 연구 주제 제안 ===== */
+if(typeof READ_HUB!=="undefined"&&!READ_HUB.includes("adash"))READ_HUB.push("adash");
 if(!HUBS.reading.tabs.some(t=>t[0]==="adash"))HUBS.reading.tabs.splice(2,0,["adash","분석 대시보드","분포·선행연구 결과표"]);
 SUBVIEW.adash="reading";VIEW_L.adash="자료 분석";
 const ADS={core:false,busy:false,msg:""};
