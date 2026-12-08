@@ -1624,6 +1624,13 @@ table.adt .linkish{background:none;border:0;padding:0;text-align:left;font:inher
 
 .ybars + p.hint{margin-top:28px!important}
 table.adt td[contenteditable]{background:transparent!important;box-shadow:none}
+/* 대시보드 막대 목록: 길어져도 카드 안에서 스크롤, 글씨 키움 */
+.dash3 .hbars{max-height:300px;overflow-y:auto;overflow-x:hidden;padding-right:6px;gap:10px;scrollbar-width:thin}
+.dash3 .hbars>div{grid-template-columns:minmax(0,1.5fr) minmax(40px,1fr) 34px;gap:10px;align-items:center}
+.dash3 .hbars>div>span{white-space:normal;overflow:visible;text-overflow:clip;font-size:14px;line-height:1.4;color:#1F1F1F;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dash3 .hbars>div>b{font-size:14px;color:#1F1F1F}
+.dash3 .hbars::-webkit-scrollbar{width:6px}.dash3 .hbars::-webkit-scrollbar-thumb{background:#C9C9C9;border-radius:6px}
+
 
 /* p97 */
 .olgate{border:1px solid #F3E2AE!important}.olgate.ok{border-color:#CDEBD8!important}
@@ -1961,7 +1968,7 @@ async function saveToVault(){
 }
 
 /* ---------- 집계 ---------- */
-function countBy(list,f){const m={};for(const x of list){const k=f(x)||"미분류";m[k]=(m[k]||0)+1;}return m;}
+function countMap(list,f){const m={};for(const x of list){const k=f(x)||"미분류";m[k]=(m[k]||0)+1;}return m;}
 function summaryMarkdown(){
   const M=mous(),P=papers(),s=S.settings;
   let out=`---\ntitle: "AI WIKI 대시보드 요약"\ntype: analysis\nproject_id: "${S.id}"\nupdated: "${now()}"\n---\n\n# 대시보드 요약 — ${s.name}\n\n- 프로젝트: ${S.id} · ${s.docType}\n- 연구 주제: ${s.topic}\n- 전체 자료 ${S.items.length}개 (논문 ${P.length}, 분석 데이터 ${M.length})\n`;
@@ -2063,7 +2070,7 @@ VIEWS.overview=()=>{
   <div class="panel"><h2>협력 유형</h2>${yearLegend}<div class="chart">${groupedYears(COOP_TYPES,(c,y)=>M.filter(m=>+m.year===y&&m.coop_type===c).length)}</div></div></div>
   <div class="grid2" style="margin-top:18px"><div class="panel"><h2>베트남 측 참여 주체</h2>${yearLegend}<div class="chart">${groupedYears(VN_TYPES,(c,y)=>M.filter(m=>+m.year===y&&m.vietnam_type===c).length)}</div></div>`:`<div class="grid2">`}
   <div class="panel"><h2>문헌 관련도 등급 분포</h2><div class="chart">${hbars([5,4,3,2,1].map(r=>({label:r+"등급"+(r===5?" 핵심 근거":r===1?" 거의 무관":""),value:P.filter(p=>p.relevance===r).length,color:`var(--jade${r>=4?"":r===3?"2":"3"})`})))}</div><p class="hint">미분류 ${P.filter(p=>!p.relevance).length}편</p></div>
-  ${M.length?"</div>":`<div class="panel"><h2>문헌 발행연도 분포</h2><div class="chart">${hbars(Object.entries(countBy(P.filter(p=>p.year),p=>String(Math.floor(p.year/5)*5)+"~"+String(Math.floor(p.year/5)*5+4))).sort().map(([k,v])=>({label:k,value:v})))}</div></div></div>`}`;
+  ${M.length?"</div>":`<div class="panel"><h2>문헌 발행연도 분포</h2><div class="chart">${hbars(Object.entries(countMap(P.filter(p=>p.year),p=>String(Math.floor(p.year/5)*5)+"~"+String(Math.floor(p.year/5)*5+4))).sort().map(([k,v])=>({label:k,value:v})))}</div></div></div>`}`;
 };
 BIND.overview=()=>{$("#o_edit").onclick=()=>projectForm(true);};
 
@@ -2373,7 +2380,7 @@ async function driveBrowse(id,name){
   }catch(e){$("#dlgBody").innerHTML=`<h2>드라이브 폴더 선택</h2><div class="notice">${esc(e.message)}</div><button class="btn" onclick="document.getElementById('dlg').close()">닫기</button>`;}
 }
 function driveFilesPane(){const box=$("#drv_files");if(!box||!DRV_FILES)return;
-  const md5s=countBy(DRV_FILES.filter(f=>f.md5Checksum),f=>f.md5Checksum);
+  const md5s=countMap(DRV_FILES.filter(f=>f.md5Checksum),f=>f.md5Checksum);
   const rows=DRV_FILES.filter(f=>f.mimeType!==FOLDER_MIME).map((f,i)=>{const rec=S.files.find(x=>x.drive_id===f.id);const lit=rec&&litByFile(rec);
     return `<tr><td>${rec?"":`<input type="checkbox" class="dck" data-i="${i}" aria-label="선택">`}</td><td>${esc(f.name)}${f.md5Checksum&&md5s[f.md5Checksum]>1?' <span class="tag red">같은 내용 파일 있음</span>':""}</td><td class="hint">${esc((f.mimeType||"").replace("application/",""))}</td><td>${fmtSize(parseInt(f.size))}</td><td>${rec?`<span class="tag">연결됨</span> ${lit?esc(lit.title.slice(0,40)):""}`:`<select class="dlink" data-i="${i}" style="max-width:260px">${litOptions("")}</select>`}</td><td>${f.webViewLink?`<a href="${esc(f.webViewLink)}" target="_blank" rel="noopener">열기</a>`:""}</td></tr>`;}).join("");
   box.innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><b>프로젝트 폴더 파일 ${DRV_FILES.filter(f=>f.mimeType!==FOLDER_MIME).length}개</b><button class="btn primary" id="dg_link">선택한 파일 문헌에 연결</button></div>
@@ -2678,7 +2685,7 @@ async function runClassification(list,onProg){
   logSync("classify","AI 분류",errMsg?"warn":"ok",`${list.length}건 분류 (${G.apiKey&&!errMsg?"Claude":"규칙 기반"})${newKw?`, 새 AI 추천 키워드 ${newKw}개`:""}${errMsg?` · 오류: ${errMsg}`:""}`);
   save();return newKw;
 }
-function countTop(terms,min){const c=countBy(terms.map(t=>t.trim()).filter(Boolean),t=>t);return Object.entries(c).filter(([,n])=>n>=min).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([t])=>t);}
+function countTop(terms,min){const c=countMap(terms.map(t=>t.trim()).filter(Boolean),t=>t);return Object.entries(c).filter(([,n])=>n>=min).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([t])=>t);}
 
 /* ---------- 문헌 중복 확인 ---------- */
 function dupGroups(){
@@ -3848,9 +3855,9 @@ const _bcollect9=BIND.collect;BIND.collect=()=>{_bcollect9();bindIntake();};
 
 /* ---------- 대시보드 (처음 AI WIKI 틀) ---------- */
 VIEWS.dash=()=>{const s=S.settings,P=papers(),M=mous(),rel=P.filter(p=>p.relevance);const avg=rel.length?(rel.reduce((a,p)=>a+p.relevance,0)/rel.length).toFixed(1):"-";
-  const core=P.filter(p=>p.relevance>=4).length,full=P.filter(p=>p.has_fulltext==="보유").length;const dec=countBy(P,p=>p.decision||"미판단");
-  const run=S.analyses&&S.analyses[0];const topicRows=run?run.topics.map(t=>({label:t.name,value:t.docs.length})):Object.entries(countBy(P.filter(p=>topicOf(p)),topicOf)).map(([k,v])=>({label:k,value:v}));
-  const src=countBy(S.items.filter(i=>i.kind==="paper"||i.kind==="mou"),i=>SOURCE_L[i.source]||i.source);
+  const core=P.filter(p=>p.relevance>=4).length,full=P.filter(p=>p.has_fulltext==="보유").length;const dec=countMap(P,p=>p.decision||"미판단");
+  const run=S.analyses&&S.analyses[0];const topicRows=run?run.topics.map(t=>({label:t.name,value:t.docs.length})):Object.entries(countMap(P.filter(p=>topicOf(p)),topicOf)).map(([k,v])=>({label:k,value:v}));
+  const src=countMap(S.items.filter(i=>i.kind==="paper"||i.kind==="mou"),i=>SOURCE_L[i.source]||i.source);
   const maxR=Math.max(1,...[1,2,3,4,5].map(r=>P.filter(p=>p.relevance===r).length));const maxT=Math.max(1,...topicRows.map(t=>t.value));const maxS=Math.max(1,...Object.values(src));
   const recent=[...S.items].filter(i=>i.kind==="paper").sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||""))).slice(0,6);
   const errs=systemStatus().filter(x=>x.state==="error");
@@ -3861,7 +3868,7 @@ VIEWS.dash=()=>{const s=S.settings,P=papers(),M=mous(),rel=P.filter(p=>p.relevan
   <div class="kpis"><div><span>전체 자료</span><b>${P.length+M.length}</b><small>논문 ${P.length}${M.length?` · MOU ${M.length}`:""}</small></div><div><span>평균 논문 관련도</span><b>${avg}</b><small>5점 만점</small></div><div><span>핵심 자료 (4~5등급)</span><b>${core}</b><small>집필 근거 후보</small></div><div><span>원문 확보</span><b class="${full<P.length?"warnnum":""}">${full}</b><small>${P.length-full}편은 서지정보만</small></div></div>
   <div class="dash3">
    <section class="card"><h2>논문 관련도 등급</h2><div class="vbars">${[1,2,3,4,5].map(r=>{const n=P.filter(p=>p.relevance===r).length;return `<div><span>${n}</span><i class="g${r}" style="height:${Math.max(2,Math.round(n/maxR*130))}px"></i><em>${r}</em></div>`;}).join("")}</div><p class="hint">1 = 거의 무관 · 5 = 핵심 근거 · 미분류 ${P.filter(p=>!p.relevance).length}편</p></section>
-   <section class="card"><h2>토픽별 문헌</h2>${topicRows.length?`<div class="hbars">${topicRows.slice(0,8).map(t=>`<div><span title="${esc(t.label)}">${esc(t.label)}</span><i style="width:${Math.max(2,Math.round(t.value/maxT*100))}%"></i><b>${t.value}</b></div>`).join("")}</div><p class="hint">${run?`토픽 분류 결과(${fmtTime(run.created)}) 기준`:"AI 분류 토픽 기준"} · <a href="#" data-go="topics">토픽 분류</a></p>`:`<p class="hint">아직 토픽 분류 전입니다. <a href="#" data-go="topics">토픽 분류하기</a></p>`}</section>
+   <section class="card"><h2>토픽별 문헌</h2>${topicRows.length?`<div class="hbars">${topicRows.map(t=>`<div><span title="${esc(t.label)}">${esc(t.label)}</span><i style="width:${Math.max(2,Math.round(t.value/maxT*100))}%"></i><b>${t.value}</b></div>`).join("")}</div><p class="hint">${run?`토픽 분류 결과(${fmtTime(run.created)}) 기준`:"AI 분류 토픽 기준"} · <a href="#" data-go="topics">토픽 분류</a></p>`:`<p class="hint">아직 토픽 분류 전입니다. <a href="#" data-go="topics">토픽 분류하기</a></p>`}</section>
    <section class="card"><h2>자료 출처</h2><div class="hbars">${Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,Math.round(v/maxS*100))}%"></i><b>${v}</b></div>`).join("")||'<p class="hint">자료가 없습니다.</p>'}</div>${M.length?`<p class="hint">MOU 연도별: ${[2024,2025,2026].map(y=>`${y}년 ${M.filter(m=>+m.year===y).length}`).join(" · ")}</p>`:""}</section>
   </div>
   <div class="dash2">
