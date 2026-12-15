@@ -1696,6 +1696,10 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .adkpis.aud{margin:0 0 10px;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
 @media(max-width:900px){.thgrid{grid-template-columns:1fr 1fr}}
 
+.rdx-empty .rdx-acts{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}.rdx-empty .rdx-acts>*{margin:0!important}
+.ws-len .totlen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px solid #ECE8E0;border-radius:12px;background:#FCFBF8}
+.ws-len .totlen label{margin:0;font-weight:700}.ws-len .totlen .unit input{width:90px}.ws-len .totlen .pgbar{flex:1 1 160px;min-width:120px}
+.olapply{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #E4E0D8}
 </style></head>
 <body>
 <div class="app">
@@ -7965,6 +7969,65 @@ TOUR.splice(0,TOUR.length,
  {v:"manuscript",sel:".toptabs",t:"5. 통합 집필",d:"확정한 장을 하나로 합쳐 확인합니다. 인용·주석·참고문헌 점검, 학위논문 표지 정보, 학교 양식 적용, HWPX·PDF 출력, 발표 자료(PPT)가 여기 있습니다."},
  {v:"review",sel:".toptabs",t:"심사 반영",d:"실제 심사 의견을 넣고 고친 뒤 반영하면, 처음 원고와 따로 심사 반영 원고가 만들어집니다."},
  {v:null,sel:null,t:"끝",d:"오른쪽 위 ? 버튼으로 언제든 다시 볼 수 있습니다."});
+
+/* ===== p100: 원문 PDF 바로 열기(볼트·드라이브 원문을 브라우저에도 보관 · 읽기 화면에서 폴더 자동 재연결) ===== */
+{const _ob=originalBuffer;originalBuffer=async function(it){const o=await _ob.apply(this,arguments);
+  try{if(o&&o.buf&&isPdfBuf(o.buf)){const k=pdfKey(it.id);const loc=await dbGet("data",k);if(!loc||!loc.buf)await dbPut("data",k,{buf:o.buf.slice(0),name:o.name||"PDF",at:now(),cached:true});}}catch(e){}
+  return o;};}
+const needVault=it=>originals(it).some(o=>o.kind==="vault");
+{const _rb=readerBuffer;readerBuffer=async function(it){
+  if(!VAULT&&needVault(it)){let loc=null;try{loc=await dbGet("data",pdfKey(it.id));}catch(e){}
+    if(!(loc&&loc.buf)){const h=VAULT_PENDING||await dbGet("h","vault:"+S.id).catch(()=>null);
+      if(h){VAULT=h;let ok=false;try{ok=await vaultPermission(true);}catch(e){}if(ok)VAULT_PENDING=null;else{VAULT=null;VAULT_PENDING=h;}}}}
+  return _rb.apply(this,arguments);};}
+{const _v=VIEWS.reader;VIEWS.reader=()=>{let h=_v();const it=S&&S.items.find(i=>i.id===RDR.id);
+  if(it&&RDR.err&&RDR.err!=="notpdf"&&((needVault(it)&&!VAULT)||originals(it).some(o=>o.kind==="drive")||RDR.err!=="nofile")){const v=needVault(it),dr=originals(it).some(o=>o.kind==="drive");
+    const msg=v?"이 PDF는 연구 폴더(볼트)에 저장돼 있습니다. 새로고침 뒤에는 폴더 사용 허락을 다시 받아야 열립니다. 아래 버튼을 누르고 '허용'을 고르세요. 한 번 열면 이 브라우저에도 보관되어 다음부터는 바로 열립니다."
+      :dr?"이 PDF는 구글 드라이브에 있습니다. 오른쪽 위 🔌 연결 설정에서 Google Drive를 연결한 뒤 다시 열기를 누르세요. 한 번 열면 다음부터는 바로 열립니다.":"";
+    const e0=RDR.err==="nofile"?"":esc(RDR.err);h=h.replace(/<div class="rdx-empty"><b>[^<]*<\/b><p>([\s\S]*?)<\/p>/,(m,e)=>(e=e0||e,`<div class="rdx-empty"><b>PDF를 아직 열지 못했습니다</b><p>${msg||e}</p>${msg&&e0?`<p class="hint">${e0}</p>`:""}<button class="btn primary" id="rdx_retry" type="button">${v?"폴더 허용하고 열기":"다시 열기"}</button>`));}
+  h=h.replace(/(<button class="btn primary" id="rdx_retry"[\s\S]*?<\/button>)\s*(<label class="btn[^"]*" for="rdx_file">[^<]*<\/label>)/,'<div class="rdx-acts">$1$2</div>');
+  return h;};
+ const _b=BIND.reader;BIND.reader=()=>{_b();const r=$("#rdx_retry");if(r)r.onclick=async()=>{const it=S.items.find(i=>i.id===RDR.id);if(!it)return;
+   if(needVault(it)&&!VAULT){const h=VAULT_PENDING||await dbGet("h","vault:"+S.id).catch(()=>null);if(!h){await connectVault();}else{VAULT=h;let ok=false;try{ok=await vaultPermission(true);}catch(e){}if(ok)VAULT_PENDING=null;else{VAULT=null;VAULT_PENDING=h;return toast("폴더 사용을 허용해야 PDF를 열 수 있습니다.");}}}
+   RDR.err="";RDR.doc=null;const y=window.scrollY;render();window.scrollTo(0,y);};};}
+
+/* ===== p101: 총 장수 하나 · 학술지 목차 중복 제거 · 목차 저장·반영 · 제목/부제 분리 ===== */
+/* 1) 분량: 장별·초록 분량 대신 '본문 총 몇 장'만 */
+function goalPages(){const v=+((S.settings||{}).totalPages||0);return v>0?v:typePages();}
+function splitPages(){const g=goalPages(),n=S.design.chapters.length;if(n<3)return autoPages(g);const e=Math.max(1,Math.round(g*0.12*2)/2),rest=g-2*e,m=n-2,base=Math.max(0.5,Math.floor(rest/m*2)/2);let left=Math.round((rest-base*m)*2);const a=[e];for(let k=0;k<m;k++){a.push(base+(left>0?0.5:0));left--;}a.push(e);return a;}
+chTarget=function(c){const i=chIndex(c.ch_id);const p=splitPages()[i]||2;return {pages:p,chars:Math.round(p*HWP_CPP),auto:true};};
+lenSection=function(){ensure6();if(typeof syncOutline==="function")syncOutline();const s=S.settings,D=S.design,tp=typePages(),set=+(s.totalPages||0),tot=goalPages();
+  const cur=D.chapters.reduce((a,c)=>a+chChars(c),0),goal=tot*HWP_CPP,pc=goal?Math.min(100,Math.round(cur/goal*100)):0;
+  return `<section class="card ws-len" aria-labelledby="len_h">
+   <div class="row" style="justify-content:space-between"><h2 id="len_h" style="margin:0">글 형태 · 분량</h2><span class="hint">1장 = 아래한글 기본(A4·바탕 10pt·줄 간격 160%) 약 ${HWP_CPP.toLocaleString()}자(공백 포함)</span></div>
+   <div class="typecards">${DOC_TYPE_LIST.map(t=>`<label class="${t===s.docType?"on":""}"><input type="radio" name="wr_type" value="${t}" ${t===s.docType?"checked":""}><b>${t}</b><small>본문 약 ${TYPE_PAGES[t]||"-"}장 · ${DOC_TYPES[t].cite==="apa"?"본문 괄호 인용":"각주·국문식"}</small></label>`).join("")}</div>
+   <div class="totlen"><label for="len_total">본문 총 분량</label><span class="unit"><input type="number" min="1" step="1" id="len_total" value="${set||""}" placeholder="${tp}"><span>장</span></span>
+    <span class="hint">${set?"":`비워 두면 ${esc(s.docType)} 기준 ${tp}장 · `}약 ${goal.toLocaleString()}자 · 지금 ${cur.toLocaleString()}자(약 ${pgOf(cur)}장)</span><span class="pgbar"><i style="width:${pc}%"></i></span></div>
+   <p class="hint" style="margin:8px 0 0">총 장수는 목차 ${D.chapters.length}개 장에 서론·결론은 짧게, 본론은 길게 나눠 씁니다. 국문·영문 초록 분량과 장별 분량은 다음 수정 단계에서 조정합니다.</p></section>`;};
+{const _b=BIND.write;BIND.write=()=>{_b();const t=$("#len_total");if(t)t.onchange=async()=>{const v=parseInt(t.value);S.settings.totalPages=isFinite(v)&&v>0?v:0;logSync("write","분량 설정","ok",`본문 총 ${goalPages()}장`);await flush();const y=window.scrollY;render();window.scrollTo(0,y);};};}
+/* 2) 학술지·일반 자료에는 목차(차례) 페이지를 넣지 않음 — 본문이 비어 있을 때 장 제목과 겹쳐 보이던 문제 */
+{const _bd=buildDoc;buildDoc=function(){const m=_bd.apply(this,arguments);try{if(m&&Array.isArray(m.blocks)&&!/학위|보고서/.test(S.settings.docType)){for(let i=m.blocks.length-1;i>=0;i--)if(m.blocks[i].type==="toc")m.blocks.splice(i,1);}}catch(e){}return m;};}
+{const _o=olGateCard;olGateCard=function(){return _o().replace(/(<ol class="ollist">)([\s\S]*?)(<\/ol>)/,(x,a,b,c)=>a+b.replace(/<li>\s*\d+\s*[.)]\s*/g,"<li>")+c);};}
+/* 3) 제목/부제 분리 */
+function splitTitle(t){const m=String(t||"").match(/^(.+?)\s*[—―]{1,2}\s*(.+?)\s*[—―]{0,2}\s*$/);return m?[m[1].trim(),m[2].trim()]:null;}
+{const _v=VIEWS.setup;VIEWS.setup=()=>{let h=_v();const s=S.settings;
+  h=h.replace('<input type="hidden" id="st_sub" value="">',`<label for="st_sub">부제 <span class="hint">— 선택 · 원고에서는 제목 아래 줄에 따로 들어갑니다</span></label><input type="text" id="st_sub" value="${esc(s.subtitle||"")}" placeholder="예: 알렉상드르 드 로드의 『Dictionarium』과 『Phép giảng tám ngày』(1651)를 중심으로">`)
+   .replace('<span class="hint">— 부제가 있으면 함께 적으세요</span>','<span class="hint">— 부제는 아래 칸에 따로 적으세요</span>');
+  h=h.replace(/(<span class="hint">장 제목 칸에서 Enter[^<]*<\/span>|<p class="hint">장 제목 칸에서 Enter[^<]*<\/p>)/,"$1");
+  return h;};}
+{const _t=titleSection;titleSection=function(){const s=S.settings;return _t().replace('<input type="hidden" id="wt_sub" value="">',`<label for="wt_sub">부제 <span class="hint">— 선택</span></label><input type="text" id="wt_sub" value="${esc(s.subtitle||"")}">`);};}
+/* 4) 연구 설계: 목차 아래 '저장·반영' — 저장하면 나의 관점·장별 관점에 목차 구성이 바로 적용 */
+{const _v=VIEWS.setup;VIEWS.setup=()=>{let h=_v();
+  const btn=`<div class="olapply"><span class="hint">초기 구상과 목차를 적었으면 저장·반영을 누르세요. 아래 '나의 관점'의 장별 관점 칸이 이 목차대로 바뀝니다.</span><button class="btn primary" id="st_apply" type="button">저장·반영</button></div>`;
+  const i=h.indexOf('<textarea id="st_o"');if(i<0)return h;const j=h.indexOf("</section>",i);return j>0?h.slice(0,j)+btn+h.slice(j):h;};
+ const _b=BIND.setup;BIND.setup=()=>{_b();const ap=$("#st_apply");if(!ap)return;ap.onclick=async()=>{const sv=$("#st_save");
+   const ti=$("#st_topic"),su=$("#st_sub");if(ti&&su&&!su.value.trim()){const sp=splitTitle(ti.value);if(sp){ti.value=sp[0];su.value=sp[1];}}
+   if(su)S.settings.subtitle=su.value.trim();
+   const y=window.scrollY;if(sv&&sv.onclick)await sv.onclick({preventDefault(){}});
+   S.settings.outline=($("#st_o")||{}).value!=null?$("#st_o").value:S.settings.outline;if(su)S.settings.subtitle=su.value.trim();
+   ensure6();if(typeof syncOutline==="function")syncOutline();await flush();render();window.scrollTo(0,y);
+   const n=S.design.chapters.length;toast(`저장했습니다. 목차 ${n}개 장을 장별 관점에 반영했습니다.`);
+   const t=document.querySelector("#pv_sec .pvch")||$("#pv_sec");if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),60);};};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
