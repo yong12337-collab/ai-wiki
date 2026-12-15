@@ -1725,6 +1725,18 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .dx-act{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #EEEAE2}
 @media (max-width:900px){.dx-wrap{grid-template-columns:1fr}.dx-side{border-right:0;max-height:220px}}
 .dx-tbl td:nth-child(4),.dx-tbl td:nth-child(5),.dx-tbl th{white-space:nowrap}
+#menu .subnav{display:flex;flex-direction:column;gap:2px;margin:-2px 0 6px 30px;padding-left:10px;border-left:2px solid #EDE9E1}
+#menu .subnav button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 12px;border-radius:9px;font-size:14px;color:#6B675F}
+#menu .subnav button:hover{background:#F4F2EC;color:#33312D}
+#menu .subnav button[aria-current="true"]{background:#F1EEE6;color:#22211E;font-weight:700}
+#menu button.hassub-on{font-weight:700}
+.srcgroups{margin-top:6px}
+.dx-top{justify-content:space-between;align-items:center}.dx-top h2{margin:0}
+.dx-inline{margin-top:6px}.dx-inline .dx-wrap{margin-top:10px}
+#dx .dx-tbl{min-height:300px;transition:opacity .15s}#dx.busy .dx-tbl{opacity:.45;pointer-events:none}
+.dx-spin{margin-left:10px;font-size:12.5px;color:#8A867E}
+#kci_intake,section.intake{display:none!important}.kcols{display:block!important;grid-template-columns:1fr!important}
+#menu button.hassub-on[aria-current="true"]{background:transparent!important;box-shadow:none!important}
 </style></head>
 <body>
 <div class="app">
@@ -8133,6 +8145,27 @@ function dxBind(){const box=$("#dx");
   if(files)files.innerHTML=hasRead()?`<div class="panel dx-panel"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">내 드라이브 둘러보기</h2><button class="btn sm" id="dx_re">새로고침</button></div><div id="dx"></div></div>`:"";
   if(hasRead()&&$("#dx")){$("#dx_re").onclick=()=>{DX.kids={};dxLoad();};if(DX.items===null)dxLoad();else dxDraw();}
  }catch(e){console.warn(e);}return r;};}
+
+/* ===== p103: 자료 수집 정리 — 사이드바 하위 메뉴(자료 모으기·서가 관리) · 위쪽 단계 카드 없앰 · '받은 즉시 AI 분석' 칸 없앰 · 드라이브 한 카드로 ===== */
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{if(!S||current==="home")return x;const m=$("#menu");const pb=m&&m.querySelector('button[data-v="collect"]');if(!pb)return x;
+  const sub=document.createElement("div");sub.className="subnav";sub.setAttribute("role","group");sub.setAttribute("aria-label","자료 수집 하위 메뉴");
+  sub.innerHTML=[["collect","자료 모으기"],["manage","서가 관리"]].map(([v,l])=>`<button type="button" data-sv="${v}" aria-current="${current===v}">${l}</button>`).join("");
+  pb.after(sub);pb.classList.toggle("hassub-on",current==="collect"||current==="manage");
+  sub.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{try{closeNav();}catch(e){}go(b.dataset.sv);});}catch(e){console.warn(e);}return x;};}
+{const strip=h=>h.replace(/<div class="hubtabs[^"]*"[^>]*>[\s\S]*?<\/button><\/div>/,"").replace(/<section class="intake"[\s\S]*?<\/section>/,"");
+ const ttl=(h,t)=>h.replace(/<h1>[^<]*<\/h1>/,`<h1>${t}</h1>`);
+ const _c=VIEWS.collect;VIEWS.collect=()=>ttl(strip(_c()).replace(/<p class="hint sublead">[\s\S]*?<\/p>/,""),"자료 모으기");
+ const _m=VIEWS.manage;VIEWS.manage=()=>ttl(strip(_m()),"서가 관리");}
+/* 드라이브: 계정·탐색기·공유 링크를 한 카드에, 불러올 때 화면이 덜컥이지 않게 */
+{const _b=PANES.drive.bind;PANES.drive.bind=function(){const r=_b.apply(this,arguments);try{if(!driveOn()||DRV_SRC)return r;const top=$("#drv_top"),dx=$("#dx"),pn=dx&&dx.closest(".dx-panel");
+  top.querySelectorAll(".scopeline.ok").forEach(e=>e.remove());
+  if(dx&&pn){const wrap=document.createElement("div");wrap.className="dx-inline";const sw=top.querySelector(".sharewrap");if(sw)top.insertBefore(wrap,sw);else top.appendChild(wrap);wrap.appendChild(dx);pn.remove();
+    const re=document.createElement("button");re.className="btn sm";re.id="dx_re";re.type="button";re.textContent="새로고침";re.onclick=()=>{DX.kids={};dxLoad();};
+    const h2=top.querySelector("h2");if(h2){const row=document.createElement("div");row.className="row dx-top";h2.parentNode.insertBefore(row,h2);row.appendChild(h2);row.appendChild(re);}}
+ }catch(e){console.warn(e);}return r;};}
+{const _d=dxDraw;dxDraw=function(){const box=$("#dx");if(box&&DX.busy&&DX.items&&box.querySelector(".dx-tbl")){box.classList.add("busy");const b=box.querySelector(".dx-crumb");if(b&&!b.querySelector(".dx-spin"))b.insertAdjacentHTML("beforeend",'<span class="dx-spin">불러오는 중…</span>');return;}
+  if(box)box.classList.remove("busy");return _d.apply(this,arguments);};}
+intakePanel=function(){return "";};
 
 /* ---------- 시작 ---------- */
 (async()=>{
