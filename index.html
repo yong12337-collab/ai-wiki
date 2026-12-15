@@ -1802,6 +1802,41 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .rs-list{border:1px solid #F3E2D4;border-radius:12px;margin-top:10px}.rs-lh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid #F47322}
 .rs-list ul{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}.rs-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid #F6EDE5}.rs-list li>div{flex:1}.rs-list li.have{background:#F7FBF7}
 .rs-pdf{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FFF4EA;color:#8A4A1C;font-size:13px}
+.btn.icobtn{display:inline-grid;place-items:center;width:46px;height:42px;padding:0!important;border-radius:10px!important}
+#kq_go.icobtn{color:#fff!important}#rs_go.icobtn{color:#F47322!important}
+.rdx-dropzone{position:relative}
+.rdx-dropov{display:none;position:absolute;inset:0;z-index:5;border:3px dashed #2E7D5B;border-radius:18px;background:rgba(236,247,241,.97);place-items:center;text-align:center;color:#1F5A43;font-size:16px;pointer-events:none}
+.rdx-dropzone.over .rdx-dropov{display:grid}
+#view h1 + .mstabs{margin-top:6px}
+.mstabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.mstabs button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;flex:1 1 170px;min-width:160px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #ECE8E0;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:all .15s}
+.mstabs button:hover{border-color:#CFC9BE;background:#FCFBF8}
+.mstabs .msi{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#F7F5F0;flex:none}.mstabs .msi svg{width:24px;height:24px}
+.mstabs .mst b{display:block;font-size:15px;color:#2B2A27}.mstabs .mst small{display:block;font-size:11.5px;color:#8C887F;margin-top:2px}
+.mstabs button.on{border-color:#3A6FD0;background:#F3F7FE;box-shadow:0 0 0 3px rgba(58,111,208,.12)}
+.mstabs button.on .msi{background:#fff}.mstabs button.on .mst b{color:#1F4FA8}
+.mstabs .mson{position:absolute;top:-9px;right:10px;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#3A6FD0;padding:2px 8px;border-radius:999px}
+.cardico{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}.cardico svg{width:30px;height:30px}
+.pptcard{border-color:#F3C9B5!important}.pptcard>summary h2{color:#B9441F}
+.fx-grid{display:grid;grid-template-columns:240px 1fr;gap:20px}
+.fx-nav{display:flex;flex-direction:column;gap:4px;border-right:1px solid #EEEAE2;padding-right:14px}
+.fx-nh{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.fx-nh b{font-size:15px}
+.fx-nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:10px;font-size:13.5px;color:#3B3A36}
+.fx-nav button:hover{background:#F6F4EF}.fx-nav button.on{background:#EEF3FD;box-shadow:inset 3px 0 0 #3A6FD0}
+.fx-nav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxst{font-style:normal;font-size:11px;align-self:flex-start;padding:1px 7px;border-radius:999px;background:#F0EEE8;color:#7A766D}
+.fxst.fin{background:#E3F3E8;color:#23824A;font-weight:700}.fxst.prop{background:#FFF1DA;color:#A46205}.fxst.rev{background:#E9F0FC;color:#2F5FB4}.fxst.empty{background:#FBECEC;color:#B54545}
+.fx-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.fx-h h2,.fx-h h3{margin:0}
+#fx_text{width:100%;margin-top:10px;font-size:15px;line-height:1.8}
+.fx-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fx-row select{max-width:300px;margin:0}
+.fx-ai{margin-top:18px;padding:14px 16px;border-radius:14px;background:#F6FBF8;border:1px solid #DDEFE4}.fx-ai h3{margin:0 0 8px;font-size:15px}.fx-ai h3 .hint{font-weight:400}
+.fx-focus{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}.fx-focus label{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;font-size:13.5px}
+.fx-prop{margin-top:16px;padding:14px 16px;border-radius:14px;border:1.5px solid #F2D6A6;background:#FFFCF5}
+.fx-chg{margin:10px 0;padding-left:18px;font-size:13.5px}
+.fx-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.fx-cmp h4{margin:0 0 6px;font-size:13px;color:#6B675F}
+.fx-txt{white-space:pre-wrap;font-size:13.5px;line-height:1.75;max-height:420px;overflow:auto;padding:12px;border-radius:10px;background:#fff;border:1px solid #ECE8E0}.fx-txt.new{border-color:#9CC8A9;background:#FBFFFC}
+@media (max-width:1000px){.fx-grid{grid-template-columns:1fr}.fx-nav{border-right:0;padding-right:0}.fx-cmp{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="app">
@@ -8140,6 +8175,9 @@ function splitTitle(t){const m=String(t||"").match(/^(.+?)\s*[—―]{1,2}\s*(.+
     const want=map[CTAB]||[CTAB];if(!src.some(x=>want.includes(x)))h=h.replace(/<section class="intake"[\s\S]*?<\/section>/,"");}}catch(e){}
   return h;};}
 
+/* 서가에서 지운 자료의 파일 기록은 '서가에 있음'으로 치지 않음 */
+const liveDriveRec=id=>(S.files||[]).find(x=>x.drive_id===id&&x.lit_id&&S.items.some(i=>i.id===x.lit_id));
+const dropOrphanDrive=id=>{S.files=(S.files||[]).filter(x=>!(x.drive_id===id&&!(x.lit_id&&S.items.some(i=>i.id===x.lit_id))));};
 const DX={stack:[{id:"root",name:"내 드라이브"}],mode:"folder",items:null,err:"",busy:false,q:"",sel:new Set(),kids:{},open:new Set(["root"]),pick:{}};
 const dxTok=t=>String(t||"").toLowerCase().replace(/\.[a-z0-9]{2,5}$/,"").normalize("NFC").split(/[^0-9a-z가-힣À-ỹ]+/).filter(w=>w.length>=2&&!/^(kci|fi\d+|pdf|final|최종)$/.test(w));
 function dxMatch(name){let mt=null;try{mt=matchPdfToItem(name);}catch(e){}if(mt)return mt;const ft=[...new Set(dxTok(name))];if(ft.length<2)return null;let best=null,bs=0;
@@ -8164,12 +8202,12 @@ function dxTree(id,depth){const ks=DX.kids[id];if(!ks)return "";return `<ul clas
 function dxRows(){const items=DX.items||[];const folders=items.filter(f=>f.mimeType===FOLDER_MIME),files=items.filter(f=>f.mimeType!==FOLDER_MIME);
   const lits=papers?papers():S.items;
   const fr=folders.map(f=>`<tr class="dx-fd"><td></td><td colspan="2"><button class="dx-open" data-dxo="${f.id}" data-nm="${esc(f.name)}">${dxFolderSvg}<b>${esc(f.name)}</b></button></td><td class="hint">${f.modifiedTime?esc(String(f.modifiedTime).slice(0,10)):""}</td><td class="hint">폴더</td></tr>`).join("");
-  const rr=files.map(f=>{const [kl,kc]=DX_KIND(f),ok=DX_OK(f),rec=S.files.find(x=>x.drive_id===f.id),lit=rec&&litByFile(rec);
+  const rr=files.map(f=>{const [kl,kc]=DX_KIND(f),ok=DX_OK(f),rec=liveDriveRec(f.id),lit=rec&&litByFile(rec);
     let pick=DX.pick[f.id];if(pick===undefined&&!rec&&ok){const mt=dxMatch(f.name);pick=DX.pick[f.id]=mt?mt.id:"";}
     const sel=rec?`<span class="tag good">서가에 있음</span> <span class="hint">${esc((lit&&lit.title||"").slice(0,34))}</span>`:ok?`<select class="dx-lit" data-dxl="${f.id}" aria-label="${esc(f.name)} 연결할 문헌"><option value="">새 문헌으로 등록</option>${S.items.filter(i=>i.decision!=="제외").map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(String(i.title).slice(0,48))}${i.year?` (${esc(i.year)})`:""}</option>`).join("")}</select>${pick?'<div class="hint dx-auto">제목이 비슷한 서가 자료를 자동으로 골랐습니다</div>':""}`:`<span class="hint">원문으로 쓰지 않는 형식</span>`;
     return `<tr class="${rec?"dx-in":""} ${ok?"":"dx-dim"}"><td>${!rec&&ok?`<input type="checkbox" class="dx-ck" data-dxc="${f.id}" ${DX.sel.has(f.id)?"checked":""} aria-label="선택">`:""}</td><td><span class="dx-k ${kc}">${esc(kl)}</span> ${f.webViewLink?`<a href="${esc(f.webViewLink)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)}${f._path?`<div class="hint">${esc(f._path)}</div>`:""}</td><td>${sel}</td><td class="hint">${f.modifiedTime?esc(String(f.modifiedTime).slice(0,10)):""}</td><td class="hint">${fmtSize(parseInt(f.size))}</td></tr>`;}).join("");
   return fr+rr;}
-function dxDraw(){const box=$("#dx");if(!box)return;const cur=DX.stack[DX.stack.length-1],items=DX.items||[];const nf=items.filter(f=>f.mimeType!==FOLDER_MIME&&DX_OK(f)&&!S.files.some(x=>x.drive_id===f.id)).length;
+function dxDraw(){const box=$("#dx");if(!box)return;const cur=DX.stack[DX.stack.length-1],items=DX.items||[];const nf=items.filter(f=>f.mimeType!==FOLDER_MIME&&DX_OK(f)&&!!!liveDriveRec(f.id)).length;
   const crumbs=DX.mode==="search"?`<span>검색: <b>${esc(DX.q)}</b></span> <button class="linkbtn" data-dxmode="folder">검색 닫기</button>`:DX.stack.map((c,i)=>i<DX.stack.length-1?`<button class="linkbtn" data-dxo="${c.id}" data-nm="${esc(c.name)}">${esc(c.name)}</button><span class="sep">›</span>`:`<b>${esc(c.name)}</b>`).join("");
   const isProj=S.settings.driveFolderId&&S.settings.driveFolderId===cur.id;
   box.innerHTML=`<div class="dx-wrap"><div class="dx-side" role="navigation" aria-label="드라이브 폴더">
@@ -8193,7 +8231,7 @@ function dxBind(){const box=$("#dx");
   box.querySelectorAll(".dx-lit").forEach(s=>s.onchange=()=>{DX.pick[s.dataset.dxl]=s.value;});
   const pr=$("#dx_proj");if(pr)pr.onclick=async()=>{const c=DX.stack[DX.stack.length-1];const s=S.settings;if(s.driveFolderId&&!confirm(`프로젝트 폴더를 「${c.name}」(으)로 바꿀까요?\n앱이 드라이브에 저장하는 원고·파일이 이 폴더로 갑니다.`))return;s.driveFolderId=c.id;s.driveFolderName=DX.stack.slice(1).map(x=>x.name).join("/")||c.name;s.driveFolderLink="";logSync("drive","프로젝트 폴더","ok",`「${s.driveFolderName}」 지정`);await flush();toast("프로젝트 폴더로 지정했습니다.");dxDraw();};
   const ad=$("#dx_add");if(ad)ad.onclick=async()=>{const files=(DX.items||[]).filter(f=>DX.sel.has(f.id));if(!files.length)return;let n=0,nw=0,dup=0;
-    for(const f of files){if(S.files.some(x=>x.drive_id===f.id)){dup++;continue;}const pid=DX.pick[f.id]||"";let it=pid?S.items.find(x=>x.id===pid):null;
+    for(const f of files){if(!!liveDriveRec(f.id)){dup++;continue;}dropOrphanDrive(f.id);const pid=DX.pick[f.id]||"";let it=pid?S.items.find(x=>x.id===pid):null;
       if(!it){const r=addLiterature({title:titleFromName(f.name),has_fulltext:"보유",url:f.webViewLink||""},"drive");it=r.item||(r.dup&&r.dup.item);if(r.item)nw++;}
       if(it){attachFile(fileRecFromDrive(f),it);n++;}}
     logSync("drive","서가에 넣기","ok",`${n}개 파일 · 새 문헌 ${nw}건 · 기존 문헌 연결 ${n-nw}건`);await flush();DX.sel=new Set();
@@ -8339,6 +8377,130 @@ PANES.riss={html:()=>`<section class="riss-site"><header class="riss-bar"><span 
  bind:()=>{const go2=()=>window.open(rissUrl($("#rs_q").value.trim()),"_blank","noopener");$("#rs_go").onclick=go2;$("#rs_q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go2();}};
   const dz=$("#rs_drop"),fi=$("#rs_file");dz.onclick=()=>fi.click();dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click();}};fi.onchange=()=>{rissRead([...fi.files]);fi.value="";};
   dz.ondragover=e=>{e.preventDefault();dz.classList.add("over");};dz.ondragleave=()=>dz.classList.remove("over");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");rissRead([...e.dataTransfer.files]);};rissDraw();}};
+
+/* ===== p106: 사이드바 자료 수집 목록은 그 화면에서만 열림 · KCI·RISS 검색을 아이콘 버튼으로 · RISS 머리띠의 흰 바로가기 버튼 제거 · 자료 분석 읽기 화면에 PDF 끌어다 놓기 ===== */
+let NAVC_OPEN=true;
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{const m=$("#menu"),pb=m&&m.querySelector('button[data-v="collect"]'),sub=m&&m.querySelector(".subnav");if(!pb||!sub)return x;
+  const inC=current==="collect"||current==="manage";if(!inC)NAVC_OPEN=true;
+  const set=o=>{sub.hidden=!o;pb.setAttribute("aria-expanded",o);const c=pb.querySelector(".subchev");if(c)c.textContent=o?"▾":"▸";};
+  set(inC&&NAVC_OPEN);
+  pb.onclick=()=>{if(!(current==="collect"||current==="manage")){NAVC_OPEN=true;try{closeNav();}catch(e){}go("collect");}else{NAVC_OPEN=sub.hidden;set(NAVC_OPEN);}};}catch(e){console.warn(e);}return x;};}
+const ICO_SEARCH='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
+{const _h=PANES.kci.html;PANES.kci.html=()=>_h().replace('<button class="btn kci-go" id="kq_go" type="button">KCI 검색</button>',`<button class="btn kci-go icobtn" id="kq_go" type="button" aria-label="KCI 검색" title="KCI 검색">${ICO_SEARCH}</button>`).replace("<b>KCI 검색</b>을 누르세요","돋보기를 누르세요");}
+{const _h=PANES.riss.html;PANES.riss.html=()=>_h().replace(/<a class="btn sm riss-btn riss-go"[\s\S]*?<\/a>/,"").replace('<button type="button" class="btn riss-btn" id="rs_go">RISS에서 검색 ↗</button>',`<button type="button" class="btn riss-btn icobtn" id="rs_go" aria-label="RISS에서 검색(새 창)" title="RISS에서 검색 — 새 창으로 열립니다">${ICO_SEARCH}</button>`).replace("검색어를 넣으면 RISS 검색 결과가 새 창으로 열립니다","검색어를 넣고 돋보기를 누르면 RISS 검색 결과가 새 창으로 열립니다");}
+/* 읽기 화면: PDF를 그대로 끌어다 놓기 */
+{const _v=VIEWS.reader;VIEWS.reader=()=>_v().replace("이 논문의 PDF를 올리면 여기서 읽으며","PDF 파일을 이 칸에 <b>끌어다 놓거나</b> 아래 버튼으로 올리면 여기서 읽으며");
+ const _b=BIND.reader;BIND.reader=()=>{_b();const pg=$("#rdx_pages"),fi=$("#rdx_file");if(!pg||!fi)return;const zone=pg.parentElement;zone.classList.add("rdx-dropzone");
+  if(!zone.querySelector(".rdx-dropov"))zone.insertAdjacentHTML("beforeend",'<div class="rdx-dropov" aria-hidden="true"><b>여기에 놓으면 이 논문의 원문 PDF로 등록됩니다</b></div>');
+  let n=0;const isF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes("Files");
+  zone.addEventListener("dragenter",e=>{if(!isF(e))return;e.preventDefault();n++;zone.classList.add("over");});
+  zone.addEventListener("dragover",e=>{if(!isF(e))return;e.preventDefault();e.dataTransfer.dropEffect="copy";});
+  zone.addEventListener("dragleave",()=>{n=Math.max(0,n-1);if(!n)zone.classList.remove("over");});
+  zone.addEventListener("drop",e=>{if(!isF(e))return;e.preventDefault();n=0;zone.classList.remove("over");const f=[...e.dataTransfer.files].find(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf");
+    if(!f)return toast("PDF 파일만 놓을 수 있습니다.");if(RDR.doc&&!confirm(`지금 보는 PDF를 「${f.name}」(으)로 바꿀까요?\n하이라이트·메모는 그대로 남습니다.`))return;
+    const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files;fi.dispatchEvent(new Event("change",{bubbles:true}));});};}
+{const _k=kciRenderResults;kciRenderResults=function(){const x=_k.apply(this,arguments);const e=document.querySelector("#kci_res .kci-empty p");if(e&&/KCI 검색/.test(e.innerHTML))e.innerHTML=e.innerHTML.replace("<b>KCI 검색</b>을 누르세요","돋보기를 누르세요");return x;};}
+
+/* ===== p107: 서가에서 삭제하면 드라이브 목록(공유 링크 목록 포함)에도 바로 반영 ===== */
+{const _d=driveFilesPane;driveFilesPane=function(){const keep=S.files;const live=S.files.filter(x=>!x.drive_id||(x.lit_id&&S.items.some(i=>i.id===x.lit_id)));S.files=live;try{return _d.apply(this,arguments);}finally{const add=S.files.filter(x=>!live.includes(x));S.files=keep.concat(add.filter(a=>!keep.includes(a)));}};}
+
+/* ===== p108: 통합 집필 — 편집 먼저 · 탭 순서(편집→참고문헌→양식 적용→미리보기→출력)·아이콘·선택 표시 · 장별 최종 수정 편집기 · 점검→참고문헌, 표지→양식 적용, 발표 자료→출력 ===== */
+const MSI={
+ edit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h9l4 4V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 5 20z" fill="#EAF1FD" stroke="#3A6FD0" stroke-width="1.6"/><path d="M8 10h7M8 13h5" stroke="#3A6FD0" stroke-width="1.5" stroke-linecap="round"/><path d="M13.5 19.5l1-3.2 5.3-5.3 2.2 2.2-5.3 5.3z" fill="#3A6FD0"/></svg>',
+ refs:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1" fill="#F3EAFB" stroke="#7B4FC8" stroke-width="1.5"/><rect x="9.5" y="4" width="4.5" height="16" rx="1" fill="#F3EAFB" stroke="#7B4FC8" stroke-width="1.5"/><path d="M15.6 5.2l3.9-1 3 14.9-3.9 1z" fill="#E4D5F7" stroke="#7B4FC8" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+ form:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2" fill="#E9F7F0" stroke="#2E8B5E" stroke-width="1.6"/><path d="M3.5 8.5h17M9 8.5v12" stroke="#2E8B5E" stroke-width="1.6"/><path d="M12 12h5.5M12 15h4" stroke="#2E8B5E" stroke-width="1.4" stroke-linecap="round"/></svg>',
+ preview:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="#FFF4E0" stroke="#C98612" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#C98612"/></svg>',
+ out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v4.5h16V15" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ ppt:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2.5" fill="#FFF1EA" stroke="#D2552B" stroke-width="1.8"/><path d="M16 22v4.5M11 27h10" stroke="#D2552B" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 9.5a4.5 4.5 0 1 0 4.5 4.5h-4.5z" fill="#D2552B"/><path d="M14.2 8.2a4.5 4.5 0 0 1 4.3 4.3h-4.3z" fill="#F4A98A"/><path d="M20.5 11h4.5M20.5 14h3.5M20.5 17h4.5" stroke="#E8A48A" stroke-width="1.5" stroke-linecap="round"/></svg>',
+ thesis:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3.5" width="18" height="25" rx="2" fill="#EEF4FD" stroke="#3A6FD0" stroke-width="1.8"/><path d="M11 10h10M12.5 13.5h7" stroke="#3A6FD0" stroke-width="1.6" stroke-linecap="round"/><path d="M12 22h8" stroke="#9DB7E6" stroke-width="1.6" stroke-linecap="round"/><path d="M16 17.2l1.1 1.9 2.1.3-1.5 1.5.4 2.1-2.1-1-1.9 1 .3-2.1-1.5-1.5 2.1-.3z" fill="#E2A72E"/></svg>',
+ audit:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l5 5v19H7z" fill="#F3EAFB" stroke="#7B4FC8" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 12h9M11 16h6" stroke="#7B4FC8" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="21" r="4.2" fill="#fff" stroke="#2E8B5E" stroke-width="1.8"/><path d="M19.2 21l1.3 1.3 2.4-2.6" fill="none" stroke="#2E8B5E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+MS_TABS.splice(0,MS_TABS.length,["edit","편집","초록·장별 최종 수정"],["refs","참고문헌","인용·주석 점검"],["form","양식 적용","학교·학술지 양식·표지"],["preview","미리보기","완성 원고 보기"],["out","출력","파일·프레젠테이션"]);
+msHead=function(act){return `<h1>통합 집필</h1><div class="mstabs" role="tablist" aria-label="통합 집필 단계">${MS_TABS.map(([k,t,d],i)=>`<button type="button" role="tab" data-mt="${k}" aria-selected="${k===act}" class="${k===act?"on":""}"><span class="msi">${MSI[k]}</span><span class="mst"><b>${t}</b><small>${d}</small></span>${k===act?'<em class="mson">지금 보는 곳</em>':""}</button>`).join("")}</div>`;};
+MSV.tab="edit";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#menu button[data-v="manuscript"]');if(b)MSV.tab="edit";},true);
+{const _g=go;go=function(v){if(v==="manuscript"&&current!=="manuscript"&&current!=="output"&&!go._keepMs)MSV.tab="edit";return _g.apply(this,arguments);};}
+
+/* ---- 최종 수정 편집기 ---- */
+function FX(){S.finalRev=S.finalRev||{sel:"abs_ko",sec:{}};return S.finalRev;}
+function fxS(k){const f=FX();f.sec[k]=f.sec[k]||{rounds:[],versions:[],check:null,done:null,prop:null,focus:["polish","flow","terms"]};return f.sec[k];}
+function fxList(){ensure6();return [{k:"abs_ko",t:"국문초록",kind:"abs"},{k:"abs_en",t:"영문초록",kind:"abs"},...S.design.chapters.map((c,i)=>({k:c.ch_id,t:`${i+1}. ${c.title.replace(NUM_PREFIX,"")}`,kind:"ch",ch:c}))];}
+function fxGet(x){const F=S.front||{};if(x.k==="abs_ko")return F.abstract_ko||"";if(x.k==="abs_en")return F.abstract_en||"";return (S.writing[x.k]||{}).text||"";}
+function fxSet(x,v,label){S.front=S.front||{};if(x.kind==="abs"){const s=fxS(x.k),old=fxGet(x);if(old===v)return false;if(old)s.versions.unshift({t:now(),label:label||"저장 전",text:old});s.versions=s.versions.slice(0,30);if(x.k==="abs_ko")S.front.abstract_ko=v;else S.front.abstract_en=v;return true;}
+  const w=S.writing[x.k];if(!w||w.text===v)return false;saveVersion(x.k,label||"최종 수정 전");w.text=v;w.updated=now();try{syncCitations(w);reviewChapter(x.k);}catch(e){}return true;}
+function fxVers(x){return x.kind==="abs"?fxS(x.k).versions:((S.writing[x.k]||{}).versions||[]);}
+function fxStat(x){const s=fxS(x.k);if(s.done)return ["최종 확인","fin"];if(s.prop)return ["수정안 있음","prop"];if(s.rounds.length)return [`${s.rounds.length}차 다듬음`,"rev"];return fxGet(x).trim()?["수정 전","none"]:["비어 있음","empty"];}
+const FX_FOCUS=[["polish","문장·표현 다듬기"],["flow","앞뒤 장과 이어지게"],["terms","용어·표기 통일"],["cites","인용·각주 확인"],["length","목표 분량에 맞추기"]];
+const FXMSG={};
+function fxEditor(){const L=fxList(),F=FX();if(!L.some(x=>x.k===F.sel))F.sel=L[0].k;const x=L.find(y=>y.k===F.sel),s=fxS(x.k),text=fxGet(x),lock=!!(S.finalMs&&S.finalMs.locked),done=L.filter(y=>fxS(y.k).done).length;
+  const n=x.k==="abs_en"&&LC().absEnUnit==="단어"?enWords(text):bodyChars(text);
+  const goal=x.kind==="ch"?`목표 약 ${chTarget(x.ch).chars.toLocaleString()}자(${chTarget(x.ch).pages}장)`:x.k==="abs_ko"?`목표 ${LC().absKo}자`:`목표 ${LC().absEn}${LC().absEnUnit==="단어"?" words":"자"}`;
+  const vers=fxVers(x);
+  return `<section class="card fx"><div class="fx-grid">
+  <div class="fx-nav" role="navigation" aria-label="수정할 부분"><div class="fx-nh"><b>최종 수정</b><span class="hint">최종 확인 ${done}/${L.length}</span><span class="pgbar"><i style="width:${Math.round(done/L.length*100)}%"></i></span></div>
+   ${L.map(y=>{const [st,c]=fxStat(y);return `<button type="button" data-fx="${y.k}" class="${y.k===x.k?"on":""}" aria-current="${y.k===x.k}"><span>${esc(y.t)}</span><em class="fxst ${c}">${c==="fin"?"✓ ":""}${st}</em></button>`;}).join("")}</div>
+  <div class="fx-main">${lock?'<p class="notice">최종본이 잠겨 있어 고칠 수 없습니다.</p>':""}
+   <div class="fx-h"><h2>${esc(x.t)}</h2><span class="hint">${n.toLocaleString()}${x.k==="abs_en"&&LC().absEnUnit==="단어"?" words":"자"} · ${goal}</span></div>
+   <textarea id="fx_text" rows="${x.kind==="abs"?10:22}" ${lock?"disabled":""} spellcheck="false">${esc(text)}</textarea>
+   <div class="fx-row"><span class="hint">${x.kind==="ch"?"### 로 시작하는 줄은 절 제목 · [@id] 인용 · [^내용] 각주":""}</span><span class="row" style="gap:8px">${vers.length?`<select id="fx_ver" aria-label="이전 버전">${vers.slice(0,20).map((v,i)=>`<option value="${i}">${esc(fmtTime(v.t))} · ${esc(v.label||"")} (${(v.text||"").length.toLocaleString()}자)</option>`).join("")}</select><button type="button" class="btn sm" id="fx_rest" ${lock?"disabled":""}>이 버전으로 되돌리기</button>`:""}<button type="button" class="btn btn-save" id="fx_save" ${lock?"disabled":""}>저장</button></span></div>
+   <div class="fx-ai"><h3>AI 최종 다듬기 <span class="hint">논문 전체(초록·앞뒤 장·목차)를 보고 이 부분만 고칩니다. 수정안을 먼저 보여 주고, 적용은 직접 정합니다.</span></h3>
+    <div class="fx-focus">${FX_FOCUS.filter(([k])=>!(x.kind==="abs"&&k==="flow")).map(([k,l])=>`<label><input type="checkbox" data-fxf="${k}" ${s.focus.includes(k)?"checked":""}> ${l}</label>`).join("")}</div>
+    <textarea id="fx_note" rows="2" placeholder="연구자 요청(선택) — 예: 2절 마지막 문단을 줄이고 4장 분석 결과와 연결해 달라.">${esc(FXMSG[x.k+"_n"]||"")}</textarea>
+    <div class="fx-row"><span class="hint" id="fx_msg" role="status">${esc(FXMSG[x.k]||"")}</span><span class="row" style="gap:8px"><button type="button" class="btn btn-ai" id="fx_check" ${G.apiKey&&text.trim()?"":"disabled"}>최종 점검</button><button type="button" class="btn primary btn-ai" id="fx_run" ${G.apiKey&&text.trim()&&!lock?"":"disabled"} title="${G.apiKey?"":"Claude API 키가 필요합니다"}">AI 최종 다듬기${s.rounds.length?` (${s.rounds.length+1}차)`:""}</button><button type="button" class="btn ${s.done?"":"btn-save"}" id="fx_done" ${lock?"disabled":""}>${s.done?"최종 확인 풀기":"✓ 최종 확인"}</button></span></div></div>
+   ${s.prop?`<div class="fx-prop"><div class="fx-h"><h3>AI 수정안 <span class="hint">${fmtTime(s.prop.at)} · ${s.prop.text.length.toLocaleString()}자 (지금 ${text.length.toLocaleString()}자)</span></h3><span class="row" style="gap:8px"><button type="button" class="btn sm" id="fx_drop">버리기</button><button type="button" class="btn primary" id="fx_apply" ${lock?"disabled":""}>수정안 적용</button></span></div>
+     ${(s.prop.changes||[]).length?`<ul class="fx-chg">${s.prop.changes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${(s.prop.dropped||[]).length?`<p class="notice">목록에 없는 인용 ${s.prop.dropped.length}개를 [확인 필요]로 바꿨습니다.</p>`:""}
+     <div class="fx-cmp"><div><h4>지금 원고</h4><div class="fx-txt">${esc(text)}</div></div><div><h4>수정안</h4><div class="fx-txt new">${esc(s.prop.text)}</div></div></div></div>`:""}
+   ${s.check?`<div class="chk ${s.check.ok?"good":"warn"}"><b>최종 점검</b> <span class="hint">${fmtTime(s.check.at)}</span><p>${esc(s.check.summary||"")}</p>${(s.check.issues||[]).length?`<ul>${s.check.issues.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}</div>`:""}
+   ${s.rounds.length?`<details class="sub"><summary>다듬은 기록 ${s.rounds.length}건</summary><ul>${s.rounds.map(r=>`<li>${r.n}차 · ${esc(fmtTime(r.at))} · ${esc((r.focus||[]).map(k=>(FX_FOCUS.find(f=>f[0]===k)||[,k])[1]).join(", "))}${r.note?` · 요청: ${esc(r.note)}`:""}${r.applied?" · 적용함":" · 적용 안 함"}</li>`).join("")}</ul></details>`:""}
+  </div></div></section>`;}
+function fxCtx(x){const L=fxList(),i=L.findIndex(y=>y.k===x.k),F=S.front||{};const chs=L.filter(y=>y.kind==="ch");
+  const sum=chs.map(y=>`- ${y.t}: ${fxGet(y).replace(/\s+/g," ").slice(0,350)}`).join("\n");
+  let ctx=`${projectContext()}\n\n[국문초록]\n${String(F.abstract_ko||"(없음)").slice(0,2500)}\n\n[장별 앞부분 요약]\n${sum}`;
+  if(x.kind==="ch"){const ci=chs.findIndex(y=>y.k===x.k),pv=chs[ci-1],nx=chs[ci+1];ctx+=`\n\n${designBrief(x.ch)}`;if(pv)ctx+=`\n\n[앞 장 끝부분: ${pv.t}]\n${fxGet(pv).slice(-1500)}`;if(nx)ctx+=`\n\n[다음 장 앞부분: ${nx.t}]\n${fxGet(nx).slice(0,1500)}`;
+    const docs=(x.ch.doc_ids||[]).map(litById).filter(Boolean).slice(0,30).map(d=>({id:d.id,author:firstAu(d),year:d.year,title:String(d.title).slice(0,80)}));ctx+=`\n\n쓸 수 있는 문헌(id로만 인용): ${JSON.stringify(docs)}`;}
+  return ctx;}
+async function fxRun(x,focus,note){const s=fxS(x.k),src=fxGet(x);const FL={polish:"문장·표현을 학술 논문답게 다듬기(뜻은 바꾸지 않음)",flow:"앞 장과 다음 장과 자연스럽게 이어지도록 도입·마무리 문장을 다듬고 중복을 줄이기",terms:"논문 전체에서 쓰는 용어·인명·서명·표기를 하나로 통일하기",cites:"인용 [@id]와 각주 [^…]가 제자리에 있는지 확인하고, 근거 없는 인용문·쪽수는 '확인 필요'로 표시하기",length:"목표 분량에 맞게 늘리거나 줄이기"};
+  const goal=x.kind==="ch"?`약 ${chTarget(x.ch).chars}자`:x.k==="abs_ko"?`${LC().absKo}자 안팎`:`${LC().absEn} ${LC().absEnUnit==="단어"?"words":"자"} 안팎`;
+  const p=`${fxCtx(x)}\n\n[최종 수정 대상: ${x.kind==="abs"?(x.k==="abs_ko"?"국문초록":"영문초록(Abstract, 학술 영어)"):x.ch.title}] 목표 분량 ${goal}\n${src.slice(0,30000)}\n\n[이번 최종 수정의 초점]\n${focus.map(k=>"- "+FL[k]).join("\n")||"- 문장 다듬기"}\n[연구자 요청 — 반드시 반영]\n${note||"(없음)"}\n
+이것은 통합 집필의 마지막 수정입니다. 규칙:
+- 연구자가 쓴 문장·관점·결론은 최대한 살리고, 위 초점과 요청이 요구하는 곳만 고칩니다.
+- 논문 전체(초록·앞뒤 장·목차)와 어긋나는 서술, 중복, 용어 불일치를 바로잡습니다.
+${x.kind==="ch"?"- 인용은 [@문헌id]만 쓰고 목록에 없는 문헌을 만들지 않습니다. 각주 [^...]와 ### 절 제목은 유지합니다.\n":x.k==="abs_en"?"- 국문초록과 내용이 같아야 하며 자연스러운 학술 영어로 씁니다.\n":"- 목적·방법·결과·결론이 본문과 일치해야 합니다.\n"}반드시 JSON만: {"text":"수정된 전체 텍스트","changes":["바꾼 점(구체적으로)"],"issues":["연구자가 확인할 점"]}`;
+  const r=parseJSON(await callClaude(p,16000));if(!r||!String(r.text||"").trim())throw new Error("AI가 수정안을 돌려주지 않았습니다.");
+  const cc=x.kind==="ch"?checkCites(r.text):{text:r.text,bad:[]};
+  s.prop={text:cc.text,changes:r.changes||[],issues:r.issues||[],dropped:cc.bad,at:now(),base:src};s.rounds.push({n:s.rounds.length+1,at:now(),focus,note:note||"",applied:false});
+  if((r.issues||[]).length)s.check={at:now(),ok:false,summary:"AI가 수정하면서 확인이 필요하다고 남긴 점입니다.",issues:r.issues};
+  logSync("write","최종 수정","ok",`${x.t} ${s.rounds.length}차 수정안`);await flush();}
+async function fxCheck(x){const r=parseJSON(await callClaude(`${fxCtx(x)}\n\n[점검 대상: ${x.t}]\n${fxGet(x).slice(0,30000)}\n\n통합 집필의 마지막 점검입니다. 원고를 고치지 말고, 논문 전체와 비교해 다음을 판단하세요: 연구 목적·질문과의 일치, 초록·결론과의 일치, 앞뒤 장과의 연결·중복, 용어·표기 통일, 근거 없는 인용·쪽수, 문장 오류.\n반드시 JSON만: {"ok":true,"summary":"한두 문장","issues":["구체적인 위치와 고칠 점"]}`,3000));
+  fxS(x.k).check={at:now(),ok:!!(r&&r.ok),summary:(r&&r.summary)||"",issues:(r&&r.issues)||[]};await flush();}
+{const _v=VIEWS.manuscript;VIEWS.manuscript=()=>{let h=_v();
+  [thesisCard,auditCard,pptCard].forEach(f=>{try{const c=f();if(c)h=h.replace(c,"");}catch(e){}});
+  if(MSV.tab==="edit"){const re=/<section class="card[^"]*">(?:(?!<section)[\s\S])*?id="ms_abs"[\s\S]*?<\/section>/;h=re.test(h)?h.replace(re,fxEditor()):h+fxEditor();}
+  return h;};
+ const _b=BIND.manuscript;BIND.manuscript=()=>{_b();if(MSV.tab!=="edit")return;const L=fxList(),F=FX(),x=L.find(y=>y.k===F.sel);if(!x)return;const s=fxS(x.k);const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  const ta=$("#fx_text");const take=()=>{if(ta&&!ta.disabled&&fxSet(x,ta.value,"최종 수정 전"))return true;return false;};
+  document.querySelectorAll("[data-fx]").forEach(b=>b.onclick=async()=>{if(take())await flush();F.sel=b.dataset.fx;rer();});
+  const nt=$("#fx_note");if(nt)nt.oninput=()=>{FXMSG[x.k+"_n"]=nt.value;};
+  document.querySelectorAll("[data-fxf]").forEach(c=>c.onchange=()=>{s.focus=[...document.querySelectorAll("[data-fxf]:checked")].map(e=>e.dataset.fxf);});
+  const sv=$("#fx_save");if(sv)sv.onclick=async()=>{const ch=take();logSync("write","최종 수정 저장","ok",x.t);await flush();toast(ch?"저장했습니다. 이전 원고는 버전에 남아 있습니다.":"바뀐 내용이 없습니다.");rer();};
+  const rs=$("#fx_rest");if(rs)rs.onclick=async()=>{const v=fxVers(x)[+$("#fx_ver").value];if(!v||!confirm(`${fmtTime(v.t)} 버전으로 되돌릴까요? 지금 원고는 버전에 남습니다.`))return;fxSet(x,v.text,"되돌리기 전");await flush();toast("되돌렸습니다.");rer();};
+  const msg=t=>{FXMSG[x.k]=t;const m=$("#fx_msg");if(m)m.textContent=t;};
+  const run=$("#fx_run");if(run)run.onclick=async()=>{take();run.disabled=true;msg("AI가 논문 전체를 보고 수정안을 만드는 중… (1~2분)");try{await fxRun(x,s.focus,(FXMSG[x.k+"_n"]||"").trim());FXMSG[x.k+"_n"]="";msg("수정안이 아래에 있습니다. 비교해 보고 적용하세요.");}catch(e){msg("실패: "+e.message);}rer();};
+  const ck=$("#fx_check");if(ck)ck.onclick=async()=>{take();ck.disabled=true;msg("최종 점검 중…");try{await fxCheck(x);msg("");}catch(e){msg("실패: "+e.message);}rer();};
+  const ap=$("#fx_apply");if(ap)ap.onclick=async()=>{take();fxSet(x,s.prop.text,`AI ${s.rounds.length}차 최종 수정 전`);const r=s.rounds[s.rounds.length-1];if(r)r.applied=true;s.prop=null;s.done=null;logSync("write","최종 수정 적용","ok",x.t);await flush();toast("수정안을 적용했습니다. 이전 원고는 버전에 남아 있습니다.");rer();};
+  const dp=$("#fx_drop");if(dp)dp.onclick=async()=>{s.prop=null;await flush();rer();};
+  const dn=$("#fx_done");if(dn)dn.onclick=async()=>{take();s.done=s.done?null:{at:now()};await flush();if(s.done){const nx=L.find(y=>!fxS(y.k).done);if(nx)F.sel=nx.k;toast(nx?`최종 확인했습니다. 다음: ${nx.t}`:"모든 부분을 최종 확인했습니다. 미리보기에서 확인하세요.");}rer();};};}
+
+/* ---- 카드 옮기기: 점검→참고문헌, 표지 정보→양식 적용, 발표 자료→출력 ---- */
+const cardIco=(h,ico)=>h.replace(/<summary><h2>/,`<summary><span class="cardico">${ico}</span><h2>`);
+{const _v=VIEWS.output;VIEWS.output=()=>{let h=_v();if(current!=="output")return h;let add="";
+  try{if(WST==="refs")add=cardIco(auditCard(),MSI.audit);else if(WST==="form")add=cardIco(thesisCard(),MSI.thesis).replace('<details class="card mscard"','<details class="card mscard" open');
+   else if(WST==="out")add=pptCard().replace(/<summary><h2>학술대회 발표 자료<\/h2><span class="hint">[^<]*<\/span><\/summary>/,`<summary><span class="cardico">${MSI.ppt}</span><h2>프레젠테이션 만들기</h2><span class="hint">논문으로 학술대회 발표용 슬라이드(.pptx)를 만듭니다</span></summary>`).replace('<details class="card mscard"','<details class="card mscard pptcard" open');}catch(e){}
+  if(add)h=h.replace(/(<div class="mstabs"[\s\S]*?<\/button><\/div>)/,"$1"+add);return h;};
+ const _b=BIND.output;BIND.output=()=>{_b();let tm=null;
+  document.querySelectorAll("[data-th]").forEach(e=>e.oninput=e.onchange=()=>{TH()[e.dataset.th]=e.value.trim();clearTimeout(tm);tm=setTimeout(()=>flush(),600);});
+  document.querySelectorAll("[data-mtgo]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(`[data-mt="${a.dataset.mtgo}"]`);if(t)t.click();});
+  const g=$("#pp_go");if(g)g.onclick=async()=>{g.disabled=true;const m=$("#pp_msg");const say=t=>{PP.msg=t;if(m)m.textContent=t;};
+    try{say(G.apiKey?"AI가 슬라이드를 구성하는 중…":"만드는 중…");const plan=G.apiKey?await slidePlanAI(+$("#pp_n").value):slidePlanRule();say("파일을 만드는 중…");const nm=await makePptx(plan);say(`${nm} 내려받음`);}catch(e){say("실패: "+e.message);}g.disabled=false;};};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
