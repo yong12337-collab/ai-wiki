@@ -1465,11 +1465,42 @@ html:has(.home2),body:has(.home2),body:has(.home2.land){background:#F7F7F5 linea
 .home2 .h2foot::before,.home2.land .h2foot::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C180 6 360 6 540 36 S900 86 1080 50 S1320 8 1440 30 L1440 90 L0 90Z' fill='%23DDDFE5' fill-opacity='.6'/%3E%3Cpath d='M0 62 C200 30 380 34 560 56 S920 92 1100 64 S1340 34 1440 52 L1440 90 L0 90Z' fill='%23E9EAEE'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important;opacity:1!important}
 .lstop,.lrsteps .lstop{background:linear-gradient(180deg,#FBFBFA,#F5F5F3)!important}
 .lstep,.lrsteps .lstep{box-shadow:8px 8px 20px rgba(170,170,170,.32),-8px -8px 20px rgba(255,255,255,.9)!important}
-/* 대문 진행 단계 카드: 테두리 강화(시안 A) */
-.lsteps .lstep,.lsteps.lrsteps .lstep{border:1.5px solid #B9BDC9!important;box-shadow:0 2px 6px rgba(40,45,60,.10)!important}
-.lsteps .lstep:hover{box-shadow:0 8px 20px rgba(40,45,60,.16)!important}
-.lsteps .lstep .lstop{background:#F1F2F6!important;border-bottom:1.5px solid #B9BDC9!important}
-.lsteps .lstep p{color:#2F3446!important}
+/* 대문 진행 단계 카드: 무채색 회색(B) + 명암 + 간격 정리 */
+.lhead{margin:0 0 16px!important}
+.lsteps{gap:12px 16px!important}
+.lstop,.lrsteps .lstop{padding-top:11px!important;padding-bottom:11px!important}
+.lsteps .lstep p{padding:9px 16px 11px!important;color:#2E2E2E!important}
+.lsteps .lstep,.lsteps.lrsteps .lstep{background:#F2F2F2!important;border-color:#E2E2E2!important;box-shadow:6px 8px 18px rgba(90,90,90,.26),-6px -6px 16px rgba(255,255,255,.95)!important}
+.lsteps .lstep:hover{box-shadow:8px 12px 24px rgba(90,90,90,.34),-6px -6px 16px rgba(255,255,255,.95)!important}
+.lsteps .lstep .lstop{background:#E8E8E8!important}
+/* 대문 세로 배분: 히어로를 넓게(남는 높이를 히어로가 흡수), 두 섹션 사이 간격 확대, 푸터와 박스 간격 축소 */
+.home2.land .h2main{gap:clamp(40px,5.5vh,64px)!important;margin-bottom:48px!important}
+.home2.land .h2main>.lhero{flex:1 1 auto;min-height:clamp(270px,34vh,420px)!important}
+.home2.land .h2main>.lhero .lart{height:clamp(186px,26vh,300px)}
+/* 대문 단계 카드: 흰 카드 + 1px 테두리, 그림자·그라데이션 없음 (Notion/Linear 톤) */
+.lsteps{gap:18px!important}
+.lsteps .lstep,.lsteps.lrsteps .lstep{display:flex!important;flex-direction:column;background:#fff!important;border:1px solid transparent!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden!important;padding:18px!important;transform:none!important;transition:background-color .15s,border-color .15s}
+.lsteps .lstep:hover{background:#FAFAFC!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}
+.lsteps .lstep .lstop,.lsteps.lrsteps .lstep .lstop{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"ic no" "ttl ttl";align-items:start;gap:14px 10px;background:none!important;border:0!important;padding:0!important}
+.lsteps .lstep .lic{grid-area:ic;width:38px!important;height:38px!important;padding:8px;box-sizing:border-box;border-radius:10px;fill:none!important;stroke-width:1.7}
+.lsteps .lstep .lno,.lsteps.lrsteps .lstep .lno{grid-area:no;justify-self:end;background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;min-width:0;color:#A1A8B4!important;font-size:13px!important;font-weight:600!important;letter-spacing:.4px;font-variant-numeric:tabular-nums;line-height:1.2}
+.lsteps .lstep .lttl{grid-area:ttl}
+.lsteps .lstep .lttl b{font-size:15.5px!important;font-weight:700!important;color:#202B43!important;letter-spacing:-.2px;line-height:1.4}
+.lsteps .lstep p{flex:1;margin:8px 0 0!important;padding:0!important;font-size:13.5px!important;line-height:1.6!important;color:#737B89!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(1) .lic{background:#FCEDF0;stroke:#D66B80!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(2) .lic{background:#FCF1E5;stroke:#D69446!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(3) .lic{background:#FBF5E3;stroke:#B99A38!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(4) .lic{background:#E8F4ED;stroke:#559A75!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(5) .lic{background:#E8EFFB;stroke:#5483CF!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(6) .lic{background:#EBEDF9;stroke:#656DB7!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(7) .lic{background:#F1EBFA;stroke:#9B73C7!important}
+.lsteps:not(.lrsteps) .lstep:nth-child(8) .lic{background:#FBEAF2;stroke:#CF769E!important}
+.lsteps.lrsteps .lstep:nth-child(1) .lic{background:#F1EBFA;stroke:#9B73C7!important}
+.lsteps.lrsteps .lstep:nth-child(2) .lic{background:#E8EFFB;stroke:#5483CF!important}
+.lsteps.lrsteps .lstep:nth-child(3) .lic{background:#FBF5E3;stroke:#B99A38!important}
+.lsteps.lrsteps .lstep:nth-child(4) .lic{background:#E8F4ED;stroke:#559A75!important}
+.home2.land .h2main>.lhero{min-height:clamp(240px,27vh,330px)!important}
+.home2.land .h2main>.lhero .lart{height:clamp(186px,24vh,260px)}
 
 .lbrand small{color:#5A5954!important;border-left-color:#D6D2C8!important}
 .home2 .h2f-cols h3{color:#9A9890!important}
@@ -7382,8 +7413,8 @@ const LSTEP_IC=[
  '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
  '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="M12 10.2l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z"/>',
  '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5" fill="none"/><path d="M12.5 11v6M10 14.8l2.5 2.5 2.5-2.5" fill="none"/>'];
-function landSteps(){return `<section class="lcard" id="h2_flow"><div class="lhead"><h2><i class="lstack" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="lsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B707C"/><stop offset="1" stop-color="#3F4450"/></linearGradient></defs><path d="M16 4l12 6-12 6-12-6z" fill="url(#lsg)"/><path d="M4 16l12 6 12-6" fill="none" stroke="#5A5F6B" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 21.5l12 6 12-6" fill="none" stroke="#9095A0" stroke-width="2.2" stroke-linejoin="round"/></svg></i>진행 단계</h2></div>
- <ol class="lsteps">${H2_STEPS.map(([t,s,d],i)=>`<li class="lstep"><div class="lstop"><span class="lno">${i+1}</span><span class="lttl"><b>${t}</b><small>${s}</small></span><svg class="lic" viewBox="0 0 24 24" aria-hidden="true">${LSTEP_IC[i]||LSTEP_IC[0]}</svg></div><p>${d}</p></li>`).join("")}</ol></section>`;}
+function landSteps(){return `<section class="lcard" id="h2_flow"><div class="lhead"><h2><i class="lstack lrevic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="3" fill="#8A8F99" stroke="#111" stroke-width="1.6"/><circle cx="9.2" cy="9" r="1.15" fill="#fff"/><path d="M12.2 9h3.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.2" cy="13" r="1.15" fill="#fff"/><path d="M12.2 13h3.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.2" cy="17" r="1.15" fill="#fff"/><path d="M12.2 17h3.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></i>진행 단계</h2></div>
+ <ol class="lsteps">${H2_STEPS.map(([t,s,d],i)=>`<li class="lstep"><div class="lstop"><span class="lno">${String(i+1).padStart(2,"0")}</span><span class="lttl"><b>${t}</b><small>${s}</small></span><svg class="lic" viewBox="0 0 24 24" aria-hidden="true">${LSTEP_IC[i]||LSTEP_IC[0]}</svg></div><p>${d}</p></li>`).join("")}</ol></section>`;}
 function landArt(){return `<div class="lart" aria-hidden="true">
  <svg class="lsvg" viewBox="0 0 440 260"><defs>
   <linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBFBFD"/><stop offset="1" stop-color="#F1F2F6"/></linearGradient>
@@ -7438,7 +7469,7 @@ const LREV_IC=['<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6
  '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
  '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 14.5l2.2 2.2L15.5 12"/>'];
 function landReview(){return `<section class="lcard lrev" id="h2_review"><div class="lhead"><h2><i class="lstack lrevic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="3" fill="#8A8F99" stroke="#111" stroke-width="1.6"/><path d="M9 3.5h6v3H9z" fill="#5E636D" stroke="#111" stroke-width="1.4"/><path d="M9 13.2l2.2 2.2 4-4.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>심사 반영</h2></div>
- <ol class="lsteps lrsteps">${LREV.map(([t,s,d],i)=>`<li class="lstep"><div class="lstop"><span class="lno">${i+1}</span><span class="lttl"><b>${t}</b><small>${s}</small></span><svg class="lic" viewBox="0 0 24 24" aria-hidden="true">${LREV_IC[i]}</svg></div><p>${d}</p></li>`).join("")}</ol></section>`;}
+ <ol class="lsteps lrsteps">${LREV.map(([t,s,d],i)=>`<li class="lstep"><div class="lstop"><span class="lno">${String(i+1).padStart(2,"0")}</span><span class="lttl"><b>${t}</b><small>${s}</small></span><svg class="lic" viewBox="0 0 24 24" aria-hidden="true">${LREV_IC[i]}</svg></div><p>${d}</p></li>`).join("")}</ol></section>`;}
 {const _s=landSteps;landSteps=function(){return _s()+landReview();};}
 /* p89: 로그인 후 메인 — 틀 제거, 새 프로젝트 버튼 우측 상단, 통계 라벨 변경 */
 {const _h=home2;home2=function(){let h=_h();if(!G.profile)return h;
