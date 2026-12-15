@@ -1725,6 +1725,8 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .dx-act{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #EEEAE2}
 @media (max-width:900px){.dx-wrap{grid-template-columns:1fr}.dx-side{border-right:0;max-height:220px}}
 .dx-tbl td:nth-child(4),.dx-tbl td:nth-child(5),.dx-tbl th{white-space:nowrap}
+.dx-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;text-align:center;color:#55524C}.dx-start svg{width:44px;height:44px;opacity:.85}.dx-start u{text-decoration:none;color:#1A56C4}
+.dxt-chev{width:14px;font-size:11px;color:#8A867E;flex:none}
 #menu .subnav{display:flex;flex-direction:column;gap:2px;margin:-2px 0 6px 30px;padding-left:10px;border-left:2px solid #EDE9E1}
 #menu .subnav button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 12px;border-radius:9px;font-size:14px;color:#6B675F}
 #menu .subnav button:hover{background:#F4F2EC;color:#33312D}
@@ -8210,12 +8212,15 @@ function splitTitle(t){const m=String(t||"").match(/^(.+?)\s*[—―]{1,2}\s*(.+
   return h;};}
 
 /* 서가에서 지운 자료의 파일 기록은 '서가에 있음'으로 치지 않음 */
-const liveDriveRec=id=>(S.files||[]).find(x=>x.drive_id===id&&x.lit_id&&S.items.some(i=>i.id===x.lit_id));
+const liveLit=id=>S.items.find(i=>i.id===id&&!i.deleted);
+const liveDriveRec=id=>(S.files||[]).find(x=>x.drive_id===id&&x.lit_id&&liveLit(x.lit_id));
+/* 숨김(삭제)된 자료에 붙어 있던 파일이면 그 자료를 되살리고, 아예 없는 자료면 빈 기록만 정리 */
+const reviveDrive=id=>{const r=(S.files||[]).find(x=>x.drive_id===id&&x.lit_id&&S.items.some(i=>i.id===x.lit_id&&i.deleted));if(r){const it=S.items.find(i=>i.id===r.lit_id);it.deleted=false;try{addHistory(it,"상태","삭제","되살림","연구자");}catch(e){}return it;}return null;};
 const dropOrphanDrive=id=>{S.files=(S.files||[]).filter(x=>!(x.drive_id===id&&!(x.lit_id&&S.items.some(i=>i.id===x.lit_id))));};
-const DX={stack:[{id:"root",name:"내 드라이브"}],mode:"folder",items:null,err:"",busy:false,q:"",sel:new Set(),kids:{},open:new Set(["root"]),pick:{}};
+const DX={stack:[{id:"root",name:"내 드라이브"}],mode:"folder",items:null,err:"",busy:false,q:"",sel:new Set(),kids:{},open:new Set(),pick:{}};
 const dxTok=t=>String(t||"").toLowerCase().replace(/\.[a-z0-9]{2,5}$/,"").normalize("NFC").split(/[^0-9a-z가-힣À-ỹ]+/).filter(w=>w.length>=2&&!/^(kci|fi\d+|pdf|final|최종)$/.test(w));
 function dxMatch(name){let mt=null;try{mt=matchPdfToItem(name);}catch(e){}if(mt)return mt;const ft=[...new Set(dxTok(name))];if(ft.length<2)return null;let best=null,bs=0;
-  for(const it of S.items){if(it.decision==="제외")continue;if((it.files||[]).length)continue;const tt=new Set(dxTok(it.title));if(!tt.size)continue;const com=ft.filter(w=>tt.has(w)).length;const sc=com/Math.min(ft.length,tt.size);if(com>=2&&sc>bs){bs=sc;best=it;}}
+  for(const it of S.items){if(it.decision==="제외"||it.deleted)continue;if((it.files||[]).length)continue;const tt=new Set(dxTok(it.title));if(!tt.size)continue;const com=ft.filter(w=>tt.has(w)).length;const sc=com/Math.min(ft.length,tt.size);if(com>=2&&sc>bs){bs=sc;best=it;}}
   return bs>=0.7?best:null;}
 const DX_OK=f=>/pdf|google-apps\.(document|presentation)|hwp|haansoft|wordprocessing|msword|text\/plain|markdown|presentationml/.test(f.mimeType||"")||/\.(pdf|hwpx?|docx?|txt|md|pptx)$/i.test(f.name||"");
 const DX_KIND=f=>{const m=f.mimeType||"",n=f.name||"";if(m===FOLDER_MIME)return ["폴더","fd"];if(/pdf/.test(m)||/\.pdf$/i.test(n))return ["PDF","pdf"];if(/google-apps\.document/.test(m))return ["구글 문서","gd"];if(/google-apps\.presentation/.test(m))return ["구글 슬라이드","gs"];if(/google-apps\.spreadsheet/.test(m))return ["구글 시트","gx"];if(/hwp|haansoft/.test(m)||/\.hwpx?$/i.test(n))return ["한글","hwp"];if(/word|msword/.test(m)||/\.docx?$/i.test(n))return ["Word","doc"];if(/image\//.test(m))return ["이미지","img"];if(/text\//.test(m))return ["텍스트","txt"];return [(m.split("/").pop()||"파일").replace("vnd.google-apps.",""),"etc"];};
@@ -8228,7 +8233,7 @@ async function dxLoad(){DX.busy=true;DX.err="";dxDraw();
     DX.items=await driveList(q);if(DX.mode==="folder"||DX.mode==="shared")DX.kids[cur.id]=DX.items.filter(f=>f.mimeType===FOLDER_MIME);
     logSync("drive","폴더 보기","ok",`${DX.mode==="search"?`검색 "${DX.q}"`:cur.name} · ${DX.items.length}개`);}
   catch(e){DX.err=e.message;DX.items=[];}DX.busy=false;DX.sel=new Set();dxDraw();}
-async function dxOpen(id,name,fromTree){const i=DX.stack.findIndex(x=>x.id===id);if(i>=0)DX.stack=DX.stack.slice(0,i+1);else if(fromTree){DX.stack=dxPathTo(id,name);}else DX.stack.push({id,name});if(DX.mode==="search")DX.mode="folder";DX.open.add(id);await dxLoad();}
+async function dxOpen(id,name,fromTree){setTimeout(()=>{},0);const i=DX.stack.findIndex(x=>x.id===id);if(i>=0)DX.stack=DX.stack.slice(0,i+1);else if(fromTree){DX.stack=dxPathTo(id,name);}else DX.stack.push({id,name});if(DX.mode==="search")DX.mode="folder";DX.stack.forEach(c=>DX.open.add(c.id));await dxLoad();}
 function dxPathTo(id,name){const par={};Object.entries(DX.kids).forEach(([p,ks])=>ks.forEach(k=>{par[k.id]={p,name:k.name};}));const path=[];let c=id;while(c&&par[c]){path.unshift({id:c,name:par[c].name});c=par[c].p;}
   const top=c==="shared"?{id:"shared",name:"공유 문서함"}:{id:"root",name:"내 드라이브"};return [top,...path];}
 function dxTree(id,depth){const ks=DX.kids[id];if(!ks)return "";return `<ul class="dxt">${ks.map(k=>{const op=DX.open.has(k.id),cur=DX.stack[DX.stack.length-1].id===k.id;
@@ -8238,25 +8243,25 @@ function dxRows(){const items=DX.items||[];const folders=items.filter(f=>f.mimeT
   const fr=folders.map(f=>`<tr class="dx-fd"><td></td><td colspan="2"><button class="dx-open" data-dxo="${f.id}" data-nm="${esc(f.name)}">${dxFolderSvg}<b>${esc(f.name)}</b></button></td><td class="hint">${f.modifiedTime?esc(String(f.modifiedTime).slice(0,10)):""}</td><td class="hint">폴더</td></tr>`).join("");
   const rr=files.map(f=>{const [kl,kc]=DX_KIND(f),ok=DX_OK(f),rec=liveDriveRec(f.id),lit=rec&&litByFile(rec);
     let pick=DX.pick[f.id];if(pick===undefined&&!rec&&ok){const mt=dxMatch(f.name);pick=DX.pick[f.id]=mt?mt.id:"";}
-    const sel=rec?`<span class="tag good">서가에 있음</span> <span class="hint">${esc((lit&&lit.title||"").slice(0,34))}</span>`:ok?`<select class="dx-lit" data-dxl="${f.id}" aria-label="${esc(f.name)} 연결할 문헌"><option value="">새 문헌으로 등록</option>${S.items.filter(i=>i.decision!=="제외").map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(String(i.title).slice(0,48))}${i.year?` (${esc(i.year)})`:""}</option>`).join("")}</select>${pick?'<div class="hint dx-auto">제목이 비슷한 서가 자료를 자동으로 골랐습니다</div>':""}`:`<span class="hint">원문으로 쓰지 않는 형식</span>`;
+    const sel=rec?`<span class="tag good">서가에 있음</span> <span class="hint">${esc((lit&&lit.title||"").slice(0,34))}</span>`:ok?`<select class="dx-lit" data-dxl="${f.id}" aria-label="${esc(f.name)} 연결할 문헌"><option value="">새 문헌으로 등록</option>${S.items.filter(i=>i.decision!=="제외"&&!i.deleted).map(i=>`<option value="${i.id}" ${i.id===pick?"selected":""}>${esc(String(i.title).slice(0,48))}${i.year?` (${esc(i.year)})`:""}</option>`).join("")}</select>${pick?'<div class="hint dx-auto">제목이 비슷한 서가 자료를 자동으로 골랐습니다</div>':""}`:`<span class="hint">원문으로 쓰지 않는 형식</span>`;
     return `<tr class="${rec?"dx-in":""} ${ok?"":"dx-dim"}"><td>${!rec&&ok?`<input type="checkbox" class="dx-ck" data-dxc="${f.id}" ${DX.sel.has(f.id)?"checked":""} aria-label="선택">`:""}</td><td><span class="dx-k ${kc}">${esc(kl)}</span> ${f.webViewLink?`<a href="${esc(f.webViewLink)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)}${f._path?`<div class="hint">${esc(f._path)}</div>`:""}</td><td>${sel}</td><td class="hint">${f.modifiedTime?esc(String(f.modifiedTime).slice(0,10)):""}</td><td class="hint">${fmtSize(parseInt(f.size))}</td></tr>`;}).join("");
   return fr+rr;}
 function dxDraw(){const box=$("#dx");if(!box)return;const cur=DX.stack[DX.stack.length-1],items=DX.items||[];const nf=items.filter(f=>f.mimeType!==FOLDER_MIME&&DX_OK(f)&&!!!liveDriveRec(f.id)).length;
   const crumbs=DX.mode==="search"?`<span>검색: <b>${esc(DX.q)}</b></span> <button class="linkbtn" data-dxmode="folder">검색 닫기</button>`:DX.stack.map((c,i)=>i<DX.stack.length-1?`<button class="linkbtn" data-dxo="${c.id}" data-nm="${esc(c.name)}">${esc(c.name)}</button><span class="sep">›</span>`:`<b>${esc(c.name)}</b>`).join("");
   const isProj=S.settings.driveFolderId&&S.settings.driveFolderId===cur.id;
   box.innerHTML=`<div class="dx-wrap"><div class="dx-side" role="navigation" aria-label="드라이브 폴더">
-     <button class="dx-root ${DX.mode!=="shared"&&DX.stack[0].id==="root"&&DX.mode!=="search"?"on":""}" data-dxroot="root">${dxFolderSvg.replace(/#F5C451|#F8D27A/g,"#8AB4F8")}<b>내 드라이브</b></button>${DX.open.has("root")?dxTree("root",0):""}
-     <button class="dx-root ${DX.mode==="shared"?"on":""}" data-dxroot="shared">${dxFolderSvg.replace(/#F5C451|#F8D27A/g,"#A7D7B0")}<b>공유 문서함</b></button>${DX.mode==="shared"?dxTree("shared",0):""}
+     <button class="dx-root ${DX.items!==null&&DX.mode!=="shared"&&DX.stack.length===1&&DX.stack[0].id==="root"&&DX.mode!=="search"?"on":""}" data-dxroot="root"><span class="dxt-chev">${DX.open.has("root")?"▾":"▸"}</span>${dxFolderSvg.replace(/#F5C451|#F8D27A/g,"#8AB4F8")}<b>내 드라이브</b></button>${DX.open.has("root")?dxTree("root",0):""}
+     <button class="dx-root ${DX.mode==="shared"?"on":""}" data-dxroot="shared"><span class="dxt-chev">${DX.open.has("shared")?"▾":"▸"}</span>${dxFolderSvg.replace(/#F5C451|#F8D27A/g,"#A7D7B0")}<b>공유 문서함</b></button>${DX.open.has("shared")?dxTree("shared",0):""}
      ${S.settings.driveFolderId?`<button class="dx-root" data-dxproj="1">${dxFolderSvg}<b>프로젝트 폴더</b></button>`:""}</div>
    <div class="dx-main"><div class="dx-bar"><div class="dx-crumb" role="navigation" aria-label="현재 위치">${crumbs}</div><form class="dx-search" id="dx_sf"><input type="search" id="dx_q" placeholder="드라이브 전체에서 파일 이름 검색" value="${esc(DX.mode==="search"?DX.q:"")}"><button class="btn sm" type="submit">검색</button></form></div>
-    ${DX.busy?`<p class="hint" style="padding:18px">불러오는 중…</p>`:DX.err?`<div class="notice">${esc(DX.err)}</div>`:`<div class="tablewrap dx-tbl"><table><thead><tr><th style="width:34px"><input type="checkbox" id="dx_all" aria-label="모두 선택" ${nf?"":"disabled"}></th><th>이름</th><th>서가 연결</th><th>수정일</th><th>크기</th></tr></thead><tbody>${dxRows()||`<tr><td colspan="5" class="hint" style="padding:18px">${DX.mode==="search"?"찾은 파일이 없습니다.":"이 폴더는 비어 있습니다."}</td></tr>`}</tbody></table></div>`}
+    ${DX.items===null&&!DX.busy?`<div class="dx-start">${dxFolderSvg}<b>왼쪽에서 <u>내 드라이브</u>나 <u>공유 문서함</u>을 누르세요</b><span class="hint">누르면 폴더가 펼쳐지고, 한 번 더 누르면 접힙니다. 폴더 이름을 누르면 그 안의 파일이 여기에 나옵니다.</span></div>`:DX.busy&&DX.items===null?`<p class="hint" style="padding:18px">불러오는 중…</p>`:DX.err?`<div class="notice">${esc(DX.err)}</div>`:`<div class="tablewrap dx-tbl"><table><thead><tr><th style="width:34px"><input type="checkbox" id="dx_all" aria-label="모두 선택" ${nf?"":"disabled"}></th><th>이름</th><th>서가 연결</th><th>수정일</th><th>크기</th></tr></thead><tbody>${dxRows()||`<tr><td colspan="5" class="hint" style="padding:18px">${DX.mode==="search"?"찾은 파일이 없습니다.":"이 폴더는 비어 있습니다."}</td></tr>`}</tbody></table></div>`}
     <div class="dx-act"><span class="hint">${DX.sel.size?`<b>${DX.sel.size}개</b> 선택`:`원문으로 쓸 파일 ${nf}개`} · 파일은 드라이브에 그대로 두고 앱에는 위치만 기록합니다</span><span class="row">${DX.mode!=="search"&&cur.id!=="root"&&cur.id!=="shared"?`<button class="btn sm" id="dx_proj" ${isProj?"disabled":""}>${isProj?"프로젝트 폴더로 지정됨":"이 폴더를 프로젝트 폴더로"}</button>`:""}<button class="btn primary" id="dx_add" ${DX.sel.size?"":"disabled"}>선택한 파일 서가에 넣기</button></span></div></div></div>`;
   dxBind();}
 function dxBind(){const box=$("#dx");
   box.querySelectorAll("[data-dxo]").forEach(b=>b.onclick=()=>dxOpen(b.dataset.dxo,b.dataset.nm));
-  box.querySelectorAll("[data-dxto]").forEach(b=>b.onclick=()=>{DX.mode=DX.stack[0].id==="shared"?"shared":"folder";dxOpen(b.dataset.dxto,b.dataset.nm,true);});
+  box.querySelectorAll("[data-dxto]").forEach(b=>b.onclick=()=>{const id=b.dataset.dxto,cur=DX.stack[DX.stack.length-1].id;if(cur===id&&DX.open.has(id)){DX.open.delete(id);return dxDraw();}DX.mode=DX.stack[0].id==="shared"?"shared":"folder";dxOpen(id,b.dataset.nm,true);});
   box.querySelectorAll("[data-dxtg]").forEach(b=>b.onclick=async()=>{const id=b.dataset.dxtg;if(DX.open.has(id)){DX.open.delete(id);return dxDraw();}DX.open.add(id);if(!DX.kids[id]){try{DX.kids[id]=await driveList(`'${id}' in parents and mimeType='${FOLDER_MIME}' and trashed=false`);}catch(e){toast(e.message);}}dxDraw();});
-  box.querySelectorAll("[data-dxroot]").forEach(b=>b.onclick=()=>{const r=b.dataset.dxroot;DX.mode=r==="shared"?"shared":"folder";DX.stack=[r==="shared"?{id:"shared",name:"공유 문서함"}:{id:"root",name:"내 드라이브"}];DX.open.add(r);dxLoad();});
+  box.querySelectorAll("[data-dxroot]").forEach(b=>b.onclick=()=>{const r=b.dataset.dxroot;if(DX.open.has(r)&&DX.items!==null&&DX.stack[0].id===r&&DX.mode!=="search"){DX.open.delete(r);return dxDraw();}DX.mode=r==="shared"?"shared":"folder";DX.stack=[r==="shared"?{id:"shared",name:"공유 문서함"}:{id:"root",name:"내 드라이브"}];DX.open.add(r);dxLoad();});
   const pj=box.querySelector("[data-dxproj]");if(pj)pj.onclick=()=>{DX.mode="folder";DX.stack=[{id:"root",name:"내 드라이브"},{id:S.settings.driveFolderId,name:S.settings.driveFolderName||"프로젝트 폴더"}];dxLoad();};
   box.querySelectorAll("[data-dxmode]").forEach(b=>b.onclick=()=>{DX.mode="folder";DX.q="";dxLoad();});
   const sf=$("#dx_sf");if(sf)sf.onsubmit=e=>{e.preventDefault();const q=$("#dx_q").value.trim();if(!q){DX.mode="folder";return dxLoad();}DX.mode="search";DX.q=q;dxLoad();};
@@ -8265,11 +8270,11 @@ function dxBind(){const box=$("#dx");
   box.querySelectorAll(".dx-lit").forEach(s=>s.onchange=()=>{DX.pick[s.dataset.dxl]=s.value;});
   const pr=$("#dx_proj");if(pr)pr.onclick=async()=>{const c=DX.stack[DX.stack.length-1];const s=S.settings;if(s.driveFolderId&&!confirm(`프로젝트 폴더를 「${c.name}」(으)로 바꿀까요?\n앱이 드라이브에 저장하는 원고·파일이 이 폴더로 갑니다.`))return;s.driveFolderId=c.id;s.driveFolderName=DX.stack.slice(1).map(x=>x.name).join("/")||c.name;s.driveFolderLink="";logSync("drive","프로젝트 폴더","ok",`「${s.driveFolderName}」 지정`);await flush();toast("프로젝트 폴더로 지정했습니다.");dxDraw();};
   const ad=$("#dx_add");if(ad)ad.onclick=async()=>{const files=(DX.items||[]).filter(f=>DX.sel.has(f.id));if(!files.length)return;let n=0,nw=0,dup=0;
-    for(const f of files){if(!!liveDriveRec(f.id)){dup++;continue;}dropOrphanDrive(f.id);const pid=DX.pick[f.id]||"";let it=pid?S.items.find(x=>x.id===pid):null;
+    let rv=0;for(const f of files){if(!!liveDriveRec(f.id)){dup++;continue;}if(!DX.pick[f.id]&&reviveDrive(f.id)){rv++;n++;continue;}dropOrphanDrive(f.id);const pid=DX.pick[f.id]||"";let it=pid?S.items.find(x=>x.id===pid):null;
       if(!it){const r=addLiterature({title:titleFromName(f.name),has_fulltext:"보유",url:f.webViewLink||""},"drive");it=r.item||(r.dup&&r.dup.item);if(r.item)nw++;}
       if(it){attachFile(fileRecFromDrive(f),it);n++;}}
     logSync("drive","서가에 넣기","ok",`${n}개 파일 · 새 문헌 ${nw}건 · 기존 문헌 연결 ${n-nw}건`);await flush();DX.sel=new Set();
-    toast(`${n}개 파일을 서가에 넣었습니다${n-nw?` (기존 자료에 원문 연결 ${n-nw}건)`:""}.`);dxDraw();};}
+    toast(`${n}개 파일을 서가에 넣었습니다${rv?` (삭제했던 자료 ${rv}건 되살림)`:""}${n-nw-rv>0?` (기존 자료에 원문 연결 ${n-nw-rv}건)`:""}.`);dxDraw();};}
 {const _b=PANES.drive.bind;PANES.drive.bind=function(){const r=_b.apply(this,arguments);try{
   if(!driveOn())return r;const top=$("#drv_top");if(!top)return r;
   /* 폴더를 새로 만드는 '프로젝트 폴더 만들기·보기' 줄은 숨김 — 둘러보기만으로는 드라이브에 아무것도 만들지 않음 */
@@ -8280,7 +8285,7 @@ function dxBind(){const box=$("#dx");
   const files=$("#drv_files");
   if(DRV_SRC)return r;
   if(files)files.innerHTML=hasRead()?`<div class="panel dx-panel"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">내 드라이브 둘러보기</h2><button class="btn sm" id="dx_re">새로고침</button></div><div id="dx"></div></div>`:"";
-  if(hasRead()&&$("#dx")){$("#dx_re").onclick=()=>{DX.kids={};dxLoad();};if(DX.items===null)dxLoad();else dxDraw();}
+  if(hasRead()&&$("#dx")){$("#dx_re").onclick=()=>{DX.kids={};dxLoad();};dxDraw();}
  }catch(e){console.warn(e);}return r;};}
 
 /* ===== p103: 자료 수집 정리 — 사이드바 하위 메뉴(자료 모으기·서가 관리) · 위쪽 단계 카드 없앰 · '받은 즉시 AI 분석' 칸 없앰 · 드라이브 한 카드로 ===== */
@@ -8436,7 +8441,7 @@ const ICO_SEARCH='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="t
 {const _k=kciRenderResults;kciRenderResults=function(){const x=_k.apply(this,arguments);const e=document.querySelector("#kci_res .kci-empty p");if(e&&/KCI 검색/.test(e.innerHTML))e.innerHTML=e.innerHTML.replace("<b>KCI 검색</b>을 누르세요","돋보기를 누르세요");return x;};}
 
 /* ===== p107: 서가에서 삭제하면 드라이브 목록(공유 링크 목록 포함)에도 바로 반영 ===== */
-{const _d=driveFilesPane;driveFilesPane=function(){const keep=S.files;const live=S.files.filter(x=>!x.drive_id||(x.lit_id&&S.items.some(i=>i.id===x.lit_id)));S.files=live;try{return _d.apply(this,arguments);}finally{const add=S.files.filter(x=>!live.includes(x));S.files=keep.concat(add.filter(a=>!keep.includes(a)));}};}
+{const _d=driveFilesPane;driveFilesPane=function(){const keep=S.files;const live=S.files.filter(x=>!x.drive_id||(x.lit_id&&S.items.some(i=>i.id===x.lit_id&&!i.deleted)));S.files=live;try{return _d.apply(this,arguments);}finally{const add=S.files.filter(x=>!live.includes(x));S.files=keep.concat(add.filter(a=>!keep.includes(a)));}};}
 
 /* ===== p108: 통합 집필 — 편집 먼저 · 탭 순서(편집→참고문헌→양식 적용→미리보기→출력)·아이콘·선택 표시 · 장별 최종 수정 편집기 · 점검→참고문헌, 표지→양식 적용, 발표 자료→출력 ===== */
 const MSI={
