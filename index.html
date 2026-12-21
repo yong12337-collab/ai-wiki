@@ -1873,6 +1873,18 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .srctabs .srcico svg{width:18px;height:18px}
 .srcgroup .srctabs .srcico{width:20px;height:20px;display:inline-grid;place-items:center;background:none!important}.srcgroup .srctabs .srcico svg{width:20px!important;height:20px!important}
 .srcgroup .srctabs button[data-src],.srcgroup .srctabs button[data-src] *:not(svg):not(svg *){color:#222!important}
+.trcard .trsw{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;font-size:13px}
+.trlang{display:flex;align-items:flex-end;gap:8px;margin-top:10px}.trlang>div{flex:1;display:flex;flex-direction:column;gap:3px}.trlang select{margin:0;width:100%}
+.trlang #tr_swap{height:38px;min-width:38px;font-size:16px}
+.trprog{display:flex;align-items:center;gap:10px;margin-top:10px}.trprog .pgbar{flex:1}
+.trbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.trbtns .btn{flex:1 1 auto;text-align:center;text-decoration:none}
+#rdx_pages.tr-on{align-items:stretch}
+.rdx-pair{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;width:100%;margin:0 auto 16px}
+.rdx-pair .rdx-page{margin:0!important}
+.rdx-tr{background:#fff;border:1px solid #E6E2DA;border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:auto;box-sizing:border-box}
+.rdx-trh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #EEEAE2;position:sticky;top:0;background:#fff}
+.rdx-trb{font-size:14px;line-height:1.8;color:#2B2A27}.rdx-trb p{margin:0 0 10px}
+.rdx-pair .rdx-page{position:relative}
 </style></head>
 <body>
 <div class="app">
@@ -8585,6 +8597,75 @@ const SRC_ICO={
  text:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2h8l3.5 3.5v12a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-15A.5.5 0 0 1 4.5 2z" fill="#F3F4F6" stroke="#6B7480" stroke-width="1.3"/><path d="M7 8h6M7 11h6M7 14h4" stroke="#6B7480" stroke-width="1.3" stroke-linecap="round"/></svg>',
  pdf:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2h7.5l4 4v11.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-15A.5.5 0 0 1 4.5 2z" fill="#FFF5F5" stroke="#E5322D" stroke-width="1.3"/><path d="M12 2v4h4" fill="none" stroke="#E5322D" stroke-width="1.3"/><rect x="2" y="10" width="12" height="5.5" rx="1.2" fill="#E5322D"/><text x="8" y="14.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.3" font-weight="700" fill="#fff">PDF</text></svg>'};
 {const _si=srcIcon;srcIcon=function(k){if(SRC_ICO[k])return `<i class="srcico" aria-hidden="true">${SRC_ICO[k]}</i>`;return _si.apply(this,arguments);};}
+
+/* ===== p112: 자료 분석 읽기 화면 — 번역(ST→TT) · 원문과 번역을 쪽마다 나란히 · Claude 전체 번역 · Google 번역 열기 · 대역본 내려받기 ===== */
+const TR_LANGS=[["auto","자동 감지"],["en","영어"],["ko","한국어"],["vi","베트남어"],["fr","프랑스어"],["pt","포르투갈어"],["la","라틴어"],["zh-CN","중국어(간체)"],["zh-TW","중국어(번체)"],["ja","일본어"],["de","독일어"],["es","스페인어"],["ru","러시아어"],["it","이탈리아어"]];
+const trName=c=>(TR_LANGS.find(l=>l[0]===c)||[,c])[1];
+const TRS={on:false,sl:"auto",tl:"ko",busy:false,msg:"",pages:{},key:"",stop:false};
+try{const p=JSON.parse(localStorage.getItem("aiw_tr")||"{}");if(p.sl)TRS.sl=p.sl;if(p.tl)TRS.tl=p.tl;}catch(e){}
+const trKey=()=>`tr:${RDR.id}:${TRS.tl}`;
+async function trLoad(){const k=trKey();if(TRS.key===k)return;TRS.key=k;TRS.pages={};try{const v=await dbGet("data",k);if(v&&v.pages)TRS.pages=v.pages;}catch(e){}}
+let trSaveT=null;function trSave(){clearTimeout(trSaveT);const k=TRS.key,pages=TRS.pages;trSaveT=setTimeout(()=>{dbPut("data",k,{pages,sl:TRS.sl,tl:TRS.tl,at:now()}).catch(()=>{});},400);}
+const TXT={};
+async function pageText(n){const k=RDR.id+":"+n;if(TXT[k]!=null)return TXT[k];let t="";try{const pg=await RDR.doc.getPage(n);const tc=await pg.getTextContent();t=tc.items.map(i=>i.str+(i.hasEOL?"\n":" ")).join("").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();}catch(e){}
+  if(t.replace(/\s/g,"").length<20){const it=S.items.find(i=>i.id===RDR.id),ft=it&&it.ft&&it.ft.text||"";const m=ft.split(/\[p\.(\d+)\]/);for(let i=1;i<m.length;i+=2)if(+m[i]===n){t=m[i+1].trim();break;}}
+  return TXT[k]=t;}
+async function trPages(ns){const src=[];for(const n of ns){const t=await pageText(n);if(t.replace(/\s/g,"").length>=20)src.push([n,t]);else TRS.pages[n]={text:"",empty:true,at:now()};}
+  if(!src.length)return;
+  const it=S.items.find(i=>i.id===RDR.id)||{};
+  const p=`다음은 학술 논문「${String(it.title||"").slice(0,120)}」의 쪽별 원문입니다. ${TRS.sl==="auto"?"원문 언어를 스스로 판단해":trName(TRS.sl)+" 원문을"} ${trName(TRS.tl)}로 번역하세요.
+규칙:
+- 학술 번역체로 정확하게 옮기고, 뜻을 더하거나 빼지 않습니다. 요약하지 마세요.
+- 인명·서명·전문 용어는 처음 나올 때 원어를 괄호로 함께 씁니다.
+- 각주 번호, 인용 표시(연도·쪽수), 숫자, 수식은 그대로 둡니다.
+- PDF에서 뽑은 글이라 줄바꿈이 끊겨 있을 수 있으니 문장은 자연스럽게 이어 문단 단위로 씁니다. 머리글·쪽 번호 같은 군더더기는 빼도 됩니다.
+- 각 쪽은 반드시 <<<p.쪽번호>>> 줄로 시작하고, 번역문 외에는 아무것도 쓰지 마세요.
+
+${src.map(([n,t])=>`<<<p.${n}>>>\n${t.slice(0,9000)}`).join("\n\n")}`;
+  const out=await callClaude(p,Math.min(16000,2500+src.reduce((a,[,t])=>a+t.length,0)*2));
+  const parts=String(out||"").split(/<<<p\.(\d+)>>>/);let got=0;for(let i=1;i<parts.length;i+=2){const n=+parts[i],tx=(parts[i+1]||"").trim();if(tx){TRS.pages[n]={text:tx,at:now(),by:G.model||"Claude"};got++;}}
+  if(!got&&src.length===1&&String(out||"").trim()){TRS.pages[src[0][0]]={text:String(out).trim(),at:now(),by:G.model||"Claude"};got=1;}
+  if(!got)throw new Error("AI가 번역문을 돌려주지 않았습니다.");trSave();}
+function gtUrl(text){return `https://translate.google.com/?sl=${TRS.sl==="auto"?"auto":TRS.sl}&tl=${TRS.tl}&op=translate&text=${encodeURIComponent(String(text||"").slice(0,4800))}`;}
+const gtDocUrl=()=>`https://translate.google.com/?sl=${TRS.sl==="auto"?"auto":TRS.sl}&tl=${TRS.tl}&op=docs`;
+function trPanel(n){const p=TRS.pages[n];return `<div class="rdx-trh"><b>p.${n} 번역</b><span class="hint">${trName(TRS.sl)} → ${trName(TRS.tl)}</span><span class="row" style="gap:6px;margin-left:auto"><button type="button" class="btn sm" data-trgo="${n}" ${G.apiKey&&!TRS.busy?"":"disabled"} title="${G.apiKey?"":"Claude API 키가 필요합니다"}">${p&&p.text?"다시 번역":"이 쪽 번역"}</button><button type="button" class="btn sm" data-trgt="${n}">Google 번역 ↗</button></span></div>
+  <div class="rdx-trb">${p?p.empty?'<p class="hint">이 쪽에는 뽑을 글자가 없습니다(그림·스캔). 스캔본이면 자료 수집 → PDF 탭에서 AI 글자 인식을 먼저 하세요.</p>':esc(p.text).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,"<br>")}</p>`).join(""):`<p class="hint">아직 번역하지 않은 쪽입니다. <b>이 쪽 번역</b>(Claude) 또는 <b>Google 번역 ↗</b>(무료, 새 창)을 누르세요.</p>`}</div>`;}
+function trDecorate(){const box=$("#rdx_pages");if(!box)return;box.classList.toggle("tr-on",TRS.on);
+  box.querySelectorAll(".rdx-page").forEach(d=>{const n=+d.dataset.page;let pair=d.parentElement.classList.contains("rdx-pair")?d.parentElement:null;
+    if(TRS.on){if(!pair){pair=document.createElement("div");pair.className="rdx-pair";d.before(pair);pair.appendChild(d);const t=document.createElement("div");t.className="rdx-tr";t.dataset.trp=n;pair.appendChild(t);}
+      const t=pair.querySelector(".rdx-tr");t.style.minHeight=d.style.height;t.innerHTML=trPanel(n);}
+    else if(pair){pair.before(d);pair.remove();}});
+  box.querySelectorAll("[data-trgo]").forEach(b=>b.onclick=()=>trRun([+b.dataset.trgo]));
+  box.querySelectorAll("[data-trgt]").forEach(b=>b.onclick=async()=>{const t=await pageText(+b.dataset.trgt);if(!t)return toast("이 쪽에서 뽑을 글자가 없습니다.");window.open(gtUrl(t),"_blank","noopener");if(t.length>4800)toast("Google 번역 창은 약 5,000자까지만 받아서 앞부분만 넘겼습니다.");});}
+function trCardHTML(){const n=RDR.doc?RDR.doc.numPages:0,done=Object.values(TRS.pages).filter(p=>p.text).length;const sel=(id,v,auto)=>`<select id="${id}">${TR_LANGS.filter(l=>auto||l[0]!=="auto").map(([c,l])=>`<option value="${c}" ${c===v?"selected":""}>${l}</option>`).join("")}</select>`;
+  return `<section class="rdx-card trcard"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">번역</h2><label class="trsw"><input type="checkbox" id="tr_on" ${TRS.on?"checked":""}> 원문·번역 나란히 보기</label></div>
+   <div class="trlang"><div><span class="hint">원문(ST)</span>${sel("tr_sl",TRS.sl,true)}</div><button type="button" class="btn sm" id="tr_swap" title="언어 바꾸기" aria-label="원문·번역 언어 바꾸기" ${TRS.sl==="auto"?"disabled":""}>⇄</button><div><span class="hint">번역(TT)</span>${sel("tr_tl",TRS.tl,false)}</div></div>
+   ${n?`<div class="trprog"><span class="hint">번역한 쪽 ${done}/${n}</span><span class="pgbar"><i style="width:${n?Math.round(done/n*100):0}%"></i></span></div>`:""}
+   <div class="trbtns"><button type="button" class="btn primary btn-ai" id="tr_all" ${G.apiKey&&n?"":"disabled"} title="${G.apiKey?"":"Claude API 키가 필요합니다"}">${TRS.busy?"번역 멈추기":done&&done<n?`남은 ${n-done}쪽 번역`:done>=n&&n?"전체 다시 번역":`전체 번역 (${n}쪽)`}</button>
+    <a class="btn" id="tr_gdoc" href="${gtDocUrl()}" target="_blank" rel="noopener" title="PDF를 Google 번역에 올려 문서째 번역합니다(무료)">Google 문서 번역 ↗</a>
+    <button type="button" class="btn" id="tr_dl" ${done?"":"disabled"}>대역본 내려받기</button></div>
+   <p class="hint" id="tr_msg" role="status">${esc(TRS.msg||(G.apiKey?"Claude 번역은 쪽마다 원문 옆에 붙고, 한 번 번역한 쪽은 이 브라우저에 보관됩니다.":"Claude API 키가 없으면 Google 번역(무료, 새 창)으로 볼 수 있습니다. Google 문서 번역에 PDF를 올리면 통째로 번역됩니다."))}</p></section>`;}
+function trCardRefresh(){const c=document.querySelector(".trcard");if(c){c.outerHTML=trCardHTML();trBindCard();}}
+async function trRun(ns){if(TRS.busy)return;await trLoad();TRS.busy=true;TRS.stop=false;TRS.on=true;trDecorate();trCardRefresh();
+  try{for(let i=0;i<ns.length;i+=2){if(TRS.stop)break;const b=ns.slice(i,i+2);TRS.msg=`번역 중… p.${b.join(", p.")} (${Math.min(i+2,ns.length)}/${ns.length})`;trCardRefresh();
+      try{await trPages(b);}catch(e){TRS.msg="실패: "+e.message;trCardRefresh();break;}trDecorate();}
+    if(!/^실패/.test(TRS.msg))TRS.msg=TRS.stop?"번역을 멈췄습니다. 이어서 하려면 '남은 쪽 번역'을 누르세요.":"번역을 마쳤습니다.";logSync("reading","번역","ok",`${trName(TRS.sl)}→${trName(TRS.tl)} ${ns.length}쪽`);}
+  finally{TRS.busy=false;trDecorate();trCardRefresh();}}
+async function trDownload(){const it=S.items.find(i=>i.id===RDR.id)||{},n=RDR.doc.numPages;let rows="";
+  for(let i=1;i<=n;i++){const p=TRS.pages[i];if(!p||!p.text)continue;const o=await pageText(i);rows+=`<section><h2>p.${i}</h2><div class="g"><div><h3>원문 (${esc(trName(TRS.sl))})</h3>${esc(o).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g," ")}</p>`).join("")}</div><div><h3>번역 (${esc(trName(TRS.tl))})</h3>${esc(p.text).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,"<br>")}</p>`).join("")}</div></div></section>`;}
+  const html=`<!DOCTYPE html><html lang="${TRS.tl}"><head><meta charset="utf-8"><title>${esc(it.title||"대역본")}</title><style>body{font-family:"Noto Serif KR","Batang",serif;max-width:1200px;margin:24px auto;padding:0 20px;line-height:1.75;color:#222}h1{font-size:20px}h2{font-size:14px;color:#666;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:12px;color:#888;margin:0 0 6px}.g{display:grid;grid-template-columns:1fr 1fr;gap:24px}.g>div{font-size:14px}p{margin:0 0 10px}@media print{section{break-inside:avoid-page}}</style></head><body><h1>${esc(it.title||"")}</h1><p style="color:#666;font-size:13px">${esc([it.authors,it.year,it.journal].filter(Boolean).join(" · "))}<br>원문·번역 대역본 · ${esc(trName(TRS.sl))} → ${esc(trName(TRS.tl))} · AI 번역(검토 필요)</p>${rows}</body></html>`;
+  download(`대역본_${safeName(String(it.title||"논문").slice(0,40))}_${TRS.tl}.html`,html,"text/html");}
+function trBindCard(){const on=$("#tr_on");if(!on)return;on.onchange=async()=>{TRS.on=on.checked;await trLoad();await rdxRender();};
+  const sv=()=>{try{localStorage.setItem("aiw_tr",JSON.stringify({sl:TRS.sl,tl:TRS.tl}));}catch(e){}};
+  $("#tr_sl").onchange=e=>{TRS.sl=e.target.value;sv();trCardRefresh();trDecorate();};
+  $("#tr_tl").onchange=async e=>{TRS.tl=e.target.value;sv();TRS.key="";await trLoad();trCardRefresh();trDecorate();};
+  const sw=$("#tr_swap");if(sw)sw.onclick=async()=>{if(TRS.sl==="auto")return;[TRS.sl,TRS.tl]=[TRS.tl,TRS.sl];sv();TRS.key="";await trLoad();trCardRefresh();trDecorate();};
+  $("#tr_all").onclick=()=>{if(TRS.busy){TRS.stop=true;TRS.msg="멈추는 중…";trCardRefresh();return;}const n=RDR.doc.numPages,all=[...Array(n)].map((_,i)=>i+1);const left=all.filter(i=>!(TRS.pages[i]&&(TRS.pages[i].text||TRS.pages[i].empty)));
+    const list=left.length?left:all;if(!left.length&&!confirm("모든 쪽을 다시 번역할까요?"))return;if(list.length>40&&!confirm(`${list.length}쪽을 번역합니다. API 사용량이 꽤 들 수 있습니다. 진행할까요?`))return;trRun(list);};
+  $("#tr_dl").onclick=()=>trDownload().catch(e=>toast(e.message));}
+{const _r=rdxRender;rdxRender=async function(){if(!TRS.on){const x=await _r.apply(this,arguments);try{await trLoad();trCardRefresh();}catch(e){}return x;}const z=RDR.zoom;RDR.zoom=z*0.5;try{await _r.apply(this,arguments);}finally{RDR.zoom=z;}trDecorate();trCardRefresh();};}
+{const _v=VIEWS.reader;VIEWS.reader=()=>{let h=_v();return h.replace(/(<aside class="rdx-side">\s*<section class="rdx-card">[\s\S]*?<\/section>)/,`$1${trCardHTML()}`);};
+ const _b=BIND.reader;BIND.reader=()=>{if(TRS.key&&!TRS.key.startsWith(`tr:${RDR.id}:`)){TRS.key="";TRS.pages={};TRS.on=false;TRS.msg="";}_b();trLoad().then(()=>{trCardRefresh();if(TRS.on)trDecorate();});trBindCard();};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
