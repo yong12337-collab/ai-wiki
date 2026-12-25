@@ -1923,6 +1923,11 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 #menu .subnav2 button[aria-current="true"]{background:#F1EEE6;color:#22211E;font-weight:700}
 .cm-lead{margin:-4px 0 12px}
 .srcgroups .srcgroup{padding:8px 10px}
+.kci-in .kci-field{border:0!important;box-shadow:none!important;background:#EEF4FD!important;margin:0!important;padding:8px 10px!important;border-radius:8px!important;font-weight:700;color:#0B3F86;width:auto;min-width:104px}
+.kci-in .kci-sep{width:1px;height:24px;background:#D5E0F1}
+#view .kci-in input#kq_main{border:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;flex:1;font-size:16px;padding:10px 0!important;outline:none!important}
+.kci-tword{margin-top:10px}.kci-tword label{font-size:13px;font-weight:600;color:#2F4E7E;margin:0 0 4px;display:block}.kci-tword label .hint{font-weight:400}.kci-tword input{margin:0;width:100%;max-width:420px}
+.kci-broad{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#F2F6FD;color:#3E5378;font-size:12.5px}
 </style></head>
 <body>
 <div class="app">
@@ -8897,6 +8902,45 @@ const cmodeOf=t=>["kci","riss"].includes(t)?"search":"import";
 /* 자료 검색·자료 가져오기 화면은 사이드바 하위 메뉴에 아이콘이 없으니 제목 아이콘도 빼기 */
 {const _d=decorateTitle;decorateTitle=function(){if(current==="collect")return;return _d.apply(this,arguments);};}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);if(current==="collect")document.querySelectorAll("#view h1 .ptico").forEach(e=>e.remove());return x;};}
+
+/* ===== p117: KCI 검색 기준 고르기(논문 제목·저자·학술지·키워드·발행기관) — KCI API는 제목이 필수라, 제목 외 기준은 흔한 제목 낱말 여러 개로 대신 찾아 합침 ===== */
+const KF2={field:"title",broad:null,tword:""};
+const KFIELDS=[["title","논문 제목","논문 제목에 들어간 말 (예: 알렉상드르 드 로드)"],["author","저자","저자 이름 (예: 장용철)"],["journal","학술지","학술지 이름 (예: 동남아시아연구)"],["keyword","키워드","저자 키워드 (예: Quốc ngữ)"],["institution","발행기관","발행기관 이름 (예: 한국베트남학회)"]];
+const BROAD_WORDS=["의","연구","에","과","와","적","고찰","대한","and","the","of"];
+{const _h=PANES.kci.html;PANES.kci.html=()=>{let h=_h();const f=KFIELDS.find(x=>x[0]===KF2.field);const q=KCI_STATE.q;
+  h=h.replace(/<div class="kci-in">[\s\S]*?<\/button><\/div>/,m=>`<div class="kci-in"><label for="kq_field" class="sr">검색 기준</label><select id="kq_field" class="kci-field">${KFIELDS.map(([k,l])=>`<option value="${k}" ${k===KF2.field?"selected":""}>${l}</option>`).join("")}</select><span class="kci-sep" aria-hidden="true"></span><label for="kq_main" class="sr">검색어</label><input type="search" id="kq_main" value="${esc(q[KF2.field]||"")}" placeholder="${esc(f[2])}">${m.match(/<button[\s\S]*<\/button>/)[0]}</div>${KF2.field!=="title"?`<div class="kci-tword"><label for="kq_tword">제목에 들어갈 낱말 <span class="hint">(선택 · KCI는 제목 검색어가 꼭 있어야 해서, 비우면 흔한 낱말로 대신 찾습니다)</span></label><input id="kq_tword" value="${esc(KF2.tword)}" placeholder="예: 사전, 번역, 선교"></div>`:""}`);
+  /* 상세 검색 안의 같은 칸은 숨김(중복 방지) — 값은 그대로 쓰임 */
+  h=h.replace(/<input type="search" id="kq_title"[^>]*>/,"").replace(/<label for="kq_title" class="sr">논문 제목<\/label>/,"");
+  return h.replace('<details class="kmore">',`<input type="hidden" id="kq_title" value="${esc(q.title)}"><details class="kmore">`);};}
+{const _b=PANES.kci.bind;PANES.kci.bind=async function(){const x=await _b.apply(this,arguments);
+  const fs=$("#kq_field");if(fs)fs.onchange=()=>{KCI_STATE.q[KF2.field]=(($("#kq_main")||{}).value||"").trim();KF2.field=fs.value;const y=scrollY;render();scrollTo(0,y);setTimeout(()=>{const i=$("#kq_main");if(i)i.focus();},30);};
+  const mi=$("#kq_main");if(mi){mi.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const g=$("#kq_go");if(g)g.click();}};}
+  const tw=$("#kq_tword");if(tw)tw.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#kq_go").click();}};
+  return x;};}
+{const _s=kciSearch;kciSearch=async function(){const f=KF2.field,main=(($("#kq_main")||{}).value||"").trim();const q=KCI_STATE.q;
+  /* 상세 검색 칸 값 반영 */
+  for(const k of Object.keys(q)){const el=$("#kq_"+k);if(el&&el.id!=="kq_title")q[k]=el.value.trim();}
+  if(f==="title"){q.title=main;const t=$("#kq_title");if(t)t.value=main;KF2.broad=null;return _s.apply(this,arguments);}
+  if(!main){toast(`${KFIELDS.find(x=>x[0]===f)[1]} 검색어를 입력하세요.`);return;}
+  q[f]=main;const el=$("#kq_"+f);if(el)el.value=main;const tw=(($("#kq_tword")||{}).value||"").trim();KF2.tword=tw;
+  if(tw){q.title=tw;const t=$("#kq_title");if(t)t.value=tw;KF2.broad=null;return _s.apply(this,arguments);}
+  /* 제목 없이: 흔한 제목 낱말 여러 개로 찾아 합치기 (한 번 모은 뒤 쪽은 앱 안에서 넘김) */
+  const sig=JSON.stringify([f,main,q.journal,q.author,q.keyword,q.institution,q.dateFrom,q.dateTo]);
+  if(!(KF2.broad&&KF2.broad.sig===sig)){const prog=$("#kq_prog");KCI_STATE.err="";const seen=new Map();let fail=0,lastErr="";
+    for(let i=0;i<BROAD_WORDS.length;i++){if(prog)prog.textContent=`${KFIELDS.find(x=>x[0]===f)[1]} "${main}" 찾는 중… (${i+1}/${BROAD_WORDS.length})`;
+      const p=new URLSearchParams();Object.entries(q).forEach(([k,v])=>{if(v&&k!=="title"&&k!=="displayCount"&&k!=="sortNm"&&k!=="sortDir")p.set(k,v);});p.set("title",BROAD_WORDS[i]);p.set("displayCount","100");p.set("page","1");
+      try{const r=await api("/api/kci/search?"+p.toString());(r.records||[]).forEach(x=>{const id=x.kci_id||x.title;if(!seen.has(id))seen.set(id,x);});}catch(e){fail++;lastErr=e.message;}}
+    if(prog)prog.textContent="";
+    let all=[...seen.values()];const norm=s=>String(s||"").replace(/\s+/g,"").toLowerCase(),m=norm(main);
+    if(f==="author")all=all.filter(x=>(x.authors||[]).some(a=>norm(a.name).includes(m)));
+    if(f==="journal")all=all.filter(x=>norm(x.journal).includes(m));
+    if(f==="institution")all=all.filter(x=>norm(x.publisher).includes(m)||!x.publisher);
+    all.sort((a,b)=>q.sortNm==="title"?String(a.title).localeCompare(String(b.title)):String(b.year||"").localeCompare(String(a.year||"")));
+    if(!all.length&&fail===BROAD_WORDS.length){KCI_STATE.res=null;KCI_STATE.err=lastErr||"검색하지 못했습니다.";logSync("kci","검색","error",KCI_STATE.err);kciRenderResults();return;}
+    KF2.broad={sig,all};KCI_STATE.page=1;logSync("kci","검색","ok",`${KFIELDS.find(x=>x[0]===f)[1]} "${main}" ${all.length}건(제목 낱말 ${BROAD_WORDS.length}개로 모음)`);}
+  const per=parseInt(q.displayCount)||20,P=KCI_STATE.page||1,all=KF2.broad.all;KCI_STATE.res={total:all.length,records:all.slice((P-1)*per,P*per),broad:true};KCI_STATE.err="";kciRenderResults();};}
+{const _k=kciRenderResults;kciRenderResults=function(){const x=_k.apply(this,arguments);const r=KCI_STATE.res;const lh=document.querySelector("#kci_res .kci-lh");
+  if(r&&r.broad&&lh&&!document.querySelector("#kci_res .kci-broad"))lh.insertAdjacentHTML("afterend",`<p class="kci-broad hint">KCI는 제목 검색어가 꼭 있어야 해서, 흔한 제목 낱말 ${BROAD_WORDS.length}개(${BROAD_WORDS.join("·")})로 찾은 결과를 합쳤습니다. 빠진 논문이 있을 수 있으니, 아는 제목 낱말이 있으면 '제목에 들어갈 낱말'에 넣어 다시 찾아보세요.</p>`);return x;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
