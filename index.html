@@ -1978,6 +1978,9 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 .drc{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:999px;background:#F3F3F1;color:#666;white-space:nowrap}
 .drc-full{background:#E9F7F0;color:#1F7A4D}.drc-no{background:#fff;border:1px dashed #D0D0D0;color:#A0A0A0}
 .acdr{width:120px}
+.acdh{margin:8px 0 0;font-size:.8rem}
+#view #ac_deep.acsel{background:#2E8B5E!important;color:#fff!important;border-color:#2E8B5E!important}
+#view #ac_deep.acsel::before{color:#fff!important}
 </style></head>
 <body>
 <div class="app">
@@ -9318,7 +9321,7 @@ async function deepReadOne(it){const ft=await fullTextOf(it);let body="",basis="
 ${notes?`\n연구자가 직접 읽고 남긴 메모(판단에 반영):\n${notes}\n`:""}
 서지: ${JSON.stringify(meta)}
 ${body?`\n원문:\n${body}`:""}`;
-  const r=await drCall(prompt,3500);let j;try{j=parseJSON(r.text);}catch(e){throw new Error("응답을 읽지 못함");}
+  let r=await drCall(prompt,5000),j;try{j=parseJSON(r.text);}catch(e){const r2=await drCall(prompt+"\n\n(앞 응답이 잘렸습니다. 각 항목을 더 짧게 써서 JSON만 다시 출력하세요.)",6000);r={text:r2.text,usage:{input_tokens:(r.usage.input_tokens||0)+(r2.usage.input_tokens||0),output_tokens:(r.usage.output_tokens||0)+(r2.usage.output_tokens||0)}};try{j=parseJSON(r.text);}catch(e2){throw new Error("응답을 읽지 못함");}}
   const v=parseInt(j.relevance);if(v>=1&&v<=5&&it.cls_by!=="연구자"){it.relevance=v;it.cls_by="Claude";}if(j.reason)it.relevance_reason=String(j.reason).trim();it.cls_state=it.cls_state&&it.cls_state!=="미분류"?it.cls_state:"AI 분류";
   if(Array.isArray(j.keywords)&&j.keywords.length&&!(it.keywords||[]).length)it.keywords=j.keywords.slice(0,8);if(j.summary)it.summary=it.summary||String(j.summary);
   const U=x=>String(x||"").trim()||"미확인";const card={purpose:U(j.purpose),object:U(j.object),method:U(j.method),claims:U(j.claims),conclusion:U(j.conclusion),limits:U(j.limits),basis,by:"Claude 원문 분석"};
@@ -9343,7 +9346,7 @@ async function runDeepRead(list,onProg){DR.busy=true;DR.stop=false;let ok=0,fail
   const b=$("#ac_deep");if(b)b.onclick=async()=>{if(DR.busy)return;let l=papers().filter(p=>AC.sel.has(p.id));const picked=l.length;if(!picked)l=papers().filter(p=>p.decision!=="제외"&&(!p.deep||(/^(초록만|제목만)/.test(p.deep.basis)&&originals(p).some(o=>o.kind==="vault"||o.kind==="drive"))));
     if(!l.length)return toast("모든 자료를 이미 분석했습니다. 다시 분석할 자료가 있으면 선택한 뒤 누르세요.");
     const e=await deepEstimate(l);const mname=(MODELS.find(m=>m[0]===G.model)||[G.model,G.model])[1].replace(/\s*\(.*\)/,"");
-    if(!confirm(`${picked?"선택한":"아직 분석하지 않은"} ${l.length}편의 원문을 읽고 분석·분류합니다.\n\n모델: ${mname}\n예상 비용: 약 $${e.usd.toFixed(2)} (어림값 — 원문 길이에 따라 달라집니다)\n\n한 편씩 저장되므로 중간에 멈춰도 읽은 자료는 남습니다. 진행할까요?`))return;
+    if(!confirm(`${picked?"체크한":"아직 분석하지 않은"} ${l.length}편의 원문을 읽고 분석·분류합니다.\n\n모델: ${mname}\n예상 비용: 약 $${e.usd.toFixed(2)} (어림값 — 원문 길이에 따라 달라집니다)\n\n한 편씩 저장되므로 중간에 멈춰도 읽은 자료는 남습니다. 진행할까요?`))return;
     AC.sel.clear();DR.msg="원문 분석을 시작합니다…";rer();
     const res=await runDeepRead(l,m=>{DR.msg=m;const pr=$("#ac_prog");if(pr&&current==="acls")pr.textContent=m;});
     DR.msg="";toast(`${res.ok}편을 분석했습니다${res.fail?` · ${res.fail}편 실패`:""}${res.stopped?" (멈춤)":""} · 이번에 약 $${res.spent.toFixed(2)}`);if(res.errs.length)console.warn("원문 정독 실패:",res.errs);rer();};
@@ -9374,6 +9377,24 @@ document.addEventListener("click",e=>{const a=e.target.closest('[data-go="readin
 /* AI 분류의 다음 단계 = 분석 대시보드 */
 {const _v=VIEWS.acls;VIEWS.acls=()=>_v().replace('<span class="hint">별표한 자료부터 읽어 보세요.</span><button class="btn" id="ac_next" style="margin-left:auto">원문 읽기로 →</button>','<span class="hint">분석이 끝나면 대시보드에서 선행연구 결과표를 확인하세요.</span><button class="btn" id="ac_next" style="margin-left:auto">분석 대시보드로 →</button>');}
 {const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);const n=$("#ac_next");if(n)n.onclick=()=>go("adash");return r;};}
+
+/* ===== p131: 집필 자료 범위 — 제외하지 않은 자료는 모두 참고(★ 먼저, 그다음 관련도 순) ===== */
+writePool=function(ch){return papers().filter(p=>p.decision!=="제외").sort((a,b)=>(isStar(b)-isStar(a))||(b.relevance||0)-(a.relevance||0));};
+/* 집필 잠금에서 '토픽·방향 저장' 조건 제거 (탭을 없앴으므로) — ★·관련도·원문 분석으로 대신 */
+function withTS(fn){return function(){const o=TS();const st=o.state;o.state="saved";try{return fn.apply(this,arguments);}finally{o.state=st;}};}
+prepState=withTS(prepState);nextStep=withTS(nextStep);
+{const _p=withTS(prepPanel);prepPanel=function(){let h=_p.apply(this,arguments);const P=papers().filter(p=>p.decision!=="제외");const st=P.filter(isStar).length,dn=P.filter(p=>p.deep).length;
+  return h.replace(/<div class="tpgate[^"]*">[\s\S]*?<\/div>/,`<div class="tpgate ok">✓ 집필 자료 ${P.length}편 · <span class="ystar">★</span> 주로 참고 ${st}편 · 나머지 ${P.length-st}편은 관련도에 따라 참고 · 원문 분석 ${dn}편${dn<P.length?` <a href="#" id="pp_goac">원문 분석 및 분류 →</a>`:""}</div>`);};}
+{const _b=BIND.write;BIND.write=function(){const r=_b.apply(this,arguments);const a=$("#pp_goac");if(a)a.onclick=e=>{e.preventDefault();go("acls");};return r;};}
+{const _v=VIEWS.write;VIEWS.write=function(){return _v.apply(this,arguments).replace(/AI가 자료 분석 결과\(연구 공백·결과표·정한 방향\)를 근거로/g,"AI가 선행연구 결과표와 ★ 자료를 근거로");};}
+
+/* ===== p132: 원문 분석 및 분류 — 체크한 문헌만 분석(버튼 이름이 선택 수에 따라 바뀜) ===== */
+function acDeepLabel(){const b=$("#ac_deep");if(!b||DR.busy)return;const n=AC.sel.size;const left=papers().filter(p=>p.decision!=="제외"&&!p.deep).length;
+  b.textContent=n?`체크한 ${n}편만 분석`:`원문 분석 및 분류${left?` (남은 ${left}편)`:""}`;b.classList.toggle("acsel",!!n);
+  const h=$("#ac_deephint");if(h)h.innerHTML=n?`체크한 문헌만 분석합니다. 이미 분석한 문헌도 체크하면 <b>다시</b> 분석합니다.`:`아래 목록에서 체크하면 그 문헌만 분석합니다. 체크하지 않으면 아직 분석하지 않은 문헌 전체를 분석합니다.`;}
+{const _v=VIEWS.acls;VIEWS.acls=()=>_v().replace(/(<span class="hint" id="ac_prog">[\s\S]*?<\/span><\/div>)/,`$1<p class="hint acdh" id="ac_deephint"></p>`);}
+{const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);acDeepLabel();
+  document.querySelectorAll("#view [data-acck], #ac_all").forEach(c=>c.addEventListener("change",()=>setTimeout(acDeepLabel,0)));return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
