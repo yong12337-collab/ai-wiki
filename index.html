@@ -1975,6 +1975,9 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 .bibgrid input,.bibgrid select,.bibgrid textarea{font:inherit;font-size:.92rem;color:#111}
 #dlg #bib_ok{background:#E9F7F0;color:#1F7A4D;border:1px solid #BFE5CF}#dlg #bib_ok:hover{background:#DDF2E7}
 #view .ystar,#view .hint b.ystar,.ystar{color:#F2B705!important}
+.drc{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:999px;background:#F3F3F1;color:#666;white-space:nowrap}
+.drc-full{background:#E9F7F0;color:#1F7A4D}.drc-no{background:#fff;border:1px dashed #D0D0D0;color:#A0A0A0}
+.acdr{width:120px}
 </style></head>
 <body>
 <div class="app">
@@ -9275,6 +9278,102 @@ function bibEdit(id){const p=S.items.find(i=>i.id===id);if(!p)return;const T=["�
    const r=_g.apply(this,arguments);const to=current;
    if(isReader(from)&&to!==from&&SCR[to]){const o=SCR[to];[0,30,120,300].forEach(ms=>setTimeout(()=>{if(current===to)put(o);},ms));requestAnimationFrame(()=>{if(current===to)put(o);});}
    return r;};}
+
+/* ===== p129: 원문 정독 분석 — AI가 원문 전체를 한 편씩 읽고 관련도·선행연구 결과표·집필용 근거(쪽수)를 한 번에 채움 ===== */
+const PRICE={"claude-sonnet-5-5":[2,10],"claude-opus-5-5":[4,20],"claude-haiku-5-5":[0.1,0.5]};
+const DR={busy:false,stop:false,msg:""};
+const DR_MAX_TOK=60000;               // 한 편에 보내는 원문 상한(토큰 어림)
+const isHangul=t=>{const s=String(t).slice(0,4000);const h=(s.match(/[\uac00-\ud7a3]/g)||[]).length;return h/(s.replace(/\s/g,"").length||1)>0.3;};
+const tokOf=t=>Math.ceil(String(t).length/(isHangul(t)?1.4:3.8));
+/* 저장된 카드는 서지(제목·연도)를 고쳐도 지워지지 않게 */
+cardOf=function(it){const c=S.cards&&S.cards[it.id];return c&&(c.deep||c.hash===docHash(it))?c.card:null;};
+async function pdfFull(buf){const lib=await loadPdfJs();const doc=await lib.getDocument({data:new Uint8Array(buf.slice(0)),cMapUrl:`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_V}/cmaps/`,cMapPacked:true,standardFontDataUrl:`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_V}/standard_fonts/`}).promise;let out="";
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();let s="",prev=null;for(const it of tc.items){if(typeof it.str!=="string")continue;const tr=it.transform||[1,0,0,10,0,0],x=tr[4],y=tr[5],hh=Math.abs(tr[3])||10;if(prev){if(Math.abs(y-prev.y)>hh*0.5)s+="\n";else if(x-(prev.x+prev.w)>hh*0.22)s+=" ";}s+=it.str;if(it.hasEOL){s+="\n";prev=null;}else prev={x,y,w:it.width||0};}
+    out+=`\n[[${i}쪽]]\n`+s+"\n";}return {text:out,pages:doc.numPages};}
+async function fullTextOf(it){const key=`ftfull:${S.id}:${it.id}`;try{const c=await dbGet("data",key);if(c&&c.text)return c;}catch(e){}
+  const got=await originalBuffer(it).catch(()=>null);if(!got)return null;const n=got.name.toLowerCase();let r=null;
+  if(/\.pdf$/.test(n))r=await pdfFull(got.buf);else if(/\.docx$/.test(n))r=await docxText(got.buf);else if(/\.hwpx$/.test(n))r=await hwpxText(got.buf);if(!r)return null;
+  const t=cleanText(r.text).replace(/\[\[ ?(\d+)쪽 ?\]\]/g,"[[$1쪽]]");if(t.replace(/\s|\[\[\d+쪽\]\]/g,"").length<Math.max(200,(r.pages||1)*30))return {text:"",pages:r.pages,scanned:true};
+  const o={text:t,pages:r.pages||0,at:Date.now()};try{await dbPut("data",key,o);}catch(e){}return o;}
+function fitText(t){const tok=tokOf(t);if(tok<=DR_MAX_TOK)return {text:t,partial:false};const ratio=DR_MAX_TOK/tok;const L=t.length,keep=Math.floor(L*ratio);const head=Math.floor(keep*0.62),tail=keep-head;
+  return {text:t.slice(0,head)+"\n\n[……중략: 분량이 많아 가운데 부분은 생략함……]\n\n"+t.slice(L-tail),partial:true};}
+async function drCall(prompt,maxTokens){for(let a=0;a<4;a++){let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":G.apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:G.model,max_tokens:maxTokens,messages:[{role:"user",content:prompt}]})});}catch(e){if(a===3)throw new Error("네트워크 오류");await new Promise(z=>setTimeout(z,2000*(a+1)));continue;}
+    const d=await r.json().catch(()=>({}));if(r.status===429||r.status===529||r.status>=500){if(a===3)throw new Error((d.error&&d.error.message)||("API 오류 "+r.status));await new Promise(z=>setTimeout(z,(r.status===429?15000:4000)*(a+1)));continue;}
+    if(!r.ok)throw new Error((d.error&&d.error.message)||("API 오류 "+r.status));G.apiVerified=true;
+    return {text:(d.content||[]).map(c=>c.type==="text"?c.text:"").join("\n"),usage:d.usage||{}};}}
+function costOf(u){const p=PRICE[G.model]||PRICE["claude-sonnet-5-5"];return ((u.input_tokens||0)*p[0]+(u.output_tokens||0)*p[1])/1e6;}
+async function deepReadOne(it){const ft=await fullTextOf(it);let body="",basis="",partial=false,pages=0;
+  if(ft&&ft.text){const f=fitText(ft.text);body=f.text;partial=f.partial;pages=ft.pages;basis=partial?`원문 ${ft.pages}쪽 중 앞뒤 중심(가운데 생략)`:`원문 전체 ${ft.pages}쪽`;}
+  else if(it.ft&&it.ft.text){body=it.ft.text;basis=ft&&ft.scanned?"스캔 PDF — AI가 읽은 앞부분만":"원문 앞부분만";}
+  else{body="";basis=it.abstract?"초록만(원문 파일 없음)":"제목만(원문·초록 없음)";}
+  const meta={title:it.title,authors:it.authors,year:it.year,journal:it.journal,type:it.doc_type||"",kci_keywords:(it.keywords||[]).join(", "),abstract:String(it.abstract||it.summary||"").slice(0,2000)};
+  const notes=readingNotes(it,800);
+  const prompt=`${projectContext()}\n\n아래 문헌 한 편을 ${body?"원문을 처음부터 끝까지 읽고":"주어진 정보만으로"} 이 연구의 선행연구로서 분석하세요. 원문의 [[N쪽]] 표시는 쪽 번호입니다.
+반드시 JSON 하나만 출력:
+{"relevance":1~5,"reason":"이 연구 주제·연구 질문·관점에 비추어 관련도를 그렇게 본 이유 두 문장",
+"purpose":"연구 목적","object":"분석 대상(자료·시기·범위)","method":"연구 방법","claims":"주요 결과·주장 2~3문장","conclusion":"결론","limits":"한계 또는 이 연구가 보완할 지점(원문에 근거)",
+"key_points":[{"text":"이 연구에 쓸 만한 핵심 주장 한 문장","page":"쪽"}],"quotes":[{"text":"인용할 만한 원문 문장을 원문 언어 그대로 짧게","page":"쪽"}],
+"keywords":["최대 8개"],"summary":"세 문장 요약"}
+규칙: 1=무관, 3=배경 정도, 5=핵심 근거. key_points 최대 6개, quotes 최대 4개(원문에 실제로 있는 문장만). 쪽을 알 수 없으면 빈칸. 주어진 글에 없는 내용은 "미확인"이라고 쓰고 지어내지 마세요. 설명은 한국어로.
+${notes?`\n연구자가 직접 읽고 남긴 메모(판단에 반영):\n${notes}\n`:""}
+서지: ${JSON.stringify(meta)}
+${body?`\n원문:\n${body}`:""}`;
+  const r=await drCall(prompt,3500);let j;try{j=parseJSON(r.text);}catch(e){throw new Error("응답을 읽지 못함");}
+  const v=parseInt(j.relevance);if(v>=1&&v<=5&&it.cls_by!=="연구자"){it.relevance=v;it.cls_by="Claude";}if(j.reason)it.relevance_reason=String(j.reason).trim();it.cls_state=it.cls_state&&it.cls_state!=="미분류"?it.cls_state:"AI 분류";
+  if(Array.isArray(j.keywords)&&j.keywords.length&&!(it.keywords||[]).length)it.keywords=j.keywords.slice(0,8);if(j.summary)it.summary=it.summary||String(j.summary);
+  const U=x=>String(x||"").trim()||"미확인";const card={purpose:U(j.purpose),object:U(j.object),method:U(j.method),claims:U(j.claims),conclusion:U(j.conclusion),limits:U(j.limits),basis,by:"Claude 원문 정독"};
+  S.cards=S.cards||{};S.cards[it.id]={hash:docHash(it),card,deep:true,at:now(),model:G.model,points:(j.key_points||[]).slice(0,6),quotes:(j.quotes||[]).slice(0,4)};
+  it.deep={at:Date.now(),model:G.model,basis,partial,pages,cost:costOf(r.usage),tin:r.usage.input_tokens||0,tout:r.usage.output_tokens||0};return it.deep;}
+async function deepEstimate(list){let tin=0;for(const it of list){const c=await dbGet("data",`ftfull:${S.id}:${it.id}`).catch(()=>null);if(c&&c.text)tin+=Math.min(DR_MAX_TOK,tokOf(c.text));else{const pg=(it.ft&&it.ft.pages)||0;tin+=pg?Math.min(DR_MAX_TOK,pg*(isHangul(it.title||"")?1100:700)):(it.ft?2500:800);}tin+=1500;}
+  const p=PRICE[G.model]||PRICE["claude-sonnet-5-5"];return {tin,usd:(tin*p[0]+list.length*1800*p[1])/1e6};}
+async function runDeepRead(list,onProg){DR.busy=true;DR.stop=false;let ok=0,fail=0,spent=0;const errs=[];
+  try{for(const [i,it] of list.entries()){if(DR.stop)break;onProg(`원문 정독 중… ${i+1} / ${list.length} · ${String(it.title||"").slice(0,30)} · 지금까지 약 $${spent.toFixed(2)}`);
+    try{const d=await deepReadOne(it);spent+=d.cost||0;ok++;await flush();}catch(e){fail++;errs.push(`${String(it.title).slice(0,20)}: ${e.message}`);if(/credit|balance|크레딧|잔액/i.test(e.message))break;}}}
+  finally{DR.busy=false;}logSync("classify","원문 정독",fail?"warn":"ok",`${ok}편 분석${fail?` · ${fail}편 실패`:""} · 약 $${spent.toFixed(2)}`);await flush();return {ok,fail,spent,errs,stopped:DR.stop};}
+/* AI 분류 화면: 원문 정독 버튼 */
+{const _v=VIEWS.acls;VIEWS.acls=()=>{let h=_v();const P=papers().filter(p=>p.decision!=="제외");const done=P.filter(p=>p.deep).length;const tot=papers().reduce((a,p)=>a+((p.deep&&p.deep.cost)||0),0);
+  h=h.replace(/<h2><span class="acn">1<\/span>AI가 등급 나누기<\/h2><p class="hint">[\s\S]*?<\/p>/,`<h2><span class="acn">1</span>AI가 원문 읽고 분석하기</h2><p class="hint"><b>원문 정독 분석</b>은 AI가 원문을 처음부터 끝까지 한 편씩 읽고 <b>관련도·이유</b>와 <b>선행연구 결과표</b>(분석 대상·방법·결과·한계), 집필에 쓸 <b>핵심 주장·인용 후보(쪽수)</b>를 한 번에 채웁니다. 한 번 읽은 자료는 다시 읽지 않습니다.</p>`);
+  h=h.replace(/<button class="btn primary" id="ac_cls">AI 분류하기<\/button>/,`<button class="btn primary btn-ai" id="ac_deep" ${G.apiKey?"":"disabled title=\"Claude API 키가 필요합니다\""}>${DR.busy?"분석 중…":"원문 정독 분석"}</button>${DR.busy?`<button class="btn" id="ac_stop">멈추기</button>`:""}<button class="btn" id="ac_cls" title="초록·원문 앞부분만 보고 빠르게 관련도만 나눕니다">빠른 분류만</button>`);
+  h=h.replace(/<span class="hint" id="ac_prog">[^<]*<\/span>/,`<span class="hint" id="ac_prog">${esc(DR.msg||`정독 ${done}/${P.length}편${tot?` · 지금까지 약 $${tot.toFixed(2)}`:""}`)}</span>`);
+  h=h.replace(/<th>AI 비고<\/th>/,"<th>AI 비고</th><th>읽은 범위</th>");
+  h=h.replace(/(<tr data-acid="([^"]+)"[\s\S]*?<td class="acrs">[\s\S]*?<\/td>)(<\/tr>)/g,(m,a,id,c)=>{const p=S.items.find(i=>i.id===id);const d=p&&p.deep;return a+`<td class="acdr">${d?`<span class="drc ${/전체/.test(d.basis)?"drc-full":""}">${esc(d.basis)}</span>`:`<span class="drc drc-no">아직</span>`}</td>`+c;});
+  return h;};}
+{const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);const rer=()=>{if(current==="acls"){const y=window.scrollY;render();window.scrollTo(0,y);}};
+  const st=$("#ac_stop");if(st)st.onclick=()=>{DR.stop=true;st.disabled=true;st.textContent="이번 편까지만…";};
+  const b=$("#ac_deep");if(b)b.onclick=async()=>{if(DR.busy)return;let l=papers().filter(p=>AC.sel.has(p.id));const picked=l.length;if(!picked)l=papers().filter(p=>p.decision!=="제외"&&(!p.deep||(/^(초록만|제목만)/.test(p.deep.basis)&&originals(p).some(o=>o.kind==="vault"||o.kind==="drive"))));
+    if(!l.length)return toast("모든 자료를 이미 정독했습니다. 다시 읽힐 자료가 있으면 선택한 뒤 누르세요.");
+    const e=await deepEstimate(l);const mname=(MODELS.find(m=>m[0]===G.model)||[G.model,G.model])[1].replace(/\s*\(.*\)/,"");
+    if(!confirm(`${picked?"선택한":"아직 정독하지 않은"} ${l.length}편을 원문까지 읽고 분석합니다.\n\n모델: ${mname}\n예상 비용: 약 $${e.usd.toFixed(2)} (어림값 — 원문 길이에 따라 달라집니다)\n\n한 편씩 저장되므로 중간에 멈춰도 읽은 자료는 남습니다. 진행할까요?`))return;
+    AC.sel.clear();DR.msg="원문 정독을 시작합니다…";rer();
+    const res=await runDeepRead(l,m=>{DR.msg=m;const pr=$("#ac_prog");if(pr&&current==="acls")pr.textContent=m;});
+    DR.msg="";toast(`${res.ok}편을 정독했습니다${res.fail?` · ${res.fail}편 실패`:""}${res.stopped?" (멈춤)":""} · 이번에 약 $${res.spent.toFixed(2)}`);if(res.errs.length)console.warn("원문 정독 실패:",res.errs);rer();};
+  return r;};}
+/* 분석 대시보드: 결과표를 맨 위로, ★ 칸, 별표 먼저, 근거 = 읽은 범위 */
+adRows=function(){let P=papers().filter(p=>p.decision!=="제외");if(ADS.core)P=P.filter(p=>(p.relevance||0)>=4);return P.sort((a,b)=>(isStar(b)-isStar(a))||(b.relevance||0)-(a.relevance||0)||String(b.year).localeCompare(String(a.year)));};
+{const _v=VIEWS.adash;VIEWS.adash=()=>{let h=_v();const m=h.match(/<section class="card adtable">[\s\S]*?<\/table><\/div><\/section>/);if(m){h=h.replace(m[0],"");h=h.replace(/(<section class="card adkpis">)/,m[0]+"$1");}
+  const P=papers().filter(p=>p.decision!=="제외"),dn=P.filter(p=>p.deep).length;
+  h=h.replace(/<button class="btn primary btn-ai" id="ad_run"[^>]*>[\s\S]*?<\/button>/,`<button class="btn primary btn-ai" id="ad_godeep">원문 정독 분석 (${dn}/${P.length})</button>`);
+  h=h.replace(/칸을 눌러 직접 고칠 수 있습니다\. 초록·연구자 메모에 없는 내용은 (?:'|&#39;|&#x27;)미확인(?:'|&#39;|&#x27;)으로 둡니다\./,"AI 분류의 <b>원문 정독 분석</b>으로 채워집니다. 칸을 눌러 직접 고칠 수 있습니다. ★ 자료가 위에 옵니다.");
+  h=h.replace(/<thead><tr><th>관련도<\/th>/,'<thead><tr><th class="sthd" data-tip="'+STAR_TIP+'">★</th><th>관련도</th>').replace(/<th>근거<\/th>/,"<th>읽은 범위</th>");
+  h=h.replace(/<tr><td><span class="rg g(\d+)">([\s\S]*?)data-rdopen="([^"]+)"/g,(mm,g,mid,id)=>{const p=S.items.find(i=>i.id===id);return `<tr><td class="acst">${p?starBtn(p,"stb-sm"):""}</td><td><span class="rg g${g}">${mid}data-rdopen="${id}"`;});
+  h=h.replace(/colspan="8"/,'colspan="9"');return h;};}
+{const _b=BIND.adash;BIND.adash=function(){const r=_b.apply(this,arguments);const g=$("#ad_godeep");if(g)g.onclick=()=>go("acls");
+  try{const lab=[...document.querySelectorAll("#view .adkpis *")].find(e=>e.children.length===0&&e.textContent.trim()==="AI 분석 완료");if(lab){const box=lab.parentElement;const num=[...box.querySelectorAll("*")].find(e=>e!==lab&&e.children.length===0&&/^\d+$/.test(e.textContent.trim()));if(num)num.textContent=String(papers().filter(p=>p.decision!=="제외"&&p.deep).length);lab.textContent="원문 정독 완료";}}catch(e){}bindStars(()=>{const y=window.scrollY;render();window.scrollTo(0,y);});return r;};}
+/* 집필: 원문 정독 결과(핵심 주장·인용 후보·쪽수)를 근거로 함께 보냄 */
+{const _w=writeChapterAI;writeChapterAI=async function(chId){const _cc=callClaude;callClaude=async function(prompt,mt){let p=String(prompt);
+    p=p.replace(/(이 부분과 관련이 큰 문헌의 상세 정보\([^\n]*?\):\n)(\[[\s\S]*?\])\n\n/,(m,head,js)=>{try{const arr=JSON.parse(js).map(d=>{const c=S.cards&&S.cards[d.id];if(!c||!c.deep)return d;const k=c.card;
+        return Object.assign({},d,{deep_analysis:{object:k.object,method:k.method,claims:k.claims,limits:k.limits,key_points:(c.points||[]).map(x=>`${x.text}${x.page?` (${x.page}쪽)`:""}`),quotes:(c.quotes||[]).map(x=>`“${x.text}”${x.page?` (${x.page}쪽)`:""}`),read:k.basis}});});
+      return head.replace(/\):\n$/,", deep_analysis는 AI가 원문 전체를 읽고 정리한 결과 — 이 문헌의 내용을 서술할 때 가장 우선하는 근거로 쓰고 fulltext보다 앞세울 것):\n")+JSON.stringify(arr)+"\n\n";}catch(e){return m;}});
+    return _cc(p,mt);};try{return await _w(chId);}finally{callClaude=_cc;}};}
+
+/* ===== p130: 자료 분석 순서 — 원문 읽기 › 검토 메모 › AI 분류 › 분석 대시보드(최종 결과) ===== */
+{const ord=["reading","notes","acls","adash"];HUBS.reading.tabs.sort((a,b)=>(ord.indexOf(a[0])<0?99:ord.indexOf(a[0]))-(ord.indexOf(b[0])<0?99:ord.indexOf(b[0])));}
+/* 사이드바·바로가기의 '자료 분석'은 첫 단계(원문 읽기)부터 */
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{const b=document.querySelector('#menu button[data-v="reading"]');if(b)b.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();go(HUBS.reading.tabs[0][0]);};}catch(e){}return x;};}
+document.addEventListener("click",e=>{const a=e.target.closest('[data-go="reading"]');if(!a||!a.closest("#view"))return;e.preventDefault();e.stopImmediatePropagation();go(HUBS.reading.tabs[0][0]);},true);
+/* AI 분류의 다음 단계 = 분석 대시보드 */
+{const _v=VIEWS.acls;VIEWS.acls=()=>_v().replace('<span class="hint">별표한 자료부터 읽어 보세요.</span><button class="btn" id="ac_next" style="margin-left:auto">원문 읽기로 →</button>','<span class="hint">분석이 끝나면 대시보드에서 선행연구 결과표를 확인하세요.</span><button class="btn" id="ac_next" style="margin-left:auto">분석 대시보드로 →</button>');}
+{const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);const n=$("#ac_next");if(n)n.onclick=()=>go("adash");return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
