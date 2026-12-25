@@ -1981,6 +1981,14 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 .acdh{margin:8px 0 0;font-size:.8rem}
 #view #ac_deep.acsel{background:#2E8B5E!important;color:#fff!important;border-color:#2E8B5E!important}
 #view #ac_deep.acsel::before{color:#fff!important}
+.subnav .svic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;margin-right:7px;flex:0 0 auto}
+.subnav .svic svg{display:block}
+.subnav .svic-col{color:#C27A16;background:#FDF3E2}
+.subnav .svic-man{color:#8A5A35;background:#F6EEE6}
+.subnav [data-sv="manage"]{display:flex;align-items:center}
+.subnav .sv-grp .subchev2{margin-right:2px}
+
+#menu .subnav button[data-sv="manage"]{padding-left:25px}
 </style></head>
 <body>
 <div class="app">
@@ -9395,6 +9403,20 @@ function acDeepLabel(){const b=$("#ac_deep");if(!b||DR.busy)return;const n=AC.se
 {const _v=VIEWS.acls;VIEWS.acls=()=>_v().replace(/(<span class="hint" id="ac_prog">[\s\S]*?<\/span><\/div>)/,`$1<p class="hint acdh" id="ac_deephint"></p>`);}
 {const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);acDeepLabel();
   document.querySelectorAll("#view [data-acck], #ac_all").forEach(c=>c.addEventListener("change",()=>setTimeout(acDeepLabel,0)));return r;};}
+
+/* ===== p133: 사이드바 '자료 모으기'(쌓인 종이) · '서가 관리'(서가) 아이콘 ===== */
+const SV_IC={
+ collect:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h9.5L19 7v8.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="currentColor" fill-opacity=".12"/><path d="M16.5 4.5V7H19"/><path d="M9 9.5h6.5M9 12h6.5"/><path d="M4 8.5v9.5a1.5 1.5 0 0 0 1.5 1.5H15"/><path d="M2.5 11v9a1.5 1.5 0 0 0 1.5 1.5h8.5" opacity=".55"/></svg>',
+ manage:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5v17M20.5 3.5v17M3.5 12h17M3.5 20.5h17"/><path d="M6.5 12V6M9.5 12V7.5" /><path d="M12.5 12l1.8-5.6" /><path d="M17.5 12V6.5"/><path d="M6.5 20.5v-5M9.5 20.5v-6.5M13 20.5v-5.5M16.5 20.5v-4"/></svg>'};
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{const m=$("#menu"),sub=m&&m.querySelector(".subnav");if(!sub)return x;
+  const grp=sub.querySelector('[data-sv="collect"]'),mg=sub.querySelector('[data-sv="manage"]'),pb=m.querySelector('button[data-v="collect"]');
+  if(grp&&!grp.querySelector(".svic"))grp.innerHTML=`<span class="subchev2" aria-hidden="true">${NV.l2?"▾":"▸"}</span><span class="svic svic-col">${SV_IC.collect}</span>자료 모으기`;
+  if(mg&&!mg.querySelector(".svic"))mg.innerHTML=`<span class="svic svic-man">${SV_IC.manage}</span>서가 관리`;
+  /* 펼치기·접기 때도 아이콘이 사라지지 않게 메뉴를 다시 그림 */
+  if(grp)grp.onclick=()=>{NV.l2=!NV.l2;renderMenu();};
+  if(pb)pb.onclick=()=>{NV.l1=!NV.l1;if(!NV.l1)NV.l2=false;renderMenu();};}catch(e){console.warn(e);}return x;};}
+/* 서가 관리 화면 제목 아이콘도 서가 모양으로 */
+{const _d=decorateTitle;decorateTitle=function(){const r=_d.apply(this,arguments);try{if(current==="manage"){const p=document.querySelector("#view .ptico");if(p&&!p.dataset.shelf){const old=p.querySelector("svg");const col=old?(old.style.stroke||old.style.color):"";p.innerHTML=SV_IC.manage;const sv=p.firstChild;sv.setAttribute("width","24");sv.setAttribute("height","24");if(col){sv.style.color=col;sv.style.stroke=col;}p.dataset.shelf="1";}}}catch(e){}return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
