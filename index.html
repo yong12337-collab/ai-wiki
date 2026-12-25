@@ -1948,6 +1948,14 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .acu-core{background:#EAF1FD;color:#2F5FB8}.acu-gen{background:#F5F5F2;color:#555}.acu-ex{background:#FDECEC;color:#B54141}
 .acmove{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#F6FAF7;border:1px solid #DCEFE3;font-size:.9rem;color:#355}
 .acmove a{color:#2E8B5E;font-weight:600}
+#view h1.dzh1{display:flex;align-items:center;gap:12px}
+.dzx{margin-left:auto;position:relative;font-size:1rem;font-weight:400;letter-spacing:0}
+.dzbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid #D7E3F4;background:#F2F7FE;color:#2F5FB8;font-size:.9rem;font-weight:600;cursor:pointer}
+.dzbtn:hover{background:#E6F0FD}
+.dzmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:230px;background:#fff;border:1px solid #e6e6e6;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column}
+.dzmenu[hidden]{display:none}
+.dzmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;cursor:pointer;color:#222}
+.dzmenu button:hover{background:#F5F7FA}.dzmenu b{font-size:.92rem;font-weight:600}.dzmenu small{font-size:.78rem;color:#888}
 </style></head>
 <body>
 <div class="app">
@@ -6441,7 +6449,7 @@ function syncAuthors(){const A=authorsOf().filter(a=>a.name.trim());S.front=S.fr
 function authorsCard(){const A=authorsOf();return `<section class="card aucard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">저자</h2><span class="hint">논문 첫 장의 저자 줄, 영문 초록, 맨 끝 저자 정보에 들어갑니다</span></div>
   <div class="aulist">${A.map((a,i)=>`<div class="aurow" data-ai="${i}"><span class="aulab">저자 ${i+1}</span>
    <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름" aria-label="저자 ${i+1} 이름">
-   <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름 (예: Jang Yongcheol)" aria-label="저자 ${i+1} 영문 이름">
+   <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름" aria-label="저자 ${i+1} 영문 이름">
    <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속" aria-label="저자 ${i+1} 소속">
    <select data-af="role" aria-label="저자 ${i+1} 역할">${ROLES_AU.map(r=>`<option ${a.role===r?"selected":""}>${r}</option>`).join("")}</select>
    <input type="text" data-af="email" value="${esc(a.email)}" placeholder="이메일(선택)" aria-label="저자 ${i+1} 이메일">
@@ -7611,7 +7619,7 @@ authorsOf=function(){const s=S.settings;if(!Array.isArray(s.authors)||!s.authors
 authorsCard=function(){const A=authorsOf();return `<section class="card aucard"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">저자</h2><span class="hint">논문 첫 장의 저자 줄, 영문 초록, 맨 끝 저자 정보에 들어갑니다</span></div><button class="btn sm" id="au_add" type="button">＋ 저자 추가</button></div>
   <div class="aulist">${A.map((a,i)=>`<div class="aurow" data-ai="${i}"><span class="aulab">저자 ${i+1}</span>
    <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름" aria-label="저자 ${i+1} 이름">
-   <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름 (예: Jang Yongcheol)" aria-label="저자 ${i+1} 영문 이름">
+   <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름" aria-label="저자 ${i+1} 영문 이름">
    <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속" aria-label="저자 ${i+1} 소속">
    <select data-af="role" aria-label="저자 ${i+1} 역할">${ROLES_AU.map(r=>`<option ${a.role===r?"selected":""}>${r}</option>`).join("")}</select>
    <input type="text" data-af="email" value="${esc(a.email)}" placeholder="이메일(선택)" aria-label="저자 ${i+1} 이메일">
@@ -9030,6 +9038,50 @@ BIND.acls=()=>{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,
 {const _v=VIEWS.manage;VIEWS.manage=()=>{let h=_v();let n=0;h=h.replace(/<section class="card mg-box">[\s\S]*?<\/section>/g,m=>{n++;return `<div hidden>${m}</div>`;});
   h=h.replace(/AI가 관련도와 토픽을 분류하고 그 이유를 비고에 적습니다\. 오른쪽에서 집필자가 고친 뒤 저장하면 (토픽·방향|자료 분석)으로 넘어갑니다\./,'모은 자료를 유형·연도로 살피고 정리합니다. 관련도 등급과 쓰임(핵심·일반 참고·제외)은 <a href="#" id="mg_toac">자료 분석 › AI 분류</a>에서 정합니다.');return h;};}
 {const _b=BIND.manage;BIND.manage=()=>{_b();const a=$("#mg_toac");if(a)a.onclick=e=>{e.preventDefault();go("acls");};};}
+
+/* ===== p121: 연구 설계 — 오른쪽 위 내보내기 아이콘(Word · PDF · 텍스트) ===== */
+function dzCollect(){const V=$("#view");const out={title:"",sub:"",secs:[]};const val=id=>{const e=document.getElementById(id);return e?String(e.value||"").trim():"";};
+  out.title=val("st_topic");out.sub=val("st_sub");
+  const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll(".hint,.tag,.who,button,svg").forEach(x=>x.remove());c.querySelectorAll(".pv-n").forEach(x=>x.textContent=x.textContent.trim()+". ");return c.textContent.replace(/\s+/g," ").trim();};
+  V.querySelectorAll("section.card").forEach(sec=>{const h=sec.querySelector("h2");if(!h)return;const head=clean(h);const items=[];
+    sec.querySelectorAll("textarea, input:not([type]), input[type=text]").forEach(f=>{if(f.closest("[hidden]")||f.offsetParent===null&&f.type!=="text")return;if(f.closest(".kci,.kwsearch")||f.id==="st_name")return;const v=String(f.value||"").trim();if(!v)return;
+      let lab="";const L=f.id&&V.querySelector(`label[for="${f.id}"]`);if(L){lab=clean(L);if(L.classList.contains("sr")||lab===head)lab="";}
+      else if(f.getAttribute("aria-label"))lab=f.getAttribute("aria-label");else if(f.placeholder&&f.tagName==="INPUT")lab=f.placeholder.replace(/\s*\(.*$/,"");
+      lab=lab.replace(/\s*\([^)]*\)\s*$/,"");items.push({lab,v});});
+    const chs=items.filter(i=>/^\d+번째 장 제목$/.test(i.lab));if(chs.length){const o=items.find(i=>i.lab==="목차");const at=items.indexOf(chs[0]);chs.forEach(c=>items.splice(items.indexOf(c),1));if(!o)items.splice(at,0,{lab:"",v:chs.map(c=>c.v).join("\n")});}
+    const au={};items.slice().forEach(i=>{const m=/^(저자 \d+)/.exec(i.lab);if(!m)return;const k=m[1];if(!au[k]){au[k]={lab:k,v:i.v};items.splice(items.indexOf(i),1,au[k]);}else{au[k].v+=" · "+i.v;items.splice(items.indexOf(i),1);}});
+    if(items.length)out.secs.push({head,items});});
+  return out;}
+function dzName(d,ext){const t=(d.title||"연구 설계").replace(/[\\/:*?"<>|]/g,"").slice(0,40).trim();return `연구설계_${t}_${new Date().toISOString().slice(0,10)}.${ext}`;}
+function dzText(d){let t=`${d.title||"연구 설계"}\n${d.sub?d.sub+"\n":""}\n`;d.secs.forEach(s=>{t+=`■ ${s.head}\n\n`;s.items.forEach(i=>{t+=(i.lab?`[${i.lab}]\n`:"")+i.v+"\n\n";});});return t;}
+function dzDocx(d){const x=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const P=(t,st)=>String(t).split(/\n/).map(l=>`<w:p>${st?`<w:pPr><w:pStyle w:val="${st}"/></w:pPr>`:""}<w:r><w:t xml:space="preserve">${x(l)}</w:t></w:r></w:p>`).join("");
+  let body=P(d.title||"연구 설계","DzTitle")+(d.sub?P(d.sub,"DzSub"):"");
+  d.secs.forEach(s=>{body+=P(s.head,"DzH1");s.items.forEach(i=>{if(i.lab)body+=P(i.lab,"DzH2");body+=P(i.v);});});
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const st=(id,name,sz,b,extra)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:pPr>${extra||""}</w:pPr><w:rPr>${b?"<w:b/>":""}<w:sz w:val="${sz}"/></w:rPr></w:style>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Malgun Gothic" w:hAnsi="Malgun Gothic" w:eastAsia="맑은 고딕"/><w:sz w:val="21"/><w:lang w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st("DzTitle","Title",36,1,'<w:jc w:val="center"/><w:spacing w:after="120"/>')}${st("DzSub","Subtitle",24,0,'<w:jc w:val="center"/><w:spacing w:after="360"/>')}${st("DzH1","heading 1",28,1,'<w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/>')}${st("DzH2","heading 2",22,1,'<w:keepNext/><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="1"/>')}</w:styles>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const z=zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc},{name:"word/_rels/document.xml.rels",data:drels},{name:"word/styles.xml",data:styles}],"application/zip");
+  return z instanceof Blob?new Blob([z],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}):new Blob([z],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});}
+function dzSave(blob,name){if(window.navigator&&navigator.msSaveBlob)return navigator.msSaveBlob(blob,name);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function dzPrint(d){const e=s=>esc(String(s)).replace(/\n/g,"<br>");
+  const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(d.title||"연구 설계")}</title><style>@page{size:A4;margin:22mm}body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;line-height:1.7;color:#111}h1{text-align:center;font-size:18pt;margin:0 0 4px}.sub{text-align:center;color:#444;margin:0 0 24px}h2{font-size:13pt;border-bottom:1px solid #ccc;padding-bottom:4px;margin:22px 0 8px;break-after:avoid}h3{font-size:10.5pt;margin:12px 0 2px;break-after:avoid}p{margin:0 0 8px}</style></head><body><h1>${e(d.title||"연구 설계")}</h1>${d.sub?`<p class="sub">${e(d.sub)}</p>`:""}${d.secs.map(s=>`<h2>${e(s.head)}</h2>${s.items.map(i=>`${i.lab?`<h3>${e(i.lab)}</h3>`:""}<p>${e(i.v)}</p>`).join("")}`).join("")}</body></html>`;
+  const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){toast("인쇄 창을 열지 못했습니다.");}setTimeout(()=>f.remove(),60000);},300);}
+function dzExport(kind){const d=dzCollect();if(!d.secs.length&&!d.title)return toast("내보낼 내용이 없습니다. 연구 설계를 먼저 적어 주세요.");
+  if(kind==="docx"){dzSave(dzDocx(d),dzName(d,"docx"));toast("Word 파일로 내려받았습니다.");}
+  else if(kind==="txt"){dzSave(new Blob([dzText(d)],{type:"text/plain;charset=utf-8"}),dzName(d,"txt"));toast("텍스트 파일로 내려받았습니다.");}
+  else dzPrint(d);}
+const DZ_IC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+{const _b=BIND.persp;BIND.persp=function(){const r=_b&&_b.apply(this,arguments);try{const h=$("#view h1");if(h&&!h.querySelector(".dzx")){h.classList.add("dzh1");
+  h.insertAdjacentHTML("beforeend",`<span class="dzx"><button class="dzbtn" id="dz_btn" aria-haspopup="menu" aria-expanded="false" title="연구 설계 내보내기">${DZ_IC}<span>내보내기</span></button><span class="dzmenu" id="dz_menu" role="menu" hidden><button role="menuitem" data-dz="docx"><b>Word 문서</b><small>.docx · 한글에서도 열림</small></button><button role="menuitem" data-dz="pdf"><b>PDF로 저장</b><small>인쇄 창에서 'PDF로 저장'</small></button><button role="menuitem" data-dz="txt"><b>텍스트</b><small>.txt</small></button></span></span>`);
+  const b=$("#dz_btn"),m=$("#dz_menu");const close=()=>{m.hidden=true;b.setAttribute("aria-expanded","false");document.removeEventListener("click",out,true);};const out=e=>{if(!e.target.closest(".dzx"))close();};
+  b.onclick=e=>{e.stopPropagation();if(m.hidden){m.hidden=false;b.setAttribute("aria-expanded","true");document.addEventListener("click",out,true);}else close();};
+  m.querySelectorAll("[data-dz]").forEach(x=>x.onclick=()=>{close();dzExport(x.dataset.dz);});}}catch(e){console.warn(e);}return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
