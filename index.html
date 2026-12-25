@@ -9264,6 +9264,18 @@ function bibEdit(id){const p=S.items.find(i=>i.id===id);if(!p)return;const T=["�
     put();requestAnimationFrame(put);setTimeout(put,60);}
   return out;};}
 
+/* ===== p128: 읽기 화면에 들어갔다 나오면 떠나기 전 스크롤 위치로 돌아옴 (서가 관리·AI 분류·원문 읽기 등) ===== */
+{const SCR={};const sig=el=>el.tagName+"."+String(el.className||"").trim().split(/\s+/).sort().join(".");
+ const snap=()=>{const V=$("#view");if(!V)return null;const o={win:window.scrollY,anc:[],inner:[]};let a=V.parentElement;let d=0;while(a){if(a.scrollTop>0)o.anc.push([d,a.scrollTop]);a=a.parentElement;d++;}
+   V.querySelectorAll("*").forEach(el=>{if(el.scrollTop>0||el.scrollLeft>0){const s=sig(el);o.inner.push([s,[...V.querySelectorAll(el.tagName)].filter(x=>sig(x)===s).indexOf(el),el.scrollTop,el.scrollLeft]);}});return o;};
+ const put=o=>{const V=$("#view");if(!V)return;let a=V.parentElement,d=0;while(a){const f=o.anc.find(x=>x[0]===d);if(f)a.scrollTop=f[1];a=a.parentElement;d++;}
+   o.inner.forEach(([s,n,t,l])=>{const tag=s.split(".")[0];const el=[...V.querySelectorAll(tag)].filter(x=>sig(x)===s)[n];if(el){el.scrollTop=t;el.scrollLeft=l;}});if(Math.abs(window.scrollY-o.win)>2)window.scrollTo(0,o.win);};
+ const isReader=v=>v==="reader"||v==="rdx"||/^read(er)?_/.test(String(v));
+ const _g=go;go=function(v){const from=current;if(from&&v!==from&&!isReader(from))SCR[from]=snap();
+   const r=_g.apply(this,arguments);const to=current;
+   if(isReader(from)&&to!==from&&SCR[to]){const o=SCR[to];[0,30,120,300].forEach(ms=>setTimeout(()=>{if(current===to)put(o);},ms));requestAnimationFrame(()=>{if(current===to)put(o);});}
+   return r;};}
+
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
