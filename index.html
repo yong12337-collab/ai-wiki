@@ -1928,6 +1928,9 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 #view .kci-in input#kq_main{border:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;flex:1;font-size:16px;padding:10px 0!important;outline:none!important}
 .kci-tword{margin-top:10px}.kci-tword label{font-size:13px;font-weight:600;color:#2F4E7E;margin:0 0 4px;display:block}.kci-tword label .hint{font-weight:400}.kci-tword input{margin:0;width:100%;max-width:420px}
 .kci-broad{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#F2F6FD;color:#3E5378;font-size:12.5px}
+#menu .subnav .sv-grp{display:flex;align-items:center;gap:4px}
+#menu .subnav2[hidden]{display:none!important}
+.subchev2{display:inline-block;width:12px;font-size:10px;color:#9A968E}
 </style></head>
 <body>
 <div class="app">
@@ -2275,12 +2278,12 @@ function projectForm(edit){
   const s=edit?S.settings:{...PROJECT_DEFAULTS};
   const sel=(id,list,v)=>`<select id="${id}">${list.map(t=>`<option ${t===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
   $("#dlgBody").innerHTML=`<h2>${edit?"프로젝트 정보 수정":"신규 프로젝트"}</h2><p class="hint" style="margin-top:-6px">* 표시는 필수 항목입니다. 나머지는 나중에 채워도 됩니다.</p>
-  <label for="pf_name">프로젝트명 *</label><input type="text" id="pf_name" value="${esc(s.name)}" placeholder="예: 한-베트남 MOU 동향 분석">
+  <label for="pf_name">프로젝트명 *</label><input type="text" id="pf_name" value="${esc(s.name)}" placeholder="">
   <label for="pf_topic">연구 주제 *</label><input type="text" id="pf_topic" value="${esc(s.topic)}" placeholder="논문 제목 또는 연구 주제">
   <label for="pf_sub">부제</label><input type="text" id="pf_sub" value="${esc(s.subtitle)}">
   <div class="f2"><div><label for="pf_type">문서 유형 *</label>${sel("pf_type",DOC_TYPE_LIST,s.docType)}</div><div><label for="pf_lang">문서 작성 언어</label>${sel("pf_lang",LANGS,s.lang)}</div></div>
   <p class="hint" id="pf_typehint"></p>
-  <label for="pf_kw">핵심 키워드 * (쉼표로 구분)</label><input type="text" id="pf_kw" value="${esc((s.keywords||[]).join(", "))}" placeholder="예: 한-베트남 경제협력, 양해각서(MOU), 경제외교">
+  <label for="pf_kw">핵심 키워드 * (쉼표로 구분)</label><input type="text" id="pf_kw" value="${esc((s.keywords||[]).join(", "))}" placeholder="쉼표로 구분">
   <label for="pf_purpose">연구 목적 *</label><textarea id="pf_purpose" rows="3">${esc(s.purpose)}</textarea>
   <details ${edit?"open":""} style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">선택 항목</summary>
     <label for="pf_q">연구 질문</label><textarea id="pf_q" rows="3">${esc(s.questions)}</textarea>
@@ -2549,7 +2552,7 @@ PANES.kci={html:()=>`<div class="panel" id="kci_status"><p class="hint">연결 �
   st.innerHTML=`<div class="row" style="justify-content:space-between"><div><i class="dot ${kst[0]}"></i><b>${esc(kst[1])}</b> <span class="hint">인증키 ${esc(SERVER.hint)} · 로컬 서버가 보관</span></div><span class="hint">제목 검색어는 필수입니다(KCI 규격). 여러 조건은 모두 만족(AND)으로 검색됩니다.</span></div>`;
   const q=KCI_STATE.q;
   $("#kci_body").innerHTML=`<div class="panel"><div class="kgrid">
-    <div style="grid-column:span 2"><label for="kq_title">제목 검색어 *</label><input type="text" id="kq_title" value="${esc(q.title)}" placeholder="예: 베트남 경제협력"></div>
+    <div style="grid-column:span 2"><label for="kq_title">제목 검색어 *</label><input type="text" id="kq_title" value="${esc(q.title)}" placeholder=""></div>
     <div><label for="kq_author">저자</label><input type="text" id="kq_author" value="${esc(q.author)}"></div>
     <div><label for="kq_journal">학술지명</label><input type="text" id="kq_journal" value="${esc(q.journal)}"></div>
     <div><label for="kq_institution">발행기관</label><input type="text" id="kq_institution" value="${esc(q.institution)}"></div>
@@ -4151,7 +4154,7 @@ BIND.dash=()=>{document.querySelectorAll("#view [data-go]").forEach(a=>a.onclick
 VIEWS.setup=()=>{const s=S.settings;const types=DOC_TYPE_LIST;
   return `<h1>연구 설정</h1><p class="lead">여기 적은 글 형태·주제·키워드·나의 관점이 자료 분류, 토픽 분석, 집필, 출력 서식의 기준이 됩니다.</p>
   <section class="card"><h2>글 형태</h2><div class="typecards">${types.map(t=>`<label class="${t===s.docType?"on":""}"><input type="radio" name="st_type" value="${t}" ${t===s.docType?"checked":""}><b>${t}</b><small>${esc(DOC_TYPES[t].outline.split("/").length)}장 목차 · ${DOC_TYPES[t].cite==="apa"?"본문 괄호 인용":"각주·국문식"}</small></label>`).join("")}</div></section>
-  <section class="card"><h2>주제와 키워드</h2><div class="f2"><div><label for="st_name">프로젝트 이름(폴더 이름)</label><input type="text" id="st_name" value="${esc(s.name)}"></div><div><label for="st_target">목표 학술지·학교</label><input type="text" id="st_target" value="${esc(s.target)}" placeholder="예: 한국외국어대학교 대학원"></div></div>
+  <section class="card"><h2>주제와 키워드</h2><div class="f2"><div><label for="st_name">프로젝트 이름(폴더 이름)</label><input type="text" id="st_name" value="${esc(s.name)}"></div><div><label for="st_target">목표 학술지·학교</label><input type="text" id="st_target" value="${esc(s.target)}" placeholder=""></div></div>
    <label for="st_topic">연구 주제(논문 제목)</label><input type="text" id="st_topic" value="${esc(s.topic)}"><label for="st_sub">부제</label><input type="text" id="st_sub" value="${esc(s.subtitle)}">
    <label for="st_kw">핵심 키워드 (쉼표로 구분)</label><input type="text" id="st_kw" value="${esc((s.keywords||[]).join(", "))}"><p class="hint">키워드 사전(동의어·상위 개념·제외어)은 <button class="btn sm" id="st_kwd">키워드 사전 관리</button></p>
    <label for="st_purpose">연구 목적</label><textarea id="st_purpose" rows="2">${esc(s.purpose)}</textarea></section>
@@ -4189,9 +4192,9 @@ function wizardHTML(){const w=WZ,f=w.form;const types=DOC_TYPE_LIST;
   <section class="card"><h2>1. 어떤 글을 쓰나요</h2><p class="hint">글 형태에 따라 기본 목차, 관련도 판단 기준, 분량, 인용 방식, 출력 서식이 정해집니다.</p>
    <div class="typecards">${types.map(t=>`<label class="${t===w.type?"on":""}"><input type="radio" name="wz_type" value="${t}" ${t===w.type?"checked":""}><b>${t}</b><small>${{"학위논문":"7장 목차 · 각주 · 학교 서식","학술지 논문":"5장 목차 · 투고 규정 스타일","연구보고서":"요약 · 정책 자료 중시","일반 연구자료":"강의노트 · 정리 자료"}[t]}</small></label>`).join("")}</div></section>
   <section class="card"><h2>2. 주제와 키워드, 나의 관점</h2>
-   <label for="wz_topic">연구 주제 *</label><input type="text" id="wz_topic" value="${esc(f.topic||"")}" placeholder="예: 한-베트남 기업·기관 간 MOU 체결 동향 분석">
+   <label for="wz_topic">연구 주제 *</label><input type="text" id="wz_topic" value="${esc(f.topic||"")}" placeholder="">
    <label for="wz_name">프로젝트 이름(폴더 이름) *</label><input type="text" id="wz_name" value="${esc(f.name||"")}" placeholder="예: 한베MOU">
-   <label for="wz_kw">핵심 키워드 * (쉼표로 구분)</label><input type="text" id="wz_kw" value="${esc(f.kw||"")}" placeholder="예: 한-베트남 경제협력, 양해각서(MOU), 경제외교">
+   <label for="wz_kw">핵심 키워드 * (쉼표로 구분)</label><input type="text" id="wz_kw" value="${esc(f.kw||"")}" placeholder="쉼표로 구분">
    <label for="wz_view">나의 관점 * <span class="amber">글이 산으로 가지 않게 하는 기준입니다. 분류·분석·집필 모든 단계에 반영됩니다.</span></label><textarea id="wz_view" rows="3" class="amberbox" placeholder="예: 정상외교 계기 MOU는 교역 중심에서 투자·공급망·인력양성 협력으로 확장되고 있다">${esc(f.view||"")}</textarea>
    <label for="wz_purpose">연구 목적 (선택)</label><textarea id="wz_purpose" rows="2">${esc(f.purpose||"")}</textarea></section>
   <section class="card"><h2>3. 저장 폴더를 함께 만듭니다</h2><p class="hint">프로젝트를 만들면 연결된 곳에 같은 이름의 폴더가 생깁니다. 연결이 안 된 곳은 "만들어지지 않음"으로 남고, 나중에 연결 설정에서 만들 수 있습니다.</p>
@@ -4331,7 +4334,7 @@ function renderNavStat(){if(current==="home"||!S){$("#navstat").innerHTML="";ret
   const row=(a,l)=>{const x=g(a);return `<span class="${x.state==="error"?"bad":""}" title="${esc(x.cause||x.label)}">${l} · ${short[a](x)}</span>`;};
   $("#navstat").innerHTML=row("Obsidian 볼트","Obsidian")+row("Google Drive API","Google Drive")+row("KCI Open API","KCI")+row("Claude API","AI");}
 /* 상단: KCI 검색만 (시안) */
-function projBar(){return `<header class="topbar"><form class="tb-search" id="tb_form" role="search"><label for="tb_q">KCI 논문 검색</label><input id="tb_q" type="search" placeholder="논문 제목으로 바로 검색 (예: 베트남 직접투자)" value="${esc(TB_Q)}" autocomplete="off"><button class="btn primary" type="submit">검색</button></form><span class="tb-hint">받은 논문은 바로 AI 분석되어 관련도 등급과 토픽이 매겨집니다</span></header>`;}
+function projBar(){return `<header class="topbar"><form class="tb-search" id="tb_form" role="search"><label for="tb_q">KCI 논문 검색</label><input id="tb_q" type="search" placeholder="논문 제목으로 바로 검색" value="${esc(TB_Q)}" autocomplete="off"><button class="btn primary" type="submit">검색</button></form><span class="tb-hint">받은 논문은 바로 AI 분석되어 관련도 등급과 토픽이 매겨집니다</span></header>`;}
 
 /* 대문: 위쪽 가로 막대 + 가운데 본문 (시안) */
 function homeBar(right){return `<div class="homebar"><div class="hb-l"><button class="logo" id="hb_logo">AI WIKI</button><span>연구 자료 수집 · AI 분석 · 논문 집필</span></div><div class="row">${right}</div></div>`;}
@@ -4656,7 +4659,7 @@ function profileMenu(anchor){document.querySelectorAll(".pmenu").forEach(e=>e.re
   m.querySelector('[data-pm="logout"]').onclick=async()=>{m.remove();if(!confirm("로그아웃할까요? 이 브라우저의 자료는 지워지지 않습니다."))return;try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();}catch(e){}DRIVE.token=null;DRIVE.exp=0;DRIVE.user=null;AUTH=null;try{localStorage.removeItem("aiwiki_dtok");localStorage.removeItem("aiwiki_atok");localStorage.removeItem("aiwiki_itok")}catch(e){}try{IDT=null;ADM={checked:false,pinging:false,admin:false,access:null,notice:null,store:false,email:""};["#adm_notice","#adm_block","#adm_panel"].forEach(x=>{const e=$(x);if(e)e.remove();});}catch(e){}G.profile=null;await dbPut("data","global",G);if(S){await flush();S=null;}current="home";HOME_MODE="";render();};}
 function profileDialog(){const p=G.profile||{};$("#dlgBody").innerHTML=`<h2>내 정보</h2><p class="hint">새 프로젝트를 만들 때 표지의 저자·소속과 목표 학회지에 자동으로 들어갑니다.</p>
   <label for="pf2_name">이름</label><input type="text" id="pf2_name" value="${esc(p.name||"")}"><label>이메일</label><input type="text" value="${esc(p.email||"(로그인 없이 사용 중)")}" disabled>
-  <label for="pf2_affil">소속</label><input type="text" id="pf2_affil" value="${esc(p.affil||"")}" placeholder="예: 한국외국어대학교 대학원 ○○학과"><label for="pf2_journal">목표 학회지·학교</label><input type="text" id="pf2_journal" value="${esc(p.journal||"")}" placeholder="예: 한국동남아학회 『동남아시아연구』">
+  <label for="pf2_affil">소속</label><input type="text" id="pf2_affil" value="${esc(p.affil||"")}" placeholder=""><label for="pf2_journal">목표 학회지·학교</label><input type="text" id="pf2_journal" value="${esc(p.journal||"")}" placeholder="">
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="pf2_x">닫기</button><button class="btn primary" id="pf2_ok">저장</button></div>`;$("#dlg").showModal();
   $("#pf2_x").onclick=()=>$("#dlg").close();$("#pf2_ok").onclick=async()=>{G.profile=Object.assign({},G.profile||{login:"local"},{name:$("#pf2_name").value.trim(),affil:$("#pf2_affil").value.trim(),journal:$("#pf2_journal").value.trim()});await dbPut("data","global",G);$("#dlg").close();toast("내 정보를 저장했습니다.");render();};}
 /* 새 프로젝트에 내 정보 반영 */
@@ -4992,7 +4995,7 @@ const _origBox29=origBox;origBox=function(it){return _origBox29(it).replace(/자
 WSTAGES.push(["final","논문 확인","전체 미리보기·내려받기"]);
 function finalModel(){const t=S.format.toc;S.format.toc=true;try{return buildDoc();}finally{S.format.toc=t;}}
 function titleSection(){const s=S.settings,D=S.design;return `<section class="card ws-title"><h2>논문 주제</h2><p class="hint">논문의 제목입니다. 표지·초록·내려받는 문서에 그대로 들어갑니다.</p>
-  <div class="f2"><div><label for="wt_title">논문 제목(주제) *</label><input type="text" id="wt_title" value="${esc(D.fields.title.value||s.topic||"")}" placeholder="예: 한-베트남 기업·기관 간 MOU 체결 동향 분석"></div><div><label for="wt_sub">부제</label><input type="text" id="wt_sub" value="${esc(s.subtitle||"")}" placeholder="예: 2024~2026년 정상급 방문 계기 비즈니스 포럼을 중심으로"></div></div>
+  <div class="f2"><div><label for="wt_title">논문 제목(주제) *</label><input type="text" id="wt_title" value="${esc(D.fields.title.value||s.topic||"")}" placeholder=""></div><div><label for="wt_sub">부제</label><input type="text" id="wt_sub" value="${esc(s.subtitle||"")}" placeholder="예: 2024~2026년 정상급 방문 계기 비즈니스 포럼을 중심으로"></div></div>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn primary sm" id="wt_save">제목 저장</button></div></section>`;}
 function finalSection(){const m=finalModel(),F=S.front||{},D=S.design;const errs=m.issues.filter(i=>i.level==="오류"),chars=D.chapters.reduce((a,c)=>a+String((S.writing[c.ch_id]||{}).text||"").replace(/\s/g,"").length,0);const hw=S.format&&S.format.hwpx;
   const chip=(ok,t)=>`<span class="fchip ${ok?"ok":""}">${ok?"✓":"·"} ${t}</span>`;
@@ -6420,9 +6423,9 @@ function authorsOf(){const s=S.settings;if(!Array.isArray(s.authors)||!s.authors
 function syncAuthors(){const A=authorsOf().filter(a=>a.name.trim());S.front=S.front||{};S.front.author=A.map(a=>a.name.trim()).join(" · ");S.front.affiliation=[...new Set(A.map(a=>a.aff.trim()).filter(Boolean))].join(" · ");}
 function authorsCard(){const A=authorsOf();return `<section class="card aucard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">저자</h2><span class="hint">논문 첫 장의 저자 줄, 영문 초록, 맨 끝 저자 정보에 들어갑니다</span></div>
   <div class="aulist">${A.map((a,i)=>`<div class="aurow" data-ai="${i}"><span class="aulab">저자 ${i+1}</span>
-   <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름 (예: 장용철)" aria-label="저자 ${i+1} 이름">
+   <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름" aria-label="저자 ${i+1} 이름">
    <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름 (예: Jang Yongcheol)" aria-label="저자 ${i+1} 영문 이름">
-   <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속 (예: 한국외국어대학교 ○○학과 석사과정)" aria-label="저자 ${i+1} 소속">
+   <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속" aria-label="저자 ${i+1} 소속">
    <select data-af="role" aria-label="저자 ${i+1} 역할">${ROLES_AU.map(r=>`<option ${a.role===r?"selected":""}>${r}</option>`).join("")}</select>
    <input type="text" data-af="email" value="${esc(a.email)}" placeholder="이메일(선택)" aria-label="저자 ${i+1} 이메일">
    ${i>=2?`<button class="btn sm" data-audel="${i}" aria-label="저자 ${i+1} 지우기">✕</button>`:"<span></span>"}</div>`).join("")}</div>
@@ -6818,7 +6821,7 @@ let ST_T=null;
   const bg=`<section class="card"><h2>연구 배경·목적·방법</h2>
    <label for="st_bg">연구 배경</label><textarea id="st_bg" rows="4" placeholder="이 연구를 하게 된 학문적·사회적 배경">${esc(s.background||"")}</textarea>
    <label for="st_purpose">연구 목적 및 필요성</label><textarea id="st_purpose" rows="4">${purpose}</textarea>
-   <label for="st_method">연구 대상 및 방법</label><textarea id="st_method" rows="3" placeholder="예: 영화 자막 3편의 한·베 번역본 / 문화소 분류 후 번역 전략 분석">${esc(s.method||"")}</textarea>
+   <label for="st_method">연구 대상 및 방법</label><textarea id="st_method" rows="3" placeholder="">${esc(s.method||"")}</textarea>
    <label for="st_novelty">선행연구와의 차별성</label><textarea id="st_novelty" rows="3" placeholder="기존 연구가 다루지 않은 점, 이 연구가 새로 보태는 점">${esc(s.novelty||"")}</textarea></section>`;
   h=h.replace(/(<section class="card"><h2>주제와 키워드<\/h2>[\s\S]*?<\/section>)/,"$1"+bg);
   let len="";try{ensure6();const tp=totPages();len=`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">목표 집필 분량</h2><button class="btn sm" id="st_len" type="button">분량 정하기 →</button></div><p style="margin:10px 0 0">${esc(s.docType||"")} · 목표 <b>${tp}장</b> (아래한글 기준, 약 ${(tp*HWP_CPP).toLocaleString()}자)</p><p class="hint" style="margin:4px 0 0">장별 분량과 초록 분량은 논문 집필 → 준비에서 정합니다.</p></section>`;}catch(e){}
@@ -6842,7 +6845,7 @@ VIEWS.persp=()=>{ensure6();try{syncOutline();}catch(e){}const s=S.settings,P=pw(
   return `<h1>나의 관점</h1><p class="lead">논문 전체를 관통하는 관점과 장별 관점을 적습니다. 자료 분류·토픽 분석·논문 집필이 모두 이 관점을 기준으로 합니다.</p>
   <section class="card pvcard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">나의 통합 관점</h2><span class="hint" id="pv_all_n">${nchar(s.view).toLocaleString()}자${S.viewHistory&&S.viewHistory.length>1?` · 이력 ${S.viewHistory.length}개`:""}</span></div>
    <p class="hint">문제의식, 선행연구에 대한 비판적 관점, 기존 연구와의 차별성, 논문 전체의 핵심 주장, 연구 결과의 해석 방향을 충분히 적으세요.${String(s.view||"").trim()?"":' <button class="btn sm" id="pv_tpl" type="button">항목 틀 넣기</button>'}</p>
-   <label for="pv_all" class="sr">나의 통합 관점</label><textarea id="pv_all" rows="16" placeholder="예: 기존 연구는 문화소를 고정된 목록으로 다뤘다. 이 연구는 자막이라는 매체의 제약 속에서 번역 전략이 어떻게 달라지는지에 주목한다.">${esc(s.view||"")}</textarea></section>
+   <label for="pv_all" class="sr">나의 통합 관점</label><textarea id="pv_all" rows="16" placeholder="">${esc(s.view||"")}</textarea></section>
   <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">도출하고자 하는 결론</h2><span class="tag ${cOk?"good":"warn"}" id="pv_concl_t">${cOk?"작성됨":"20자 이상 필요"}</span></div>
    <p class="hint">이 연구가 도달할 것으로 예상하는 결론을 저자의 말로 적습니다(예측 결론). 논문 집필은 이 결론에서 벗어나지 않게 씁니다.</p>
    <label for="pv_concl" class="sr">도출하고자 하는 결론</label><textarea id="pv_concl" rows="5">${esc(P.conclusion||"")}</textarea></section>
@@ -7176,8 +7179,8 @@ async function runDesign(prog){const Y=S.synth.data,gaps=(Y.gaps||[]).filter((g,
 function startDialog(){const s=S.settings;const types=DOC_TYPE_LIST;
   $("#dlgBody").innerHTML=`<h2>연구 시작</h2><p class="hint">가제로 적어 두면 자료 관련도 판단의 기준이 됩니다. 선행연구를 읽은 뒤 연구 설계에서 언제든 고칠 수 있습니다.</p>
    <label for="sd_type">글 형태</label><select id="sd_type">${types.map(t=>`<option ${s.docType===t?"selected":""}>${t}</option>`).join("")}</select>
-   <label for="sd_title">연구 제목 (가제)</label><input type="text" id="sd_title" value="${esc(s.topic||"")}" placeholder="예: 한·베 자막번역에 나타나는 문화소 번역 전략 연구">
-   <label for="sd_kw">주제어</label><input type="text" id="sd_kw" value="${esc((s.keywords||[]).join(", "))}" placeholder="쉼표로 구분 — 예: 문화소, 자막번역, 번역 전략">
+   <label for="sd_title">연구 제목 (가제)</label><input type="text" id="sd_title" value="${esc(s.topic||"")}" placeholder="">
+   <label for="sd_kw">주제어</label><input type="text" id="sd_kw" value="${esc((s.keywords||[]).join(", "))}" placeholder="쉼표로 구분">
    <label for="sd_o">목차 (가목차)</label><textarea id="sd_o" rows="4">${esc(s.outline||(DOC_TYPES[s.docType]||{}).outline||"")}</textarea>
    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="sd_later">나중에</button><button class="btn primary" id="sd_ok">저장하고 시작</button></div>`;
   const d=$("#dlg");if(!d.open)d.showModal();
@@ -7590,9 +7593,9 @@ authorsOf=function(){const s=S.settings;if(!Array.isArray(s.authors)||!s.authors
   if(!s.__auclean){if(s.authors.length>1)s.authors=s.authors.filter((a,i)=>i===0||String(a.name||a.en||a.aff||a.email||"").trim());s.__auclean=true;}return s.authors;};
 authorsCard=function(){const A=authorsOf();return `<section class="card aucard"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">저자</h2><span class="hint">논문 첫 장의 저자 줄, 영문 초록, 맨 끝 저자 정보에 들어갑니다</span></div><button class="btn sm" id="au_add" type="button">＋ 저자 추가</button></div>
   <div class="aulist">${A.map((a,i)=>`<div class="aurow" data-ai="${i}"><span class="aulab">저자 ${i+1}</span>
-   <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름 (예: 장용철)" aria-label="저자 ${i+1} 이름">
+   <input type="text" data-af="name" value="${esc(a.name)}" placeholder="이름" aria-label="저자 ${i+1} 이름">
    <input type="text" data-af="en" value="${esc(a.en)}" placeholder="영문 이름 (예: Jang Yongcheol)" aria-label="저자 ${i+1} 영문 이름">
-   <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속 (예: 한국외국어대학교 ○○학과 석사과정)" aria-label="저자 ${i+1} 소속">
+   <input type="text" data-af="aff" value="${esc(a.aff)}" placeholder="소속" aria-label="저자 ${i+1} 소속">
    <select data-af="role" aria-label="저자 ${i+1} 역할">${ROLES_AU.map(r=>`<option ${a.role===r?"selected":""}>${r}</option>`).join("")}</select>
    <input type="text" data-af="email" value="${esc(a.email)}" placeholder="이메일(선택)" aria-label="저자 ${i+1} 이메일">
    ${i>=1?`<button class="btn sm" data-audel="${i}" aria-label="저자 ${i+1} 지우기">✕</button>`:"<span></span>"}</div>`).join("")}</div></section>`;};
@@ -7836,7 +7839,7 @@ function conceptCard(){const s=S.settings,v=s.concept||"",n=v.replace(/\s/g,"").
   return `<section class="card ccard" id="cc_sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">초기 구상 <span class="tag">직접 작성</span></h2><span class="hint" id="cc_cnt">${v.length.toLocaleString()}자 · 약 ${pages.toFixed(1)}매 / 권장 5~6매</span></div>
    <p class="hint">다듬지 않은 글이어도 됩니다. 주제·배경·목적·필요성·대상·방법·초기 목차와 나의 생각을 자유롭게 적으세요.</p>
    <div class="ccbar"><i style="width:${pct}%"></i></div>
-   <textarea id="cc_text" rows="16" placeholder="예: 한·베 자막번역에서 문화소가 어떻게 옮겨지는지 궁금해졌다. 기존 연구는 주로 문학 번역을 다뤘고…">${esc(v)}</textarea>
+   <textarea id="cc_text" rows="16" placeholder="">${esc(v)}</textarea>
    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint" id="cc_msg" role="status">${esc(CC.msg)}</span><button class="btn primary btn-ai" id="cc_run" ${G.apiKey&&v.trim().length>=200?"":"disabled"} title="${!G.apiKey?"Claude API 키가 필요합니다":v.trim().length<200?"200자 이상 적으면 쓸 수 있습니다":""}">AI로 정리·비평</button></div>
    ${r?ccResult(r):""}</section>`;}
 const CCF=[["topic","연구 주제(논문 제목)","st_topic"],["keywords","핵심 키워드","st_kw"],["background","연구 배경","st_bg"],["method","연구 대상 및 방법","st_method"],["novelty","선행연구와의 차별성","st_novelty"],["questions","연구 질문","st_q"],["outline","잠정 목차","st_o"]];
@@ -8137,7 +8140,7 @@ const isThesisDoc=()=>/학위/.test(S.settings.docType||"");
 function thesisCard(){const T=TH(),on=isThesisDoc();const f=(k,l,ph)=>`<div><label for="th_${k}">${l}</label><input type="text" id="th_${k}" data-th="${k}" value="${esc(T[k]||"")}" placeholder="${ph}"></div>`;
   return `<details class="card mscard" ${on?"open":""}><summary><h2>학위논문 표지 정보</h2><span class="hint">${on?"표지에 들어갑니다":"글 형태가 학위논문일 때 표지에 들어갑니다"}</span></summary>
    <div class="thgrid"><div><label for="th_degree">학위</label><select id="th_degree" data-th="degree">${["박사","석사"].map(x=>`<option ${T.degree===x?"selected":""}>${x}</option>`).join("")}</select></div>
-   ${f("name","저자(성명)","예: 장용철")}${f("advisor","지도교수","예: 홍길동")}${f("univ","대학교","한국외국어대학교")}${f("school","대학원","예: 대학원 / 통번역대학원")}${f("dept","학과·전공","예: 베트남어과 통번역 전공")}${f("submit","제출 연월","예: 2027년 6월")}</div>
+   ${f("name","저자(성명)","")}${f("advisor","지도교수","예: 홍길동")}${f("univ","대학교","")}${f("school","대학원","")}${f("dept","학과·전공","")}${f("submit","제출 연월","예: 2027년 6월")}</div>
    <p class="hint" style="margin:8px 0 0">학교 공식 서식(여백·글꼴·표지 배치)은 <a href="#" data-mtgo="form">양식 적용</a>에 학교에서 받은 HWPX·PDF 양식 파일을 올려 맞춥니다.</p></details>`;}
 function citeAudit(){const m=finalModel(),D=S.design;const known=new Set(S.items.map(i=>i.id));let fn=0,unknown=new Map();const perCh=[];
   D.chapters.forEach(c=>{const t=String((S.writing[c.ch_id]||{}).text||"");const f=(t.match(/\[\^[^\]\n]+\]/g)||[]).length;fn+=f;const ids=parseCites(t).map(x=>x.doc_id);ids.filter(i=>!known.has(i)).forEach(i=>unknown.set(i,(unknown.get(i)||[]).concat(c.title)));perCh.push({t:c.title,f,c:new Set(ids).size});});
@@ -8239,7 +8242,7 @@ lenSection=function(){ensure6();if(typeof syncOutline==="function")syncOutline()
 /* 3) 제목/부제 분리 */
 function splitTitle(t){const m=String(t||"").match(/^(.+?)\s*[—―]{1,2}\s*(.+?)\s*[—―]{0,2}\s*$/);return m?[m[1].trim(),m[2].trim()]:null;}
 {const _v=VIEWS.setup;VIEWS.setup=()=>{let h=_v();const s=S.settings;
-  h=h.replace('<input type="hidden" id="st_sub" value="">',`<label for="st_sub">부제 <span class="hint">— 선택 · 원고에서는 제목 아래 줄에 따로 들어갑니다</span></label><input type="text" id="st_sub" value="${esc(s.subtitle||"")}" placeholder="예: 알렉상드르 드 로드의 『Dictionarium』과 『Phép giảng tám ngày』(1651)를 중심으로">`)
+  h=h.replace('<input type="hidden" id="st_sub" value="">',`<label for="st_sub">부제 <span class="hint">— 선택 · 원고에서는 제목 아래 줄에 따로 들어갑니다</span></label><input type="text" id="st_sub" value="${esc(s.subtitle||"")}" placeholder="">`)
    .replace('<span class="hint">— 부제가 있으면 함께 적으세요</span>','<span class="hint">— 부제는 아래 칸에 따로 적으세요</span>');
   h=h.replace(/(<span class="hint">장 제목 칸에서 Enter[^<]*<\/span>|<p class="hint">장 제목 칸에서 Enter[^<]*<\/p>)/,"$1");
   return h;};}
@@ -8791,7 +8794,7 @@ function modal(html){let m=$("#awmodal");if(m)m.remove();m=document.createElemen
   const k=e=>{if(e.key==="Escape"){m.remove();document.removeEventListener("keydown",k);}};document.addEventListener("keydown",k);return m;}
 function tableDialog(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()):[["항목","내용","비고"],["","",""],["","",""]],cap=ex?ex.cap:"";
   const m=modal(`<div class="awm-h"><h2>${ex?"표 고치기":"표 넣기"}</h2><button class="awm-x" aria-label="닫기">×</button></div>
-   <label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="예: 『Dictionarium』의 판본별 서지 사항" value="${esc(cap)}">
+   <label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="" value="${esc(cap)}">
    <div class="tb-tools"><span>행 <button class="btn sm" data-tb="r-">−</button><b id="tb_r"></b><button class="btn sm" data-tb="r+">＋</button></span><span>열 <button class="btn sm" data-tb="c-">−</button><b id="tb_c"></b><button class="btn sm" data-tb="c+">＋</button></span><span class="hint">첫 줄은 머리줄(굵게)로 나옵니다</span></div>
    <div class="tb-grid" id="tb_grid"></div>
    <details class="tb-paste"><summary>엑셀·한글·워드에서 복사한 표 붙여넣기</summary><textarea id="tb_paste" rows="4" placeholder="여기에 붙여넣으면 위 칸에 자동으로 채워집니다 (탭으로 나뉜 표, | 표 모두 가능)"></textarea></details>
@@ -8807,7 +8810,7 @@ function tableDialog(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()
   setTimeout(()=>{const f=m.querySelector('[data-rc="0,0"]');if(f)f.focus();},30);}
 function figureDialog(ta){let file=null,url="";const m=modal(`<div class="awm-h"><h2>그림 넣기</h2><button class="awm-x" aria-label="닫기">×</button></div>
    <div class="fg-drop" id="fg_drop" tabindex="0" role="button"><span id="fg_prev"><b>그림 파일을 끌어다 놓거나 눌러서 고르세요</b><span class="hint">PNG · JPG · GIF — 사진, 도표 캡처, 판본 이미지 등</span></span><input type="file" id="fg_file" accept="image/*" hidden></div>
-   <label for="fg_cap">그림 설명</label><input id="fg_cap" placeholder="예: 『Dictionarium Annamiticum』(1651) 표제지">
+   <label for="fg_cap">그림 설명</label><input id="fg_cap" placeholder="">
    <label for="fg_w">크기</label><select id="fg_w"><option value="50">본문 폭의 50%</option><option value="70">70%</option><option value="80" selected>80%</option><option value="100">100%</option></select>
    <div class="awm-a"><button class="btn" data-x>취소</button><button class="btn primary" id="fg_ok" disabled>그림 넣기</button></div>`);
   const pick=f=>{if(!f||!/^image\//.test(f.type))return toast("그림 파일(이미지)만 넣을 수 있습니다.");file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$("#fg_prev").innerHTML=`<img src="${url}" alt=""><span class="hint">${esc(f.name)}</span>`;$("#fg_ok").disabled=false;if(!$("#fg_cap").value)$("#fg_cap").value=f.name.replace(/\.[^.]+$/,"");};
@@ -8850,7 +8853,7 @@ tableDialog=function(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()
   const msg=t=>{$("#tb_msg").textContent=t||"";};
   const close=()=>m.remove();m.querySelector(".awm-x").onclick=m.querySelector("[data-x]").onclick=close;
   const draw=()=>{m.querySelectorAll("[data-tm]").forEach(b=>{b.classList.toggle("on",b.dataset.tm===mode);b.setAttribute("aria-selected",b.dataset.tm===mode);});const B=$("#tb_body");
-    if(mode==="ai"){B.innerHTML=`${!rows?`<label for="tb_desc">어떤 표를 만들까요?</label><textarea id="tb_desc" rows="4" placeholder="예: 『Dictionarium』과 『Phép giảng tám ngày』를 간행연도·간행지·언어 구성·분량·성격으로 비교하는 표. 근거 문헌도 함께.">${esc(TBD.desc)}</textarea>
+    if(mode==="ai"){B.innerHTML=`${!rows?`<label for="tb_desc">어떤 표를 만들까요?</label><textarea id="tb_desc" rows="4" placeholder="표에 담을 내용, 열(비교 항목), 행(대상)을 적어 주세요.">${esc(TBD.desc)}</textarea>
         <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn primary btn-ai" id="tb_gen" ${G.apiKey?"":"disabled"}>✦ AI로 표 만들기</button></div><p class="hint">AI가 이 장의 설계·앞뒤 원고·연결된 문헌을 보고 표를 만듭니다. 모르는 값은 "확인 필요"로 남깁니다.</p>`
        :`<div class="tbpv-wrap"><div class="row" style="justify-content:space-between;align-items:center"><b>미리보기</b><span class="row" style="gap:6px">${hist.length?`<button type="button" class="btn sm" id="tb_undo">이전 표로</button>`:""}<button type="button" class="btn sm" id="tb_tomanual">✎ 직접 고치기</button></span></div>${tblPreviewHTML(cap,rows)}${aiNote?`<p class="notice">${esc(aiNote)}</p>`:""}</div>
         <label for="tb_note">관점·수정 요청을 넣어 다시 만들기</label><textarea id="tb_note" rows="3" placeholder="예: '분량' 열은 빼고 '번역 방식' 열을 넣어 달라. 행 순서를 간행연도순으로.">${esc(TBD.note)}</textarea>
@@ -8863,7 +8866,7 @@ tableDialog=function(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()
       const un=$("#tb_undo");if(un)un.onclick=()=>{const h=hist.pop();if(h){rows=h.rows;cap=h.cap;aiNote="";draw();}};
       const nw=$("#tb_new");if(nw)nw.onclick=()=>{if(rows)hist.push({cap,rows:rows.map(x=>x.slice())});rows=null;aiNote="";draw();};}
     else{if(!rows)rows=[["항목","내용","비고"],["","",""],["","",""]];const C=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<C)r.push("");return r;});
-      B.innerHTML=`<label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="예: 『Dictionarium』의 판본별 서지 사항" value="${esc(cap)}">
+      B.innerHTML=`<label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="" value="${esc(cap)}">
        <div class="tb-tools"><span>행 <button class="btn sm" data-tb="r-">−</button><b>${rows.length}</b><button class="btn sm" data-tb="r+">＋</button></span><span>열 <button class="btn sm" data-tb="c-">−</button><b>${C}</b><button class="btn sm" data-tb="c+">＋</button></span><span class="hint">첫 줄은 머리줄(굵게)로 나옵니다</span></div>
        <div class="tb-grid" style="grid-template-columns:repeat(${C},minmax(90px,1fr))">${rows.map((r,ri)=>r.map((c,ci)=>`<input class="${ri?"":"th"}" data-rc="${ri},${ci}" value="${esc(c)}" aria-label="${ri+1}행 ${ci+1}열">`).join("")).join("")}</div>
        <details class="tb-paste"><summary>엑셀·한글·워드에서 복사한 표 붙여넣기</summary><textarea id="tb_paste" rows="4" placeholder="여기에 붙여넣으면 위 칸에 자동으로 채워집니다 (탭으로 나뉜 표, | 표 모두 가능)"></textarea></details>
@@ -8905,10 +8908,10 @@ const cmodeOf=t=>["kci","riss"].includes(t)?"search":"import";
 
 /* ===== p117: KCI 검색 기준 고르기(논문 제목·저자·학술지·키워드·발행기관) — KCI API는 제목이 필수라, 제목 외 기준은 흔한 제목 낱말 여러 개로 대신 찾아 합침 ===== */
 const KF2={field:"title",broad:null,tword:""};
-const KFIELDS=[["title","논문 제목","논문 제목에 들어간 말 (예: 알렉상드르 드 로드)"],["author","저자","저자 이름 (예: 장용철)"],["journal","학술지","학술지 이름 (예: 동남아시아연구)"],["keyword","키워드","저자 키워드 (예: Quốc ngữ)"],["institution","발행기관","발행기관 이름 (예: 한국베트남학회)"]];
+const KFIELDS=[["title","논문 제목","논문 제목에 들어간 말"],["author","저자","저자 이름"],["journal","학술지","학술지 이름"],["keyword","키워드","키워드"],["institution","발행기관","발행기관 이름"]];
 const BROAD_WORDS=["의","연구","에","과","와","적","고찰","대한","and","the","of"];
 {const _h=PANES.kci.html;PANES.kci.html=()=>{let h=_h();const f=KFIELDS.find(x=>x[0]===KF2.field);const q=KCI_STATE.q;
-  h=h.replace(/<div class="kci-in">[\s\S]*?<\/button><\/div>/,m=>`<div class="kci-in"><label for="kq_field" class="sr">검색 기준</label><select id="kq_field" class="kci-field">${KFIELDS.map(([k,l])=>`<option value="${k}" ${k===KF2.field?"selected":""}>${l}</option>`).join("")}</select><span class="kci-sep" aria-hidden="true"></span><label for="kq_main" class="sr">검색어</label><input type="search" id="kq_main" value="${esc(q[KF2.field]||"")}" placeholder="${esc(f[2])}">${m.match(/<button[\s\S]*<\/button>/)[0]}</div>${KF2.field!=="title"?`<div class="kci-tword"><label for="kq_tword">제목에 들어갈 낱말 <span class="hint">(선택 · KCI는 제목 검색어가 꼭 있어야 해서, 비우면 흔한 낱말로 대신 찾습니다)</span></label><input id="kq_tword" value="${esc(KF2.tword)}" placeholder="예: 사전, 번역, 선교"></div>`:""}`);
+  h=h.replace(/<div class="kci-in">[\s\S]*?<\/button><\/div>/,m=>`<div class="kci-in"><label for="kq_field" class="sr">검색 기준</label><select id="kq_field" class="kci-field">${KFIELDS.map(([k,l])=>`<option value="${k}" ${k===KF2.field?"selected":""}>${l}</option>`).join("")}</select><span class="kci-sep" aria-hidden="true"></span><label for="kq_main" class="sr">검색어</label><input type="search" id="kq_main" value="${esc(q[KF2.field]||"")}" placeholder="${esc(f[2])}">${m.match(/<button[\s\S]*<\/button>/)[0]}</div>`);
   /* 상세 검색 안의 같은 칸은 숨김(중복 방지) — 값은 그대로 쓰임 */
   h=h.replace(/<input type="search" id="kq_title"[^>]*>/,"").replace(/<label for="kq_title" class="sr">논문 제목<\/label>/,"");
   return h.replace('<details class="kmore">',`<input type="hidden" id="kq_title" value="${esc(q.title)}"><details class="kmore">`);};}
@@ -8922,7 +8925,7 @@ const BROAD_WORDS=["의","연구","에","과","와","적","고찰","대한","and
   for(const k of Object.keys(q)){const el=$("#kq_"+k);if(el&&el.id!=="kq_title")q[k]=el.value.trim();}
   if(f==="title"){q.title=main;const t=$("#kq_title");if(t)t.value=main;KF2.broad=null;return _s.apply(this,arguments);}
   if(!main){toast(`${KFIELDS.find(x=>x[0]===f)[1]} 검색어를 입력하세요.`);return;}
-  q[f]=main;const el=$("#kq_"+f);if(el)el.value=main;const tw=(($("#kq_tword")||{}).value||"").trim();KF2.tword=tw;
+  q[f]=main;const el=$("#kq_"+f);if(el)el.value=main;const tw="";
   if(tw){q.title=tw;const t=$("#kq_title");if(t)t.value=tw;KF2.broad=null;return _s.apply(this,arguments);}
   /* 제목 없이: 흔한 제목 낱말 여러 개로 찾아 합치기 (한 번 모은 뒤 쪽은 앱 안에서 넘김) */
   const sig=JSON.stringify([f,main,q.journal,q.author,q.keyword,q.institution,q.dateFrom,q.dateTo]);
@@ -8940,7 +8943,21 @@ const BROAD_WORDS=["의","연구","에","과","와","적","고찰","대한","and
     KF2.broad={sig,all};KCI_STATE.page=1;logSync("kci","검색","ok",`${KFIELDS.find(x=>x[0]===f)[1]} "${main}" ${all.length}건(제목 낱말 ${BROAD_WORDS.length}개로 모음)`);}
   const per=parseInt(q.displayCount)||20,P=KCI_STATE.page||1,all=KF2.broad.all;KCI_STATE.res={total:all.length,records:all.slice((P-1)*per,P*per),broad:true};KCI_STATE.err="";kciRenderResults();};}
 {const _k=kciRenderResults;kciRenderResults=function(){const x=_k.apply(this,arguments);const r=KCI_STATE.res;const lh=document.querySelector("#kci_res .kci-lh");
-  if(r&&r.broad&&lh&&!document.querySelector("#kci_res .kci-broad"))lh.insertAdjacentHTML("afterend",`<p class="kci-broad hint">KCI는 제목 검색어가 꼭 있어야 해서, 흔한 제목 낱말 ${BROAD_WORDS.length}개(${BROAD_WORDS.join("·")})로 찾은 결과를 합쳤습니다. 빠진 논문이 있을 수 있으니, 아는 제목 낱말이 있으면 '제목에 들어갈 낱말'에 넣어 다시 찾아보세요.</p>`);return x;};}
+  if(r&&r.broad&&lh&&!document.querySelector("#kci_res .kci-broad"))lh.insertAdjacentHTML("afterend",`<p class="kci-broad hint">KCI는 제목 검색어가 꼭 있어야 해서, 흔한 제목 낱말 ${BROAD_WORDS.length}개(${BROAD_WORDS.join("·")})로 찾은 결과를 합쳤습니다. 빠진 논문이 있을 수 있으니 RISS 검색도 함께 써 보세요.</p>`);return x;};}
+{const _k=kciRenderResults;kciRenderResults=function(){const x=_k.apply(this,arguments);const e=document.querySelector("#kci_res .kci-empty p");if(e&&/논문 제목을 넣고/.test(e.textContent))e.innerHTML="검색 기준(논문 제목·저자·학술지·키워드·발행기관)을 고르고 검색어를 넣은 뒤 돋보기를 누르세요. 결과를 앱 안에서 보고, 상세 정보를 펼쳐 확인한 뒤 서가에 넣을 수 있습니다.";return x;};}
+
+/* ===== p118: 사이드바 자료 수집 — 누를 때마다 한 단계씩 펼침(자료 수집 → 자료 모으기·서가 관리 → 자료 검색·자료 가져오기) · 토픽·방향 화면의 옛 이름 '판단하기' → '서가 관리' ===== */
+const NV={l1:false,l2:false,last:""};
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{const m=$("#menu"),pb=m&&m.querySelector('button[data-v="collect"]'),sub=m&&m.querySelector(".subnav");if(!pb||!sub)return x;
+  const inC=current==="collect"||current==="manage";
+  if(current!==NV.last){if(inC&&!(NV.last==="collect"||NV.last==="manage")){NV.l1=true;NV.l2=current==="collect";}if(current==="collect")NV.l2=true;if(!inC){NV.l1=false;NV.l2=false;}NV.last=current;}
+  const sub2=sub.querySelector(".subnav2"),grp=sub.querySelector('[data-sv="collect"]');
+  const apply=()=>{sub.hidden=!NV.l1;pb.setAttribute("aria-expanded",NV.l1);const c=pb.querySelector(".subchev");if(c)c.textContent=NV.l1?"▾":"▸";
+    if(sub2){sub2.hidden=!NV.l2;}if(grp){grp.setAttribute("aria-expanded",NV.l2);grp.innerHTML=`<span class="subchev2" aria-hidden="true">${NV.l2?"▾":"▸"}</span>자료 모으기`;}};
+  apply();
+  pb.onclick=()=>{NV.l1=!NV.l1;if(!NV.l1)NV.l2=false;apply();};
+  if(grp)grp.onclick=()=>{NV.l2=!NV.l2;apply();};}catch(e){console.warn(e);}return x;};}
+{const _v=VIEWS.topics;if(_v)VIEWS.topics=()=>_v().replace(/판단하기에서/g,"서가 관리에서").replace(/판단하기로 →/g,"서가 관리로 →").replace(/판단하기/g,"서가 관리");}
 
 /* ---------- 시작 ---------- */
 (async()=>{
