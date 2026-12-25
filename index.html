@@ -1907,6 +1907,22 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .awm-a{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .fg-drop{border:2px dashed #CFE3D7;border-radius:12px;background:#F7FCF9;padding:18px;text-align:center;cursor:pointer;min-height:120px;display:grid;place-items:center}.fg-drop.over,.fg-drop:hover{border-color:#2E8B5E;background:#EEF8F2}
 .fg-drop #fg_prev{display:flex;flex-direction:column;gap:6px;align-items:center}.fg-drop img{max-width:100%;max-height:260px;border-radius:8px}
+.tbmode{display:flex;gap:6px;margin:4px 0 12px;padding:4px;background:#F4F2EC;border-radius:12px}
+.tbmode button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 10px;border-radius:9px;font-weight:600;font-size:14px;color:#6B675F}
+.tbmode button.on{background:#fff;color:#1F4FA8;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.awm-a .hint{margin-right:auto;font-size:12.5px}
+.tbpv-wrap{border:1px solid #E3EAF7;background:#F8FAFE;border-radius:12px;padding:12px 14px}
+.tbpv{margin-top:8px;background:#fff;border-radius:8px;padding:12px;font-family:"Noto Serif KR","Batang",serif;overflow:auto}
+.tbpv-cap{text-align:center;font-weight:700;font-size:13.5px;margin:0 0 8px}
+.tbpv table{width:100%;border-collapse:collapse;font-size:13px}.tbpv th,.tbpv td{border:1px solid #9A968E;padding:5px 8px;text-align:left;vertical-align:top}.tbpv tr:first-child th{border-top:2px solid #222;background:#F4F2EC}.tbpv tr:last-child td{border-bottom:2px solid #222}
+.tbpv-cap small{font-weight:400;color:#9A968E;font-size:11px;font-family:inherit}
+#menu .subnav .sv-grp{font-weight:600;color:#3B3A36}
+#menu .subnav2{display:flex;flex-direction:column;gap:2px;margin:0 0 4px 12px;padding-left:10px;border-left:2px solid #EDE9E1}
+#menu .subnav2 button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13.5px;color:#76726A}
+#menu .subnav2 button:hover{background:#F4F2EC;color:#33312D}
+#menu .subnav2 button[aria-current="true"]{background:#F1EEE6;color:#22211E;font-weight:700}
+.cm-lead{margin:-4px 0 12px}
+.srcgroups .srcgroup{padding:8px 10px}
 </style></head>
 <body>
 <div class="app">
@@ -8797,10 +8813,90 @@ function figureDialog(ta){let file=null,url="";const m=modal(`<div class="awm-h"
 const EDBAR_ICO={tbl:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="#EAF1FD" stroke="#3A6FD0" stroke-width="1.4"/><path d="M2.5 7.8h15M2.5 12h15M7.5 3.5v13M12.5 3.5v13" stroke="#3A6FD0" stroke-width="1.2"/></svg>',
  fig:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="#E9F7F0" stroke="#2E8B5E" stroke-width="1.4"/><circle cx="7" cy="8" r="1.6" fill="#2E8B5E"/><path d="M3.5 15l4.5-4.5 3 3 2.5-2.5 3.5 3.5" fill="none" stroke="#2E8B5E" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
 function edbar(){["#w_text","#fx_text"].forEach(sel=>{const ta=$(sel);if(!ta||ta.dataset.edbar||ta.disabled)return;if(sel==="#fx_text"&&/^abs_/.test((S.finalRev||{}).sel||"abs_ko"))return;ta.dataset.edbar="1";
-  const bar=document.createElement("div");bar.className="edbar";bar.innerHTML=`<button type="button" class="btn sm" data-ed="tbl">${EDBAR_ICO.tbl}<span>표 넣기</span></button><button type="button" class="btn sm" data-ed="fig">${EDBAR_ICO.fig}<span>그림 넣기</span></button><span class="hint">커서 자리에 들어갑니다 · 표 안에 커서를 두고 누르면 그 표를 고칩니다</span>`;
-  ta.before(bar);const tb=bar.querySelector('[data-ed="tbl"] span');const upd=()=>{tb.textContent=tblAt(ta)?"표 고치기":"표 넣기";};["click","keyup","select"].forEach(ev=>ta.addEventListener(ev,upd));
+  const bar=document.createElement("div");bar.className="edbar";bar.innerHTML=`<button type="button" class="btn sm" data-ed="tbl">${EDBAR_ICO.tbl}<span>표 만들기</span></button><button type="button" class="btn sm" data-ed="fig">${EDBAR_ICO.fig}<span>그림 넣기</span></button><span class="hint">커서 자리에 들어갑니다 · 표는 AI로 만들거나 직접 만들 수 있고, 표 안에 커서를 두고 누르면 그 표를 고칩니다</span>`;
+  ta.before(bar);const tb=bar.querySelector('[data-ed="tbl"] span');const upd=()=>{tb.textContent=tblAt(ta)?"표 고치기":"표 만들기";};["click","keyup","select"].forEach(ev=>ta.addEventListener(ev,upd));
   bar.querySelector('[data-ed="tbl"]').onclick=()=>tableDialog(ta);bar.querySelector('[data-ed="fig"]').onclick=()=>figureDialog(ta);});}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{edbar();if(S&&Object.keys(FIGS()).some(id=>!FIGC[id]))figPreload().then(n=>{if(n&&(current==="manuscript"||current==="output"||current==="write")){const y=scrollY;render();scrollTo(0,y);}});}catch(e){console.warn(e);}return x;};}
+
+/* ===== p115: 표 넣기 — AI로 만들기(설명 → AI 표 → 미리보기 → 관점 넣어 다시 / 직접 고치기) · 직접 만들기 ===== */
+const TBD={mode:"ai",desc:"",note:""};
+function tblCtx(ta){let ch=null;try{if(ta.id==="w_text")ch=dsChapter(DS.ch);else{const x=fxList().find(y=>y.k===FX().sel);ch=x&&x.ch;}}catch(e){}
+  const pos=ta.selectionStart||0,v=ta.value;const near=v.slice(Math.max(0,pos-2500),pos+1500);
+  const docs=ch?(ch.doc_ids||[]).map(litById).filter(Boolean).slice(0,25).map(d=>({id:d.id,author:firstAu(d),year:d.year,title:String(d.title).slice(0,90),abstract:String(d.abstract||"").slice(0,300)})):[];
+  return {ch,near,docs};}
+function tblPreviewHTML(cap,rows){if(!rows||!rows.length)return '<p class="hint">아직 표가 없습니다.</p>';const n=(()=>{try{return "표 N. ";}catch(e){return "";}})();
+  return `<div class="tbpv"><p class="tbpv-cap">표 ○. ${esc(cap||"(제목 없음)")} <small>번호는 원고에서 자동</small></p><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;}
+async function tblAI(ta,desc,cur,note){const {ch,near,docs}=tblCtx(ta);
+  const p=`${projectContext()}\n${ch?designBrief(ch):""}\n\n[표가 들어갈 자리 앞뒤 원고]\n${near||"(아직 원고 없음)"}\n\n[이 장에서 쓸 수 있는 문헌]\n${JSON.stringify(docs)}\n
+${cur?`[지금 표]\n제목: ${cur.cap}\n${cur.rows.map(r=>"| "+r.join(" | ")+" |").join("\n")}\n\n[연구자 수정 요청·관점 — 반드시 반영]\n${note||"(없음)"}\n\n위 표를 요청대로 고치세요.`:`[연구자가 원하는 표]\n${desc}\n\n이 설명대로 학술 논문에 넣을 표를 만드세요.`}
+규칙:
+- 원고·문헌·연구 설계에 있는 사실만 씁니다. 모르는 값은 지어내지 말고 "확인 필요"라고 적습니다.
+- 첫 행은 머리줄입니다. 칸은 짧고 명확하게(한 칸 40자 이내) 씁니다. 행은 3~15개 정도로 합니다.
+- 문헌에서 가져온 내용이면 마지막 열에 "근거"를 두고 저자(연도)를 적습니다.
+- 표 제목은 "표 1." 같은 번호 없이 내용만 씁니다.
+반드시 JSON만: {"caption":"표 제목","rows":[["머리1","머리2"],["값","값"]],"note":"연구자가 확인할 점(한두 문장, 없으면 빈 문자열)"}`;
+  const r=parseJSON(await callClaude(p,4000));if(!r||!Array.isArray(r.rows)||!r.rows.length)throw new Error("AI가 표를 돌려주지 않았습니다.");
+  const C=Math.max(...r.rows.map(x=>x.length));return {cap:String(r.caption||"").trim(),rows:r.rows.map(x=>{const a=x.map(c=>String(c??""));while(a.length<C)a.push("");return a;}),note:String(r.note||"")};}
+tableDialog=function(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()):null,cap=ex?ex.cap:"",aiNote="",hist=[];let mode=G.apiKey?"ai":"manual";
+  const m=modal(`<div class="awm-h"><h2>${ex?"표 고치기":"표 만들기"}</h2><button class="awm-x" aria-label="닫기">×</button></div>
+   <div class="tbmode" role="tablist"><button type="button" role="tab" data-tm="ai">✦ AI로 만들기</button><button type="button" role="tab" data-tm="manual">✎ 직접 만들기</button></div>
+   <div id="tb_body"></div>
+   <div class="awm-a"><span class="hint" id="tb_msg" role="status"></span><button class="btn" data-x>취소</button><button class="btn primary" id="tb_ok">${ex?"표 바꾸기":"원고에 넣기"}</button></div>`);
+  const msg=t=>{$("#tb_msg").textContent=t||"";};
+  const close=()=>m.remove();m.querySelector(".awm-x").onclick=m.querySelector("[data-x]").onclick=close;
+  const draw=()=>{m.querySelectorAll("[data-tm]").forEach(b=>{b.classList.toggle("on",b.dataset.tm===mode);b.setAttribute("aria-selected",b.dataset.tm===mode);});const B=$("#tb_body");
+    if(mode==="ai"){B.innerHTML=`${!rows?`<label for="tb_desc">어떤 표를 만들까요?</label><textarea id="tb_desc" rows="4" placeholder="예: 『Dictionarium』과 『Phép giảng tám ngày』를 간행연도·간행지·언어 구성·분량·성격으로 비교하는 표. 근거 문헌도 함께.">${esc(TBD.desc)}</textarea>
+        <div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn primary btn-ai" id="tb_gen" ${G.apiKey?"":"disabled"}>✦ AI로 표 만들기</button></div><p class="hint">AI가 이 장의 설계·앞뒤 원고·연결된 문헌을 보고 표를 만듭니다. 모르는 값은 "확인 필요"로 남깁니다.</p>`
+       :`<div class="tbpv-wrap"><div class="row" style="justify-content:space-between;align-items:center"><b>미리보기</b><span class="row" style="gap:6px">${hist.length?`<button type="button" class="btn sm" id="tb_undo">이전 표로</button>`:""}<button type="button" class="btn sm" id="tb_tomanual">✎ 직접 고치기</button></span></div>${tblPreviewHTML(cap,rows)}${aiNote?`<p class="notice">${esc(aiNote)}</p>`:""}</div>
+        <label for="tb_note">관점·수정 요청을 넣어 다시 만들기</label><textarea id="tb_note" rows="3" placeholder="예: '분량' 열은 빼고 '번역 방식' 열을 넣어 달라. 행 순서를 간행연도순으로.">${esc(TBD.note)}</textarea>
+        <div class="row" style="justify-content:space-between;margin-top:8px;gap:8px"><button type="button" class="btn sm" id="tb_new">새로 만들기</button><button type="button" class="btn btn-ai" id="tb_regen" ${G.apiKey?"":"disabled"}>✦ 요청대로 다시 만들기</button></div>`}`;
+      const d=$("#tb_desc");if(d)d.oninput=()=>{TBD.desc=d.value;};const n=$("#tb_note");if(n)n.oninput=()=>{TBD.note=n.value;};
+      const run=async(btn,fn)=>{btn.disabled=true;const t=btn.textContent;btn.textContent="AI가 표를 만드는 중…";msg("");try{const r=await fn();if(rows)hist.push({cap,rows:rows.map(x=>x.slice())});rows=r.rows;cap=r.cap||cap;aiNote=r.note;msg("미리보기를 확인하고 원고에 넣거나, 요청을 적어 다시 만들 수 있습니다.");draw();}catch(e){msg("실패: "+e.message);btn.disabled=false;btn.textContent=t;}};
+      const g=$("#tb_gen");if(g)g.onclick=()=>{if(!TBD.desc.trim())return msg("어떤 표를 만들지 적어 주세요.");run(g,()=>tblAI(ta,TBD.desc.trim()));};
+      const rg=$("#tb_regen");if(rg)rg.onclick=()=>{if(!TBD.note.trim())return msg("어떻게 고칠지 적어 주세요.");run(rg,async()=>{const r=await tblAI(ta,"",{cap,rows},TBD.note.trim());TBD.note="";return r;});};
+      const tm=$("#tb_tomanual");if(tm)tm.onclick=()=>{mode="manual";draw();};
+      const un=$("#tb_undo");if(un)un.onclick=()=>{const h=hist.pop();if(h){rows=h.rows;cap=h.cap;aiNote="";draw();}};
+      const nw=$("#tb_new");if(nw)nw.onclick=()=>{if(rows)hist.push({cap,rows:rows.map(x=>x.slice())});rows=null;aiNote="";draw();};}
+    else{if(!rows)rows=[["항목","내용","비고"],["","",""],["","",""]];const C=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<C)r.push("");return r;});
+      B.innerHTML=`<label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="예: 『Dictionarium』의 판본별 서지 사항" value="${esc(cap)}">
+       <div class="tb-tools"><span>행 <button class="btn sm" data-tb="r-">−</button><b>${rows.length}</b><button class="btn sm" data-tb="r+">＋</button></span><span>열 <button class="btn sm" data-tb="c-">−</button><b>${C}</b><button class="btn sm" data-tb="c+">＋</button></span><span class="hint">첫 줄은 머리줄(굵게)로 나옵니다</span></div>
+       <div class="tb-grid" style="grid-template-columns:repeat(${C},minmax(90px,1fr))">${rows.map((r,ri)=>r.map((c,ci)=>`<input class="${ri?"":"th"}" data-rc="${ri},${ci}" value="${esc(c)}" aria-label="${ri+1}행 ${ci+1}열">`).join("")).join("")}</div>
+       <details class="tb-paste"><summary>엑셀·한글·워드에서 복사한 표 붙여넣기</summary><textarea id="tb_paste" rows="4" placeholder="여기에 붙여넣으면 위 칸에 자동으로 채워집니다 (탭으로 나뉜 표, | 표 모두 가능)"></textarea></details>
+       <details class="tb-paste" open><summary>미리보기</summary><div id="tb_mpv">${tblPreviewHTML(cap,rows)}</div></details>`;
+      const pv=()=>{$("#tb_mpv").innerHTML=tblPreviewHTML(cap,rows);};
+      $("#tb_cap").oninput=e=>{cap=e.target.value;pv();};
+      m.querySelectorAll("[data-rc]").forEach(i=>i.oninput=()=>{const [r,c]=i.dataset.rc.split(",").map(Number);rows[r][c]=i.value;pv();});
+      m.querySelectorAll("[data-tb]").forEach(b=>b.onclick=()=>{const C=rows[0].length,a=b.dataset.tb;if(a==="r+")rows.push(Array(C).fill(""));if(a==="r-"&&rows.length>2)rows.pop();if(a==="c+")rows.forEach(r=>r.push(""));if(a==="c-"&&C>1)rows.forEach(r=>r.pop());draw();});
+      $("#tb_paste").oninput=e=>{const t=e.target.value.replace(/\r/g,"").trim();if(!t)return;let rr=/\|/.test(t.split("\n")[0])?parseTableRows(t.split("\n")):t.split("\n").map(l=>l.split("\t").map(x=>x.trim()));rr=rr.filter(r=>r.some(c=>c));if(rr.length){rows=rr;draw();toast(`${rows.length}행 ${rows[0].length}열 표를 채웠습니다.`);}};}
+    $("#tb_ok").disabled=!rows;};
+  m.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{mode=b.dataset.tm;draw();});
+  $("#tb_ok").onclick=()=>{if(!rows)return;const cl=c=>String(c||"").replace(/\|/g,"／").replace(/\n/g," ").trim();const C=rows[0].length;const md=rows.map(r=>"| "+r.map(cl).join(" | ")+" |");md.splice(1,0,"|"+Array(C).fill(" --- |").join(""));
+    insertAt(ta,`[표] ${String(cap||"").trim()}\n${md.join("\n")}`,ex?{start:ex.start,end:ex.end}:null);TBD.desc="";TBD.note="";close();toast(ex?"표를 고쳤습니다.":"표를 넣었습니다. 원고에서는 표 번호가 자동으로 붙습니다.");};
+  draw();};
+
+/* ===== p116: 자료 수집 > 자료 모으기 > (자료 검색 · 자료 가져오기) / 서가 관리 — 화면도 둘로 나눔 ===== */
+const CM={last:{search:"kci",import:"drive"}};
+const cmodeOf=t=>["kci","riss"].includes(t)?"search":"import";
+{const _r=renderMenu;renderMenu=function(){const x=_r.apply(this,arguments);try{const sub=document.querySelector("#menu .subnav");if(!sub)return x;
+  const md=cmodeOf(CTAB),inCol=current==="collect";
+  sub.innerHTML=`<button type="button" data-sv="collect" class="sv-grp" aria-current="false">자료 모으기</button>
+   <div class="subnav2" role="group" aria-label="자료 모으기 하위 메뉴"><button type="button" data-sv2="search" aria-current="${inCol&&md==="search"}">자료 검색</button><button type="button" data-sv2="import" aria-current="${inCol&&md==="import"}">자료 가져오기</button></div>
+   <button type="button" data-sv="manage" aria-current="${current==="manage"}">서가 관리</button>`;
+  const nav=v=>{try{closeNav();}catch(e){}if(current===v)render();else go(v);};
+  sub.querySelector('[data-sv="collect"]').onclick=()=>nav("collect");
+  sub.querySelector('[data-sv="manage"]').onclick=()=>nav("manage");
+  sub.querySelectorAll("[data-sv2]").forEach(b=>b.onclick=()=>{const m=b.dataset.sv2;if(cmodeOf(CTAB)!==m)CTAB=CM.last[m];nav("collect");});}catch(e){console.warn(e);}return x;};}
+{const _v=VIEWS.collect;VIEWS.collect=()=>{const md=cmodeOf(CTAB);CM.last[md]=CTAB;let h=_v();
+  const dropGroup=(h,cls)=>{const i=h.indexOf(`<div class="srcgroup ${cls}">`);if(i<0)return h;let d=0,j=i;const re=/<div\b|<\/div>/g;re.lastIndex=i;let m;while((m=re.exec(h))){if(m[0]==="</div>"){d--;if(d===0){j=m.index+6;break;}}else d++;}return h.slice(0,i)+h.slice(j);};
+  h=dropGroup(h,md==="search"?"sg-import":"sg-search");
+  h=h.replace(/<span class="sg-l">[\s\S]*?<\/span>(?=<div class="srctabs)/g,"");
+  if(md==="search")h=h.replace(/(data-src="kci"[^>]*>[\s\S]*?<span>)KCI(<\/span>)/,"$1KCI 검색$2").replace(/(data-src="riss"[^>]*>[\s\S]*?<span>)RISS(<\/span>)/,"$1RISS 검색$2");
+  h=h.replace(/<p[^>]*>학술자료를 모으고[\s\S]*?<\/p>/,"");h=h.replace(/<h1>자료 모으기<\/h1>/,`<h1>${md==="search"?"자료 검색":"자료 가져오기"}</h1>`);
+  h=h.replace(/(<h1>(?:자료 검색|자료 가져오기)<\/h1>)/,`$1<p class="hint cm-lead">${md==="search"?"KCI·RISS에서 논문을 찾아 서가에 넣습니다. 넣은 자료는 <b>서가 관리</b>에서 분류합니다.":"Obsidian·구글 드라이브·링크·엑셀·PDF·텍스트로 가지고 있는 자료를 들여옵니다. 들여온 자료는 <b>서가 관리</b>에서 분류합니다."}</p>`);
+  return h;};}
+/* 자료 검색·자료 가져오기 화면은 사이드바 하위 메뉴에 아이콘이 없으니 제목 아이콘도 빼기 */
+{const _d=decorateTitle;decorateTitle=function(){if(current==="collect")return;return _d.apply(this,arguments);};}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);if(current==="collect")document.querySelectorAll("#view h1 .ptico").forEach(e=>e.remove());return x;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
