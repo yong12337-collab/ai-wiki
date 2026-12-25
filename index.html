@@ -1963,6 +1963,17 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .mvl li{font-size:.83rem;color:#333;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mvl em{font-style:normal;font-size:.72rem;color:#2F5FB8;background:#F2F7FE;border-radius:5px;padding:0 5px;margin-right:5px}
 td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
+.stb{border:0;background:none;cursor:pointer;font-size:1.35rem;line-height:1;color:#C9C9C9;padding:2px 4px;border-radius:6px;position:relative}
+.stb:hover{color:#E0A800;background:#FFF8E1}.stb.on{color:#F2B705}
+.stb-sm{font-size:1.1rem;margin-right:4px;vertical-align:-1px}
+.acst{width:44px;text-align:center}.sthd{color:#F2B705;cursor:help}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:260px;white-space:normal;text-align:left;background:#2B2B2B;color:#fff;font-size:.78rem;font-weight:400;line-height:1.5;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.bibbtn{font-size:.75rem}
+.bibgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;min-width:min(560px,80vw)}
+.bibgrid label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:#555}.bibgrid .bibw{grid-column:1/-1}
+.bibgrid input,.bibgrid select,.bibgrid textarea{font:inherit;font-size:.92rem;color:#111}
+#dlg #bib_ok{background:#E9F7F0;color:#1F7A4D;border:1px solid #BFE5CF}#dlg #bib_ok:hover{background:#DDF2E7}
 </style></head>
 <body>
 <div class="app">
@@ -9169,6 +9180,70 @@ function myViewCell(p){const I=myViewInfo(p);if(!I.any)return `<span class="mvc 
   x.mine=I.memos.map(a=>String(a.memo).trim()).concat(I.memos.length?[]:I.mv?[I.mv]:[]).join(" / ");});return o;};}
 SH_COLS.splice(SH_COLS.findIndex(c=>c[0]==="note")+1,0,["mine","나의 관점",40]);
 {const _t=shText;shText=(rows,sel)=>{let t=_t(rows,sel);rows.forEach(o=>{if(!o.mine)return;t=t.replace(new RegExp(`(${o.n}\\. [^\\n]*\\n(?:   [^\\n]*\\n?)*)`),m=>m.replace(/\n?$/,"")+`\n   나의 관점: ${o.mine}\n`);});return t;};}
+
+/* ===== p125: ① 쓰임(핵심/일반) 대신 ★ 별표 — 관련도 등급은 그대로 ② '종합·연구 공백' 탭 없앰 ③ 서가 관리에서 서지 정보 직접 수정 ===== */
+const STAR_TIP="글 작성에 가장 중요하다고 생각하는 자료를 체크합니다. 별표한 자료를 주로 참고하고, 나머지도 관련도에 따라 함께 참고합니다.";
+const isStar=p=>!!(p.in_topic||p.topic_set);
+async function setStar(p,on){if(on){p.topic_final=p.topic_final||tpName(p)||"핵심";p.topic_set=true;p.in_topic=true;if(p.decision!=="채택")p.decision="채택";addHistory(p,"별표","","★","연구자");}else{p.topic_set=false;p.in_topic=false;addHistory(p,"별표","★","","연구자");}}
+acUse=function(p){if(p.decision==="제외")return ["ex","제외"];if(isStar(p))return ["core","★ 별표"];return ["gen","참고"];};
+const starBtn=(p,cls)=>`<button class="stb ${cls||""} ${isStar(p)?"on":""}" data-star="${p.id}" aria-pressed="${isStar(p)}" aria-label="${isStar(p)?"별표 해제":"별표"}" data-tip="${STAR_TIP}">${isStar(p)?"★":"☆"}</button>`;
+function bindStars(after){document.querySelectorAll("#view [data-star]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const p=S.items.find(i=>i.id===b.dataset.star);if(!p)return;if(p.decision==="제외")return toast("제외한 자료입니다. 먼저 제외를 풀어 주세요.");await setStar(p,!isStar(p));await flush();after();});}
+/* ② 종합·연구 공백 탭 제거 */
+HUBS.reading.tabs=HUBS.reading.tabs.filter(t=>t[0]!=="synth");{const i=READ_HUB.indexOf("synth");if(i>=0)READ_HUB.splice(i,1);}
+{const _g=go;go=function(v){if(v==="synth")v="adash";return _g.apply(this,[v].concat([].slice.call(arguments,1)));};}
+/* ① AI 분류 화면 다시 그림 */
+VIEWS.acls=()=>{const all=papers(),done=all.filter(p=>p.relevance).length,star=all.filter(p=>isStar(p)&&p.decision!=="제외").length,ex=all.filter(p=>p.decision==="제외").length,R=acRows();
+  const bandChip=p=>{const b=BAND(p.relevance);const c={"높음":"hi","중간":"mid","낮음":"lo"}[b]||"none";return `<span class="acb acb-${c}">${p.relevance?`${b} ${p.relevance}`:"미분류"}</span>`;};
+  const rows=R.map(p=>{const ex=p.decision==="제외";return `<tr data-acid="${p.id}" class="${ex?"acr-ex":""}"><td class="acck"><input type="checkbox" data-acck="${p.id}" ${AC.sel.has(p.id)?"checked":""} aria-label="선택"></td>
+    <td class="acst">${ex?`<span class="acu acu-ex">제외</span>`:starBtn(p)}</td>
+    <td class="actt"><b>${esc(p.title||"(제목 없음)")}</b><small>${esc([p.authors,p.year,p.journal].filter(Boolean).join(" · "))}</small></td>
+    <td>${bandChip(p)}</td><td class="acrs">${esc(p.relevance_reason||"")}</td></tr>`;}).join("");
+  return hubHeader("acls","")+`<div class="acgrid">
+  <section class="card acbox"><h2><span class="acn">1</span>AI가 등급 나누기</h2><p class="hint">선택한 자료(없으면 아직 분류하지 않은 자료 전체)를 AI가 연구 설계·원문과 견주어 관련도 <b>높음·중간·낮음</b>으로 나누고, 그렇게 판단한 이유를 비고에 적습니다. 등급은 고칠 수 있습니다.</p>
+   <div class="row"><button class="btn primary" id="ac_cls">AI 분류하기</button><button class="btn danger" id="ac_reset">분류 초기화</button><span class="hint" id="ac_prog">분류 ${done}/${all.length}편</span></div>
+   <div class="row"><select id="ac_setband" style="width:auto"><option value="">선택한 자료의 관련도 고치기…</option><option value="5">높음 5</option><option value="4">높음 4</option><option value="3">중간 3</option><option value="2">낮음 2</option><option value="1">낮음 1</option></select><button class="btn" id="ac_band_ok">적용</button></div></section>
+  <section class="card acbox"><h2><span class="acn">2</span>주로 참고할 자료에 ★</h2><p class="hint">글 작성에 가장 중요하다고 생각하는 자료에 <b>★</b>를 누르세요. 별표한 자료를 <b>주로</b> 참고하고, 나머지도 관련도에 따라 <b>함께</b> 참고해 씁니다. 아예 쓰지 않을 자료만 <b>제외</b>하세요.</p>
+   <div class="row"><button class="btn" id="ac_staron" data-tip="${STAR_TIP}">★ 선택한 자료 별표</button><button class="btn" id="ac_staroff">별표 해제</button><span class="acsep"></span><button class="btn" id="ac_ex">제외</button><button class="btn" id="ac_unex">제외 풀기</button></div></section></div>
+  <section class="card"><div class="row acbar"><b>${all.length}편</b><span class="hint">★ ${star} · 참고 ${all.length-star-ex} · 제외 ${ex}</span><span class="hint" id="ac_selc">${AC.sel.size}편 선택</span>
+   <select id="ac_band" style="width:auto;margin-left:auto">${[["","관련도 전체"],["높음","높음"],["중간","중간"],["낮음","낮음"],["0","미분류"]].map(([v,l])=>`<option value="${v}" ${AC.band===v?"selected":""}>${l}</option>`).join("")}</select></div>
+   ${R.length?`<div class="actw"><table class="actbl"><thead><tr><th><input type="checkbox" id="ac_all" aria-label="모두 선택"></th><th><span class="sthd" data-tip="${STAR_TIP}">★</span></th><th>자료</th><th>관련도</th><th>AI 비고</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="hint">${all.length?"이 관련도의 자료가 없습니다.":"서가에 자료가 없습니다. 자료 수집에서 먼저 모으세요."}</p>`}
+   <div class="row" style="margin-top:12px"><span class="hint">별표한 자료부터 읽어 보세요.</span><button class="btn" id="ac_next" style="margin-left:auto">원문 읽기로 →</button></div></section>`;};
+BIND.acls=()=>{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  document.querySelectorAll("#view [data-hub]").forEach(b=>b.onclick=()=>{if(b.dataset.hub!==current)go(b.dataset.hub);});
+  const tg=()=>papers().filter(p=>AC.sel.has(p.id));const need=m=>{const l=tg();if(!l.length)toast(m);return l;};
+  const mark=async(l,fn,msg)=>{for(const p of l)await fn(p);AC.sel.clear();await flush();toast(msg);rer();};
+  document.querySelectorAll("[data-acck]").forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{c.checked?AC.sel.add(c.dataset.acck):AC.sel.delete(c.dataset.acck);const s=$("#ac_selc");if(s)s.textContent=AC.sel.size+"편 선택";};});
+  const al=$("#ac_all");if(al)al.onchange=()=>{acRows().forEach(p=>al.checked?AC.sel.add(p.id):AC.sel.delete(p.id));rer();};
+  document.querySelectorAll("tr[data-acid]").forEach(r=>r.onclick=()=>openItem(r.dataset.acid));bindStars(rer);
+  $("#ac_band").onchange=e=>{AC.band=e.target.value;rer();};
+  $("#ac_cls").onclick=async()=>{let l=tg();if(!l.length){l=papers().filter(p=>!p.relevance||p.cls_by==="규칙");if(!l.length)return toast("다시 분류할 자료를 선택하세요.");if(!confirm(`선택한 자료가 없어 아직 분류하지 않은 ${l.length}편을 AI로 분류할까요?`))return;}
+    const pr=$("#ac_prog"),b=$("#ac_cls");b.disabled=true;try{await runClassification(l,(d,t)=>{if(pr)pr.textContent=typeof d==="string"?d:`분류 중… ${d}/${t}`;});toast(`${l.length}편을 분류했습니다. 비고에서 이유를 확인하세요.`);}catch(e){toast("분류 오류: "+e.message);}finally{b.disabled=false;await flush();rer();}};
+  $("#ac_reset").onclick=async()=>{let l=tg();const allx=!l.length;if(allx)l=papers();if(!l.length)return;if(!confirm(`${allx?"전체":"선택한"} ${l.length}편의 관련도 등급을 초기화할까요? (별표·제외는 유지)`))return;
+    l.forEach(p=>{addHistory(p,"상태",p.cls_state,"미분류","연구자","분류 초기화");Object.assign(p,{relevance:0,relevance_reason:"",cls_state:"미분류",cls_by:"",role_ai:"",role_reason:""});});AC.sel.clear();await flush();toast(`${l.length}편을 초기화했습니다.`);rer();};
+  $("#ac_band_ok").onclick=async()=>{const v=+$("#ac_setband").value;const l=need("관련도를 고칠 자료를 선택하세요.");if(!l.length)return;if(!v)return toast("관련도를 고르세요.");await mark(l,p=>{addHistory(p,"관련도",String(p.relevance||""),String(v),"연구자","집필자 분류");p.relevance=v;p.cls_by="연구자";},`${l.length}편을 '${BAND(v)}'(으)로 정했습니다.`);};
+  $("#ac_staron").onclick=async()=>{const l=need("별표할 자료를 선택하세요.").filter(p=>p.decision!=="제외");if(!l.length)return;await mark(l,p=>setStar(p,true),`${l.length}편에 별표했습니다.`);};
+  $("#ac_staroff").onclick=async()=>{const l=need("별표를 뺄 자료를 선택하세요.");if(!l.length)return;await mark(l,p=>setStar(p,false),`${l.length}편의 별표를 뺐습니다.`);};
+  $("#ac_ex").onclick=async()=>{const l=need("제외할 자료를 선택하세요.");if(!l.length)return;await mark(l,p=>{addHistory(p,"판단",p.decision,"제외","연구자");p.decision="제외";p.topic_set=false;p.in_topic=false;},`${l.length}편을 제외했습니다. '제외 풀기'로 되돌릴 수 있습니다.`);};
+  $("#ac_unex").onclick=async()=>{const l=need("제외를 풀 자료를 선택하세요.").filter(p=>p.decision==="제외");if(!l.length)return toast("선택한 자료 중 제외된 자료가 없습니다.");await mark(l,p=>{addHistory(p,"판단","제외","채택","연구자");p.decision="채택";},`${l.length}편의 제외를 풀었습니다.`);};
+  $("#ac_next").onclick=()=>go("reading");};
+CTAB_DEF.acls[1]="관련도 등급·★ 별표";HUBS.reading.tabs.forEach(t=>{if(t[0]==="acls")t[2]="관련도 등급·★ 별표";});
+/* 서가 관리: 제목 옆 ★ · 서지 수정 버튼 */
+const BIB_F=[["title","제목","text",""],["authors","저자","text","여러 명이면 쉼표로"],["year","발행연도","text",""],["journal","학술지·출판사","text",""],["volume","권","text",""],["issue","호","text",""],["pages","쪽","text","예: 12-34"],["publisher","발행기관","text",""],["doc_type","유형","sel",""],["doi","DOI","text",""],["url","URL","text",""]];
+function bibEdit(id){const p=S.items.find(i=>i.id===id);if(!p)return;const T=["학술지 논문","학위논문","연구보고서","단행본","학술대회 발표","기사·기타"];
+  $("#dlgBody").innerHTML=`<h2>서지 정보 수정</h2><p class="hint" style="margin-top:-6px">잘못 들어간 제목·저자·연도 등을 고치세요. 저장하면 참고문헌과 본문 인용에도 그대로 반영됩니다.</p>
+  <div class="bibgrid">${BIB_F.map(([k,l,t,ph])=>`<label class="${k==="title"||k==="url"?"bibw":""}"><span>${l}</span>${t==="sel"?`<select data-bib="${k}"><option value="">-</option>${T.map(x=>`<option ${p[k]===x?"selected":""}>${x}</option>`).join("")}</select>`:k==="title"?`<textarea data-bib="${k}" rows="2">${esc(p[k]||"")}</textarea>`:`<input data-bib="${k}" value="${esc(p[k]||"")}" placeholder="${ph}">`}</label>`).join("")}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px"><button class="btn" id="bib_x">취소</button><button class="btn primary" id="bib_ok">저장</button></div>`;
+  $("#dlg").showModal();$("#bib_x").onclick=()=>$("#dlg").close();
+  $("#bib_ok").onclick=async()=>{let n=0;document.querySelectorAll("[data-bib]").forEach(f=>{const k=f.dataset.bib,v=String(f.value||"").trim();if(k==="title"&&!v)return;if(String(p[k]||"")!==v){addHistory(p,"서지",String(p[k]||""),v,"연구자",BIB_F.find(x=>x[0]===k)[1]+" 수정");p[k]=v;n++;}});
+    if(n){p.bib_by="연구자";p.bib_fixed=true;}$("#dlg").close();await flush();toast(n?`서지 정보 ${n}곳을 고쳤습니다.`:"바뀐 내용이 없습니다.");const y=window.scrollY;render();window.scrollTo(0,y);};}
+{const _b=BIND.manage;BIND.manage=function(){const r=_b.apply(this,arguments);try{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  document.querySelectorAll("#view tr[data-mg]").forEach(tr=>{const p=S.items.find(i=>i.id===tr.dataset.mg);const b=tr.querySelector("b.t");if(!p||!b||tr.querySelector(".stb"))return;
+    if(p.decision!=="제외")b.insertAdjacentHTML("beforebegin",starBtn(p,"stb-sm"));
+    const rd=tr.querySelector(".rdopen")||b;rd.insertAdjacentHTML("afterend",` <button class="fopen bibbtn" data-bibed="${p.id}" title="제목·저자·연도 등 서지 정보 고치기">서지 수정</button>`);});
+  document.querySelectorAll("#view .gcard[data-id], #view [data-gid]").forEach(()=>{});
+  document.querySelectorAll("#view [data-bibed]").forEach(b=>b.onclick=e=>{e.stopPropagation();bibEdit(b.dataset.bibed);});bindStars(rer);}catch(e){console.warn(e);}return r;};}
+/* 상세 창에서도 서지 수정 */
+{const _o=openItem;openItem=function(id){const r=_o.apply(this,arguments);try{const h=document.querySelector("#dlgBody h2");if(h&&!document.querySelector("#dlgBody .bibbtn2")){h.insertAdjacentHTML("afterend",`<button class="btn bibbtn2" style="margin:-4px 0 10px">서지 정보 수정</button>`);document.querySelector("#dlgBody .bibbtn2").onclick=()=>bibEdit(id);}}catch(e){}return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
