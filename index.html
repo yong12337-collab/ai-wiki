@@ -1992,6 +1992,11 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 #view .srcgroup{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
 .etcin{margin-top:6px;width:100%}
 .row .etcin,#dlgBody .row .etcin{width:auto;min-width:200px;margin:0 0 0 6px}
+#view table.mgt thead th{background:#EFECE5!important;color:#3B3A36}
+.tyc{display:inline-block;padding:2px 8px;border-radius:999px;background:#EEF3FA;color:#2F5FB8;font-size:.76rem;font-weight:600;white-space:nowrap}
+.tyc-etc{background:#F4EEFB;color:#6B46B0}.tyc-no{background:#fff;color:#A0A0A0;border:1px dashed #D0D0D0}
+td.tytd{white-space:nowrap}
+#mg_type{width:auto}
 </style></head>
 <body>
 <div class="app">
@@ -9443,6 +9448,28 @@ function etcize(sel,cur){if(!sel||sel.dataset.etc)return;sel.dataset.etc="1";cur
 {const _b=bibEdit;bibEdit=function(id){const r=_b.apply(this,arguments);try{const it=S.items.find(i=>i.id===id);const sel=document.querySelector('#dlgBody [data-bib="doc_type"]');if(sel&&it&&it.doc_type&&![...sel.options].some(o=>o.value===it.doc_type)&&!/^기타/.test(it.doc_type)){const o=document.createElement("option");o.textContent=it.doc_type;sel.insertBefore(o,sel.options[1]);sel.value=it.doc_type;}etcize(sel,it&&it.doc_type);
   const ok=$("#bib_ok");if(ok&&it){const f=ok.onclick;ok.onclick=async()=>{const before=it.doc_type;await f();if(it.doc_type!==before)it.doc_type_state=it.doc_type?"연구자확정":"미확인";};}}catch(e){}return r;};}
 {const _b=PANES.text.bind;PANES.text.bind=function(){const r=_b.apply(this,arguments);try{etcize($("#tx_type"),"");}catch(e){}return r;};}
+
+/* ===== p136: 자료 유형을 데이터에서 그대로 — '기타(서평)' 같은 직접 입력 유형도 목록·필터에 나옴 · 서가 관리에 유형 칸·유형 필터·유형별 정렬 ===== */
+const TYPE_ORDER=["학술지 논문","학위논문","단행본","연구보고서","학술대회 발표","웹 자료","기사·기타"];
+function typeLabel(p){return String(p.doc_type||"").trim()||"미확인";}
+function typesInUse(){const set=new Set(papers().map(typeLabel));const std=TYPE_ORDER.filter(t=>set.has(t));const etc=[...set].filter(t=>!TYPE_ORDER.includes(t)&&t!=="미확인").sort((a,b)=>a.localeCompare(b,"ko"));return [...std,...etc,...(set.has("미확인")?["미확인"]:[])];}
+const typeRank=t=>{const i=TYPE_ORDER.indexOf(t);return i>=0?i:t==="미확인"?99:50;};
+/* 원문 읽기 등 LIT_TYPES 기반 목록에 직접 입력 유형도 넣음 */
+function syncLitTypes(){try{if(!S)return;papers().forEach(p=>{const t=typeLabel(p);if(t!=="미확인"&&!LIT_TYPES.includes(t))LIT_TYPES.splice(Math.max(0,LIT_TYPES.indexOf("미확인")),0,t);});}catch(e){}}
+{const _r=render;render=function(){syncLitTypes();return _r.apply(this,arguments);};}
+/* 서가 관리: 유형 필터 + 유형별 정렬 */
+if(typeof MG.type==="undefined")MG.type="all";
+{const _l=mgList;mgList=function(){let L=_l.apply(this,arguments);if(MG.type&&MG.type!=="all")L=L.filter(p=>typeLabel(p)===MG.type);
+  if(MG.sort==="type")L=L.slice().sort((a,b)=>typeRank(typeLabel(a))-typeRank(typeLabel(b))||typeLabel(a).localeCompare(typeLabel(b),"ko")||(b.relevance||0)-(a.relevance||0));return L;};}
+{const _v=VIEWS.manage;VIEWS.manage=()=>{let h=_v();const T=typesInUse();if(MG.type!=="all"&&!T.includes(MG.type))MG.type="all";
+  const cnt=t=>papers().filter(p=>typeLabel(p)===t).length;
+  h=h.replace('<select id="mg_band">',`<select id="mg_type" aria-label="자료 유형">${[["all","유형 전체"],...T.map(t=>[t,`${t} (${cnt(t)})`])].map(([v,l])=>`<option value="${esc(v)}" ${MG.type===v?"selected":""}>${esc(l)}</option>`).join("")}</select><select id="mg_band">`);
+  h=h.replace(/(<select id="mg_sort">[\s\S]*?)(<\/select>)/,(m,a,b)=>a+`<option value="type" ${MG.sort==="type"?"selected":""}>유형별</option>`+b);return h;};}
+{const _b=BIND.manage;BIND.manage=function(){const r=_b.apply(this,arguments);try{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  const ts=$("#mg_type");if(ts)ts.onchange=e=>{MG.type=e.target.value;rer();};
+  const t=document.querySelector("#view table.mgt");if(t&&!t.querySelector("th.tyth")){const ths=[...t.querySelectorAll("thead th")];const yi=ths.findIndex(th=>/발행/.test(th.textContent));if(yi>=0){const th=document.createElement("th");th.className="tyth";th.textContent="유형";ths[yi].insertAdjacentElement("afterend",th);
+    t.querySelectorAll("tbody tr[data-mg]").forEach(tr=>{const p=S.items.find(i=>i.id===tr.dataset.mg);const td=document.createElement("td");td.className="tytd";const lb=p?typeLabel(p):"";td.innerHTML=p?`<span class="tyc ${lb==="미확인"?"tyc-no":/^기타/.test(lb)||!TYPE_ORDER.includes(lb)?"tyc-etc":""}">${esc(lb)}</span>`:"";if(tr.children[yi])tr.children[yi].insertAdjacentElement("afterend",td);});
+    t.querySelectorAll("tbody td[colspan]").forEach(td=>td.colSpan=+td.colSpan+1);}}}catch(e){console.warn(e);}return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
