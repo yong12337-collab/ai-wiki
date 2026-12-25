@@ -1931,6 +1931,23 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 #menu .subnav .sv-grp{display:flex;align-items:center;gap:4px}
 #menu .subnav2[hidden]{display:none!important}
 .subchev2{display:inline-block;width:12px;font-size:10px;color:#9A968E}
+.acgrid{display:grid;grid-template-columns:1fr 1.75fr;gap:16px;margin-bottom:16px}
+@media(max-width:1000px){.acgrid{grid-template-columns:1fr}}
+.acbox{margin:0}.acbox h2{display:flex;align-items:center;gap:8px;font-size:1.05rem}
+.acn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E9F7F0;color:#2E8B5E;font-size:.8rem;font-weight:700}
+.acbox .row{flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.acsep{width:1px;height:26px;background:var(--line,#e5e5e5);margin:0 4px}
+.acbar{gap:12px;align-items:center;margin-bottom:10px}
+.actw{overflow-x:auto}.actbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.actbl th{text-align:left;font-weight:600;color:#666;font-size:.8rem;padding:8px;border-bottom:1px solid #eee;white-space:nowrap}
+.actbl td{padding:10px 8px;border-bottom:1px solid #f1f1f1;vertical-align:top}
+.actbl tbody tr{cursor:pointer}.actbl tbody tr:hover{background:#FAFAF7}
+.actt b{display:block;font-weight:600}.actt small{color:#888}.acrs{color:#555;font-size:.83rem;max-width:420px}
+.acck{width:28px}.acr-ex{opacity:.55}
+.acb,.acu{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.acb-hi{background:#E9F7F0;color:#1F7A4D}.acb-mid{background:#FFF4E0;color:#A36A08}.acb-lo{background:#F3F3F1;color:#777}.acb-none{background:#fff;color:#999;border:1px dashed #ccc}
+.acu-core{background:#EAF1FD;color:#2F5FB8}.acu-gen{background:#F5F5F2;color:#555}.acu-ex{background:#FDECEC;color:#B54141}
+.acmove{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#F6FAF7;border:1px solid #DCEFE3;font-size:.9rem;color:#355}
+.acmove a{color:#2E8B5E;font-weight:600}
 </style></head>
 <body>
 <div class="app">
@@ -8958,6 +8975,61 @@ const NV={l1:false,l2:false,last:""};
   pb.onclick=()=>{NV.l1=!NV.l1;if(!NV.l1)NV.l2=false;apply();};
   if(grp)grp.onclick=()=>{NV.l2=!NV.l2;apply();};}catch(e){console.warn(e);}return x;};}
 {const _v=VIEWS.topics;if(_v)VIEWS.topics=()=>_v().replace(/판단하기에서/g,"서가 관리에서").replace(/판단하기로 →/g,"서가 관리로 →").replace(/판단하기/g,"서가 관리");}
+
+/* ===== p119: 자료 분석의 '토픽·방향' 탭 없앰 — 토픽 지정은 서가 관리에서(선택), AI 집필은 토픽 자료를 주 근거·나머지를 일반 참고로 씀 ===== */
+HUBS.reading.tabs=HUBS.reading.tabs.filter(t=>t[0]!=="topics");
+{const i=READ_HUB.indexOf("topics");if(i>=0)READ_HUB.splice(i,1);}
+{const _g=go;go=function(v){if(v==="topics")v="reading";return _g.apply(this,[v].concat([].slice.call(arguments,1)));};}
+{const _t=toast;toast=function(m){if(typeof m==="string")m=m.replace("토픽·방향에서 확인하세요.","자료 분석으로 넘어갑니다.").replace(/토픽·방향/g,"서가 관리");return _t.apply(this,[m].concat([].slice.call(arguments,1)));};}
+{const _v=VIEWS.manage;VIEWS.manage=()=>_v().replace(/토픽·방향(으로|에서)?/g,"자료 분석$1");}
+
+/* ===== p120: 'AI 분류'를 서가 관리에서 자료 분석의 첫 탭으로 옮김 — 관련도 등급 → 쓰임(핵심·일반·제외) 결정 → 원문 읽기 흐름 ===== */
+CTAB_DEF.acls=["AI 분류","관련도 등급·쓰임 정하기",CTI("#2E8B5E","#E9F7F0",'<path d="M4 5.5h16l-6 7v6l-4-2v-4z" fill="BG"/><path d="M17.5 3.2l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6z" fill="#2E8B5E" stroke="none"/>')];
+if(!HUBS.reading.tabs.some(t=>t[0]==="acls"))HUBS.reading.tabs.unshift(["acls","AI 분류","관련도 등급·쓰임 정하기"]);
+if(!READ_HUB.includes("acls"))READ_HUB.push("acls");SUBVIEW.acls="reading";VIEW_L.acls="자료 분석";
+{const _g=go;go=function(v){if(v==="topics")v="acls";return _g.apply(this,[v].concat([].slice.call(arguments,1)));};}
+const AC={sel:new Set(),band:"",busy:false};
+function acUse(p){if(p.decision==="제외")return ["ex","제외 · 쓰지 않음"];if(p.in_topic||p.topic_set)return ["core","핵심 자료"];return ["gen","일반 참고"];}
+function acRows(){const order={core:0,gen:1,ex:2};let L=papers().slice();
+  if(AC.band)L=L.filter(p=>AC.band==="0"?!p.relevance:BAND(p.relevance)===AC.band);
+  return L.sort((a,b)=>order[acUse(a)[0]]-order[acUse(b)[0]]||(b.relevance||0)-(a.relevance||0));}
+VIEWS.acls=()=>{const all=papers(),done=all.filter(p=>p.relevance).length,core=all.filter(p=>acUse(p)[0]==="core").length,ex=all.filter(p=>p.decision==="제외").length,R=acRows();
+  const bandChip=p=>{const b=BAND(p.relevance);const c={"높음":"hi","중간":"mid","낮음":"lo"}[b]||"none";return `<span class="acb acb-${c}">${b}${p.relevance?` ${p.relevance}`:""}</span>`;};
+  const rows=R.map(p=>{const u=acUse(p);return `<tr data-acid="${p.id}" class="acr-${u[0]}"><td class="acck"><input type="checkbox" data-acck="${p.id}" ${AC.sel.has(p.id)?"checked":""} aria-label="선택"></td>
+    <td class="actt"><b>${esc(p.title||"(제목 없음)")}</b><small>${esc([p.authors,p.year,p.journal].filter(Boolean).join(" · "))}</small></td>
+    <td>${bandChip(p)}</td><td><span class="acu acu-${u[0]}">${u[1]}</span></td>
+    <td class="acrs">${esc(p.relevance_reason||"")}${p.role_reason?`<div class="hint">역할: ${esc(p.role_reason)}</div>`:""}</td></tr>`;}).join("");
+  return hubHeader("acls","")+`<div class="acgrid">
+  <section class="card acbox"><h2><span class="acn">1</span>AI가 등급 나누기</h2><p class="hint">선택한 자료(없으면 아직 분류하지 않은 자료 전체)를 AI가 연구 주제와 견주어 관련도 <b>높음·중간·낮음</b>으로 나누고, 그렇게 판단한 이유를 비고에 적습니다.</p>
+   <div class="row"><button class="btn primary" id="ac_cls">AI 분류하기</button><button class="btn danger" id="ac_reset">분류 초기화</button><span class="hint" id="ac_prog">분류 ${done}/${all.length}편</span></div></section>
+  <section class="card acbox"><h2><span class="acn">2</span>내가 쓰임 정하기</h2><p class="hint">등급과 비고를 보고 정합니다. <b>핵심 자료</b>는 논지를 받치는 주 근거로, 나머지 채택 자료는 <b>일반 참고</b>(배경·선행연구·비교)로, <b>제외</b>한 자료는 집필에 쓰지 않습니다. 정하지 않으면 AI가 관련도로 골라 씁니다.</p>
+   <div class="row"><select id="ac_setband" style="width:auto"><option value="">관련도 고치기…</option><option value="5">높음 5</option><option value="4">높음 4</option><option value="3">중간 3</option><option value="2">낮음 2</option><option value="1">낮음 1</option></select><button class="btn" id="ac_band_ok">적용</button><span class="acsep"></span>
+   <button class="btn primary" id="ac_role">AI 추천대로 나누기</button><button class="btn" id="ac_core">핵심 자료로</button><button class="btn" id="ac_gen">일반 참고로</button><button class="btn" id="ac_ex">제외</button></div></section></div>
+  <section class="card"><div class="row acbar"><b>${all.length}편</b><span class="hint">핵심 ${core} · 일반 참고 ${all.length-core-ex} · 제외 ${ex}</span><span class="hint" id="ac_selc">${AC.sel.size}편 선택</span>
+   <select id="ac_band" style="width:auto;margin-left:auto">${[["","관련도 전체"],["높음","높음"],["중간","중간"],["낮음","낮음"],["0","미분류"]].map(([v,l])=>`<option value="${v}" ${AC.band===v?"selected":""}>${l}</option>`).join("")}</select></div>
+   ${R.length?`<div class="actw"><table class="actbl"><thead><tr><th><input type="checkbox" id="ac_all" aria-label="모두 선택"></th><th>자료</th><th>관련도</th><th>쓰임</th><th>AI 비고</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="hint">${all.length?"이 관련도의 자료가 없습니다.":"서가에 자료가 없습니다. 자료 수집에서 먼저 모으세요."}</p>`}
+   <div class="row" style="margin-top:12px"><span class="hint">쓰임을 정했으면 핵심 자료부터 읽어 보세요.</span><button class="btn" id="ac_next" style="margin-left:auto">원문 읽기로 →</button></div></section>`;};
+BIND.acls=()=>{const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y);};
+  const tg=()=>papers().filter(p=>AC.sel.has(p.id));const need=m=>{const l=tg();if(!l.length)toast(m);return l;};
+  const mark=async(l,fn,msg)=>{l.forEach(fn);AC.sel.clear();if(S.judgeSave)S.judgeSave.state="editing";await flush();toast(msg);rer();};
+  document.querySelectorAll("[data-acck]").forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{c.checked?AC.sel.add(c.dataset.acck):AC.sel.delete(c.dataset.acck);const s=$("#ac_selc");if(s)s.textContent=AC.sel.size+"편 선택";};});
+  const al=$("#ac_all");if(al)al.onchange=()=>{acRows().forEach(p=>al.checked?AC.sel.add(p.id):AC.sel.delete(p.id));rer();};
+  document.querySelectorAll("tr[data-acid]").forEach(r=>r.onclick=()=>openItem(r.dataset.acid));
+  $("#ac_band").onchange=e=>{AC.band=e.target.value;rer();};
+  $("#ac_cls").onclick=async()=>{let l=tg();if(!l.length){l=papers().filter(p=>!p.relevance||p.cls_by==="규칙");if(!l.length)return toast("다시 분류할 자료를 선택하세요.");if(!confirm(`선택한 자료가 없어 아직 분류하지 않은 ${l.length}편을 AI로 분류할까요?`))return;}
+    const pr=$("#ac_prog"),b=$("#ac_cls");b.disabled=true;try{await runClassification(l,(d,t)=>{if(pr)pr.textContent=typeof d==="string"?d:`분류 중… ${d}/${t}`;});toast(`${l.length}편을 분류했습니다. 비고에서 이유를 확인하세요.`);}catch(e){toast("분류 오류: "+e.message);}finally{b.disabled=false;await flush();rer();}};
+  $("#ac_reset").onclick=async()=>{let l=tg();const allx=!l.length;if(allx)l=papers();if(!l.length)return;if(!confirm(`${allx?"전체":"선택한"} ${l.length}편의 관련도와 쓰임을 초기화할까요? (제외 판단은 유지)`))return;
+    l.forEach(p=>{addHistory(p,"상태",p.cls_state,"미분류","연구자","분류 초기화");Object.assign(p,{relevance:0,relevance_reason:"",topic_set:false,in_topic:false,cls_state:"미분류",cls_by:"",role_ai:"",role_reason:""});if(p.decision==="채택")p.decision="미판단";});AC.sel.clear();await flush();toast(`${l.length}편을 초기화했습니다.`);rer();};
+  $("#ac_band_ok").onclick=async()=>{const v=+$("#ac_setband").value;const l=need("관련도를 고칠 자료를 선택하세요.");if(!l.length)return;if(!v)return toast("관련도를 고르세요.");await mark(l,p=>{addHistory(p,"관련도",String(p.relevance||""),String(v),"연구자","집필자 분류");p.relevance=v;p.cls_by="연구자";},`${l.length}편을 '${BAND(v)}'(으)로 정했습니다.`);};
+  $("#ac_role").onclick=async()=>{const b=$("#ac_role");await splitByRole(b);rer();};
+  $("#ac_core").onclick=async()=>{const l=need("핵심 자료로 정할 자료를 선택하세요.");if(!l.length)return;await mark(l,p=>{if(!p.in_topic)addHistory(p,"역할","일반 참고","핵심 자료","연구자");p.topic_final=p.topic_final||tpName(p)||"핵심";p.topic_set=true;p.in_topic=true;if(p.decision!=="채택")p.decision="채택";},`${l.length}편을 핵심 자료로 정했습니다.`);};
+  $("#ac_gen").onclick=async()=>{const l=need("일반 참고로 정할 자료를 선택하세요.");if(!l.length)return;await mark(l,p=>{p.topic_set=false;p.in_topic=false;if(p.decision!=="채택")p.decision="채택";},`${l.length}편을 일반 참고로 정했습니다.`);};
+  $("#ac_ex").onclick=async()=>{const l=need("제외할 자료를 선택하세요.");if(!l.length)return;await mark(l,p=>{addHistory(p,"판단",p.decision,"제외","연구자");p.decision="제외";p.topic_set=false;p.in_topic=false;},`${l.length}편을 제외했습니다. 일반 참고로 되돌릴 수 있습니다.`);};
+  $("#ac_next").onclick=()=>go("reading");};
+/* 서가 관리: 두 카드는 숨기고(기능은 자료 분석으로) 안내 한 줄 */
+{const _v=VIEWS.manage;VIEWS.manage=()=>{let h=_v();let n=0;h=h.replace(/<section class="card mg-box">[\s\S]*?<\/section>/g,m=>{n++;return `<div hidden>${m}</div>`;});
+  h=h.replace(/AI가 관련도와 토픽을 분류하고 그 이유를 비고에 적습니다\. 오른쪽에서 집필자가 고친 뒤 저장하면 (토픽·방향|자료 분석)으로 넘어갑니다\./,'모은 자료를 유형·연도로 살피고 정리합니다. 관련도 등급과 쓰임(핵심·일반 참고·제외)은 <a href="#" id="mg_toac">자료 분석 › AI 분류</a>에서 정합니다.');return h;};}
+{const _b=BIND.manage;BIND.manage=()=>{_b();const a=$("#mg_toac");if(a)a.onclick=e=>{e.preventDefault();go("acls");};};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
