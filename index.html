@@ -1957,6 +1957,12 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .dzmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;cursor:pointer;color:#222}
 .dzmenu button:hover{background:#F5F7FA}.dzmenu b{font-size:.92rem;font-weight:600}.dzmenu small{font-size:.78rem;color:#888}
 .dzcap{display:block;padding:6px 12px 8px;font-size:.78rem;color:#666;border-bottom:1px solid #f0f0f0;margin-bottom:4px;max-width:260px;line-height:1.45}
+.mvc{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.mvc-ok{background:#EAF1FD;color:#2F5FB8}.mvc-no{background:#fff;color:#A0A0A0;border:1px dashed #D0D0D0}
+.mvl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.mvl li{font-size:.83rem;color:#333;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mvl em{font-style:normal;font-size:.72rem;color:#2F5FB8;background:#F2F7FE;border-radius:5px;padding:0 5px;margin-right:5px}
+td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 </style></head>
 <body>
 <div class="app">
@@ -9142,6 +9148,27 @@ function shExport(kind){const {sel,list}=shRows();if(!list.length)return toast("
   if(READ_HUB.includes(current)||current==="reader"){b.classList.add("on");b.setAttribute("aria-current","page");}}}catch(e){console.warn(e);}return x;};}
 document.addEventListener("click",e=>{const a=e.target.closest('[data-go="reading"]');if(!a||!a.closest("#view"))return;e.preventDefault();e.stopImmediatePropagation();go("acls");},true);
 {const _b=BIND.acls;BIND.acls=function(){const r=_b.apply(this,arguments);document.querySelectorAll("#view [data-hub]").forEach(b=>b.onclick=()=>{if(b.dataset.hub!==current)go(b.dataset.hub);});return r;};}
+
+/* ===== p124: 서가 관리 목록에 '나의 관점' 칸 — 원문 읽기에서 남긴 메모·하이라이트를 바로 보고 입력 여부 확인 ===== */
+function myViewInfo(p){const A=notesOf(p.id)||[];const memos=A.filter(a=>String(a.memo||"").trim());const hls=A.filter(a=>!String(a.memo||"").trim()&&a.text);const mv=String(p.my_view||"").trim();
+  return {memos,hls,mv,any:!!(memos.length||hls.length||mv)};}
+function myViewCell(p){const I=myViewInfo(p);if(!I.any)return `<span class="mvc mvc-no">미입력</span>`;
+  const cnt=[I.memos.length?`메모 ${I.memos.length}`:"",I.hls.length?`하이라이트 ${I.hls.length}`:""].filter(Boolean).join(" · ")||"관점";
+  const show=I.memos.slice(0,2).map(a=>`<li><em>${esc(a.tag||"메모")}${a.page?` · ${a.page}쪽`:""}</em>${esc(String(a.memo).replace(/\s+/g," ").slice(0,160))}</li>`);
+  if(!show.length&&I.mv)show.push(`<li><em>나의 관점</em>${esc(I.mv.replace(/\s+/g," ").slice(0,160))}</li>`);
+  if(!show.length&&I.hls.length)show.push(`<li><em>${esc(I.hls[0].tag||"하이라이트")}</em>“${esc(String(I.hls[0].text).replace(/\s+/g," ").slice(0,120))}”</li>`);
+  const more=I.memos.length>2?`<div class="hint">외 메모 ${I.memos.length-2}개</div>`:"";
+  return `<span class="mvc mvc-ok">✓ ${cnt}</span><ul class="mvl">${show.join("")}</ul>${more}`;}
+{const _b=BIND.manage;BIND.manage=function(){const r=_b.apply(this,arguments);try{const t=document.querySelector("#view table.mgt");if(t&&!t.querySelector("th.mvth")){
+  const ths=t.querySelectorAll("thead th");const last=ths[ths.length-1];const th=document.createElement("th");th.className="mvth";th.textContent="나의 관점";last.parentNode.insertBefore(th,last);
+  t.querySelectorAll("tbody tr[data-mg]").forEach(tr=>{const p=S.items.find(i=>i.id===tr.dataset.mg);const tds=tr.children;const td=document.createElement("td");td.className="mvtd";td.innerHTML=p?myViewCell(p):"";tr.insertBefore(td,tds[tds.length-1]);});
+  t.querySelectorAll("tbody td[colspan]").forEach(td=>td.colSpan=+td.colSpan+1);
+  const n=papers().filter(p=>myViewInfo(p).any).length;const bar=document.querySelector("#view .mvsum");if(!bar){const cap=document.createElement("p");cap.className="hint mvsum";cap.innerHTML=`나의 관점 입력 <b>${n}</b> / ${papers().length}편 · 원문 읽기에서 메모를 남기면 여기에 바로 보입니다.`;const w=t.parentNode.tagName==="DIV"&&t.parentNode.children.length===1?t.parentNode:t;w.parentNode.insertBefore(cap,w);}}}catch(e){console.warn(e);}return r;};}
+/* 내보내기(Excel·Word·PDF·텍스트)에도 '나의 관점' */
+{const _r=shRows;shRows=function(){const o=_r();const all=papers();o.list.forEach((x,i)=>{const p=all.find(q=>q.title===x.title&&String(q.year||"")===x.year)||{};const I=p.id?myViewInfo(p):{memos:[],hls:[],mv:""};
+  x.mine=I.memos.map(a=>String(a.memo).trim()).concat(I.memos.length?[]:I.mv?[I.mv]:[]).join(" / ");});return o;};}
+SH_COLS.splice(SH_COLS.findIndex(c=>c[0]==="note")+1,0,["mine","나의 관점",40]);
+{const _t=shText;shText=(rows,sel)=>{let t=_t(rows,sel);rows.forEach(o=>{if(!o.mine)return;t=t.replace(new RegExp(`(${o.n}\\. [^\\n]*\\n(?:   [^\\n]*\\n?)*)`),m=>m.replace(/\n?$/,"")+`\n   나의 관점: ${o.mine}\n`);});return t;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
