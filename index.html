@@ -1997,6 +1997,12 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 .tyc-etc{background:#F4EEFB;color:#6B46B0}.tyc-no{background:#fff;color:#A0A0A0;border:1px dashed #D0D0D0}
 td.tytd{white-space:nowrap}
 #mg_type{width:auto}
+#view .mgwrap .wsbar{display:none!important}
+#view table.mgt thead th{background:#E9DCC6!important;color:#4B3A28!important;white-space:nowrap;vertical-align:middle!important;font-size:14px!important;padding-top:12px;padding-bottom:12px}
+#view table.mgt tbody td{font-size:15px}
+#view table.mgt td.reason,#view table.mgt td.mvtd{font-size:14px}
+#view table.mgt th:nth-child(2),#view table.mgt td:nth-child(2){width:30%}
+#view #mg_q{box-sizing:border-box;width:200px!important;flex:0 0 200px;padding:8px 12px!important;margin-left:10px;border-radius:14px}
 </style></head>
 <body>
 <div class="app">
@@ -9424,7 +9430,7 @@ const SV_IC={
   if(grp)grp.onclick=()=>{NV.l2=!NV.l2;renderMenu();};
   if(pb)pb.onclick=()=>{NV.l1=!NV.l1;if(!NV.l1)NV.l2=false;renderMenu();};}catch(e){console.warn(e);}return x;};}
 /* 서가 관리 화면 제목 아이콘도 서가 모양으로 */
-{const _d=decorateTitle;decorateTitle=function(){const r=_d.apply(this,arguments);try{if(current==="manage"){const p=document.querySelector("#view .ptico");if(p&&!p.dataset.shelf){const old=p.querySelector("svg");const col=old?(old.style.stroke||old.style.color):"";p.innerHTML=SV_IC.manage;const sv=p.firstChild;sv.setAttribute("width","24");sv.setAttribute("height","24");if(col){sv.style.color=col;sv.style.stroke=col;}p.dataset.shelf="1";}}}catch(e){}return r;};}
+{const _d=decorateTitle;decorateTitle=function(){const r=_d.apply(this,arguments);try{if(current==="manage"){const p=document.querySelector("#view .ptico");if(p&&!p.dataset.shelf){const old=p.querySelector("svg");const col=old?(old.style.stroke||old.style.color):"";p.innerHTML=SV_IC.manage;const sv=p.firstChild;sv.setAttribute("width","24");sv.setAttribute("height","24");sv.style.color="#8A5A35";sv.style.stroke="#8A5A35";p.style.background="#F6EEE6";p.style.boxShadow="inset 0 0 0 1px #E8D9C8";p.dataset.shelf="1";}}}catch(e){}return r;};}
 
 /* p134: 자료 검색·가져오기 버튼 묶음의 겉 테두리·바탕 없앰 */
 
@@ -9470,6 +9476,15 @@ if(typeof MG.type==="undefined")MG.type="all";
   const t=document.querySelector("#view table.mgt");if(t&&!t.querySelector("th.tyth")){const ths=[...t.querySelectorAll("thead th")];const yi=ths.findIndex(th=>/발행/.test(th.textContent));if(yi>=0){const th=document.createElement("th");th.className="tyth";th.textContent="유형";ths[yi].insertAdjacentElement("afterend",th);
     t.querySelectorAll("tbody tr[data-mg]").forEach(tr=>{const p=S.items.find(i=>i.id===tr.dataset.mg);const td=document.createElement("td");td.className="tytd";const lb=p?typeLabel(p):"";td.innerHTML=p?`<span class="tyc ${lb==="미확인"?"tyc-no":/^기타/.test(lb)||!TYPE_ORDER.includes(lb)?"tyc-etc":""}">${esc(lb)}</span>`:"";if(tr.children[yi])tr.children[yi].insertAdjacentElement("afterend",td);});
     t.querySelectorAll("tbody td[colspan]").forEach(td=>td.colSpan=+td.colSpan+1);}}}catch(e){console.warn(e);}return r;};}
+
+/* ===== p137: 서가 관리 — 옛 '저장' 잠금 해제(체크 칸이 눌리지 않던 원인)·하단 저장 바 숨김 · 제목 아이콘 갈색 ===== */
+{const _v=VIEWS.manage;VIEWS.manage=()=>_v().replace('<div class="mgwrap mg-locked">','<div class="mgwrap">');}
+{const _b=BIND.manage;BIND.manage=function(){const r=_b.apply(this,arguments);try{
+  document.querySelectorAll("#view .mg-locked").forEach(e=>e.classList.remove("mg-locked"));document.querySelectorAll("#view .mgwrap .wsbar").forEach(w=>w.style.setProperty("display","none","important"));
+  /* 체크 칸이 들어 있는 첫 칸을 눌러도 상세 창이 아니라 체크가 되게 */
+  document.querySelectorAll("#view tr[data-mg]").forEach(tr=>{const td=tr.children[0],ck=tr.querySelector(".mg_ck");if(!td||!ck)return;
+    td.onclick=e=>{e.stopPropagation();if(e.target!==ck){ck.checked=!ck.checked;ck.dispatchEvent(new Event("change",{bubbles:true}));}};});
+  const p=document.querySelector("#view .ptico");if(p){p.style.background="#F6EEE6";p.style.boxShadow="inset 0 0 0 1px #E8D9C8";const sv=p.querySelector("svg");if(sv){sv.style.color="#8A5A35";sv.style.stroke="#8A5A35";}}}catch(e){console.warn(e);}return r;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
