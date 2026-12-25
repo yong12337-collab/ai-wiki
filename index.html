@@ -1885,6 +1885,28 @@ details.mscard[open]>summary{margin-bottom:12px}details.mscard h3{font-size:14px
 .rdx-trh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #EEEAE2;position:sticky;top:0;background:#fff}
 .rdx-trb{font-size:14px;line-height:1.8;color:#2B2A27}.rdx-trb p{margin:0 0 10px}
 .rdx-pair .rdx-page{position:relative}
+.rdx-tb .tbsep{display:inline-block;width:1px;height:20px;background:#E2DED6;margin:0 4px;vertical-align:middle}
+.rdx-tb .tb-tr{font-weight:700;color:#A9C8FF!important}.rdx-tb .tbsep{background:rgba(255,255,255,.25)!important}
+.trpop{position:fixed;z-index:60;width:min(440px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #DCE5F7;border-radius:14px;box-shadow:0 10px 30px rgba(20,40,80,.18);padding:12px 14px}
+.trpop .tph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.trpop .tph .hint{font-size:12px}
+.trpop .tpx{margin-left:auto;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#8A867E;padding:0 4px}
+.trpop .tpsrc{font-size:12.5px;color:#6B675F;background:#F7F5F0;border-radius:8px;padding:8px 10px;line-height:1.6;max-height:120px;overflow:auto}
+.trpop .tpout{margin-top:10px}.trpop .tpt{font-size:15px;line-height:1.75;color:#1F2A3D;margin:0}
+.trpop .tpterms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.trpop .tpterms>span:not(.hint){font-size:12px;background:#EEF3FD;border-radius:6px;padding:2px 8px;color:#2F4A7A}
+.trpop .tpa{display:flex;gap:6px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.edbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 6px;padding:6px 8px;border:1px solid #ECE8E0;border-radius:10px;background:#FBFAF7}
+.edbar .btn{display:inline-flex;align-items:center;gap:6px}.edbar svg{width:18px;height:18px}.edbar .hint{font-size:12px;margin-left:4px}
+.awmodal{position:fixed;inset:0;z-index:100;background:rgba(30,28,24,.35);display:grid;place-items:center;padding:16px}
+.awm-box{background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);width:min(760px,100%);max-height:90vh;overflow:auto;padding:18px 20px}
+.awm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.awm-h h2{margin:0;font-size:18px}
+.awm-x{border:0;background:none;font-size:24px;cursor:pointer;color:#8A867E}
+.awm-box label{display:block;margin:10px 0 4px;font-weight:600;font-size:13.5px}.awm-box input:not([type=file]),.awm-box select{width:100%;margin:0}
+.tb-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0 8px}.tb-tools>span{display:flex;align-items:center;gap:6px}.tb-tools b{min-width:18px;text-align:center}
+.tb-grid{display:grid;gap:4px;overflow:auto;max-height:340px;padding:2px}.tb-grid input{margin:0!important;padding:7px 8px!important;font-size:13.5px;border:1px solid #DDD8CE!important;border-radius:6px!important;background:#fff!important;box-shadow:none!important}.tb-grid input.th{background:#F1EEE6!important;font-weight:700}
+.tb-paste{margin-top:10px}.tb-paste summary{cursor:pointer;font-size:13.5px;color:#55524C}.tb-paste textarea{width:100%;margin-top:6px}
+.awm-a{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.fg-drop{border:2px dashed #CFE3D7;border-radius:12px;background:#F7FCF9;padding:18px;text-align:center;cursor:pointer;min-height:120px;display:grid;place-items:center}.fg-drop.over,.fg-drop:hover{border-color:#2E8B5E;background:#EEF8F2}
+.fg-drop #fg_prev{display:flex;flex-direction:column;gap:6px;align-items:center}.fg-drop img{max-width:100%;max-height:260px;border-radius:8px}
 </style></head>
 <body>
 <div class="app">
@@ -8666,6 +8688,119 @@ function trBindCard(){const on=$("#tr_on");if(!on)return;on.onchange=async()=>{T
 {const _r=rdxRender;rdxRender=async function(){if(!TRS.on){const x=await _r.apply(this,arguments);try{await trLoad();trCardRefresh();}catch(e){}return x;}const z=RDR.zoom;RDR.zoom=z*0.5;try{await _r.apply(this,arguments);}finally{RDR.zoom=z;}trDecorate();trCardRefresh();};}
 {const _v=VIEWS.reader;VIEWS.reader=()=>{let h=_v();return h.replace(/(<aside class="rdx-side">\s*<section class="rdx-card">[\s\S]*?<\/section>)/,`$1${trCardHTML()}`);};
  const _b=BIND.reader;BIND.reader=()=>{if(TRS.key&&!TRS.key.startsWith(`tr:${RDR.id}:`)){TRS.key="";TRS.pages={};TRS.on=false;TRS.msg="";}_b();trLoad().then(()=>{trCardRefresh();if(TRS.on)trDecorate();});trBindCard();};}
+
+/* ===== p113: PDF에서 드래그한 문장만 번역 — AI 번역(팝업·용어 풀이·메모로 남기기) · Google 번역 ↗ ===== */
+const TRSEL={cache:{}};
+{const _v=VIEWS.reader;VIEWS.reader=()=>_v().replace('<button data-mk="hl:y:나의 크리틱:memo">✎ 메모</button></div>','<button data-mk="hl:y:나의 크리틱:memo">✎ 메모</button><span class="tbsep" aria-hidden="true"></span><button data-trsel="ai" class="tb-tr" title="고른 문장을 AI로 번역">文 AI 번역</button><button data-trsel="gt" class="tb-tr" title="고른 문장을 Google 번역 새 창으로">Google 번역 ↗</button></div><div id="trpop" class="trpop" hidden role="dialog" aria-label="고른 문장 번역"></div>');}
+let TRANCHOR=null;function selAnchor(s){try{const pd=document.querySelector(`#rdx_pages .rdx-page[data-page="${s.page}"]`);if(!pd||!s.rects||!s.rects.length)return null;const pr=pd.getBoundingClientRect();let l=1e9,t=1e9,b=-1e9;s.rects.forEach(([x,y,w,h])=>{l=Math.min(l,pr.left+x*pr.width);t=Math.min(t,pr.top+y*pr.height);b=Math.max(b,pr.top+(y+h)*pr.height);});return {left:l,top:t,bottom:b};}catch(e){return null;}}
+function trPopPos(p){const r=(TRPOP_SEL&&selAnchor(TRPOP_SEL))||TRANCHOR||{left:innerWidth/2-200,bottom:120,top:120};p.hidden=false;const w=p.offsetWidth,h=p.offsetHeight;
+  let x=Math.max(8,Math.min(innerWidth-w-8,r.left));let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);Object.assign(p.style,{left:x+"px",top:y+"px"});}
+let TRPOP_SEL=null;function trPopDraw(st){let p=$("#trpop");if(!p)return;if(p.parentElement!==document.body){document.querySelectorAll("body > #trpop").forEach(x=>{if(x!==p)x.remove();});document.body.appendChild(p);}const s=st.sel;TRPOP_SEL=s;const L=`${trName(TRS.sl)} → ${trName(TRS.tl)}`;
+  p.innerHTML=`<div class="tph"><b>문장 번역</b><span class="hint">${L} · p.${s.page}</span><button type="button" class="tpx" id="tp_x" aria-label="닫기">×</button></div>
+   <div class="tpsrc">${esc(s.text.slice(0,600))}${s.text.length>600?"…":""}</div>
+   <div class="tpout">${st.busy?'<p class="hint">번역하는 중…</p>':st.err?`<p class="notice">${esc(st.err)}</p>`:st.r?`<p class="tpt">${esc(st.r.t).replace(/\n/g,"<br>")}</p>${(st.r.terms||[]).length?`<div class="tpterms"><span class="hint">용어</span>${st.r.terms.map(x=>`<span><b>${esc(x[0])}</b> ${esc(x[1]||"")}</span>`).join("")}</div>`:""}`:""}</div>
+   <div class="tpa"><button type="button" class="btn sm" id="tp_gt">Google 번역 ↗</button>${st.r?`<button type="button" class="btn sm" id="tp_cp">복사</button><button type="button" class="btn sm btn-save" id="tp_memo">메모로 남기기</button>`:""}${!st.r&&!st.busy&&G.apiKey?`<button type="button" class="btn sm btn-ai" id="tp_re">다시 시도</button>`:""}</div>`;
+  trPopPos(p);
+  $("#tp_x").onclick=()=>{p.hidden=true;};
+  $("#tp_gt").onclick=()=>window.open(gtUrl(s.text),"_blank","noopener");
+  const cp=$("#tp_cp");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(st.r.t);toast("번역문을 복사했습니다.");}catch(e){toast("복사하지 못했습니다.");}};
+  const mm=$("#tp_memo");if(mm)mm.onclick=()=>{RDR.sel=s;addAnn("hl","y","번역",false);const a=annsOf(RDR.id).find(a=>a.id===RDR.focus);if(a){a.memo=`[번역 ${L}] ${st.r.t}`;save();rdxRefreshList();focusAnn(a.id);}p.hidden=true;toast("하이라이트와 함께 번역을 메모로 남겼습니다.");};
+  const re=$("#tp_re");if(re)re.onclick=()=>trSelRun(s);}
+async function trSelRun(sel){const s={page:sel.page,rects:sel.rects,text:sel.text};const st={sel:s,busy:true};hideTb&&0;trPopDraw(st);
+  const k=TRS.sl+">"+TRS.tl+":"+s.text;if(TRSEL.cache[k]){st.busy=false;st.r=TRSEL.cache[k];return trPopDraw(st);}
+  if(!G.apiKey){st.busy=false;st.err="Claude API 키가 없어 AI 번역을 할 수 없습니다. Google 번역 ↗을 이용하세요.";return trPopDraw(st);}
+  try{const it=S.items.find(i=>i.id===RDR.id)||{};let ctx="";try{ctx=(await pageText(s.page)).slice(0,2500);}catch(e){}
+    const r=parseJSON(await callClaude(`학술 논문「${String(it.title||"").slice(0,100)}」의 ${s.page}쪽에서 연구자가 고른 부분을 ${TRS.sl==="auto"?"원문 언어를 판단해":trName(TRS.sl)+"에서"} ${trName(TRS.tl)}로 번역하세요.
+[앞뒤 맥락 — 번역하지 말고 뜻 파악에만 쓰세요]\n${ctx}\n
+[번역할 부분]\n${s.text.slice(0,4000)}\n
+규칙: 고른 부분만 정확한 학술 번역체로 옮깁니다(요약·생략 금지). PDF에서 끊긴 줄은 이어 읽습니다. 인명·서명·전문 용어는 원어를 괄호로 함께 씁니다.
+반드시 JSON만: {"t":"번역문","terms":[["원어 용어","${trName(TRS.tl)} 뜻·설명(짧게)"]]}  (terms는 번역에 중요한 용어 0~5개)`,2500));
+    if(!r||!r.t)throw new Error("AI가 번역문을 돌려주지 않았습니다.");TRSEL.cache[k]=r;st.r=r;logSync("reading","문장 번역","ok",`p.${s.page} · ${s.text.slice(0,24)}`);}
+  catch(e){st.err="번역 실패: "+e.message;}st.busy=false;trPopDraw(st);}
+{const _b=BIND.reader;BIND.reader=()=>{_b();document.querySelectorAll("#rdx_tb [data-trsel]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const s=RDR.sel;if(!s||!s.text)return;try{const sl=getSelection();if(sl&&sl.rangeCount){const rr=sl.getRangeAt(0).getBoundingClientRect();if(rr.width)TRANCHOR={left:rr.left,top:rr.top,bottom:rr.bottom};}}catch(e){}if(!TRANCHOR){const t=$("#rdx_tb").getBoundingClientRect();TRANCHOR={left:t.left,top:t.top,bottom:t.bottom};}hideTb();
+   if(b.dataset.trsel==="gt"){window.open(gtUrl(s.text),"_blank","noopener");return;}trSelRun(s);};});
+  if(!window.__trpopKey){window.__trpopKey=1;document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=$("#trpop");if(p)p.hidden=true;}});
+   document.addEventListener("mousedown",e=>{const p=$("#trpop");if(p&&!p.hidden&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest("#rdx_tb")))p.hidden=true;});}};}
+{const _g=go;go=function(){document.querySelectorAll("body > #trpop").forEach(p=>p.remove());return _g.apply(this,arguments);};}
+
+/* ===== p114: 원고에 표·그림 넣기 — 편집 칸 위 도구막대(표 넣기·고치기 / 그림 넣기) · 그림은 실제 이미지로 미리보기·PDF·Word에 들어감 ===== */
+const FIGC={};
+const figKey=id=>`fig:${S.id}:${id}`;
+function FIGS(){S.figs=S.figs||{};return S.figs;}
+async function figPreload(){const ids=Object.keys(FIGS()).filter(id=>!FIGC[id]);let got=0;for(const id of ids){try{const v=await dbGet("data",figKey(id));if(v&&v.buf){const b=new Uint8Array(v.buf);let bin="";for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));FIGC[id]={bytes:b,mime:v.mime,url:`data:${v.mime};base64,${btoa(bin)}`};got++;}}catch(e){}}return got;}
+async function figImport(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("이미지를 읽지 못했습니다."));i.src=url;});
+  const max=1800,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");const png=/png|gif|svg/.test(file.type);if(!png){x.fillStyle="#fff";x.fillRect(0,0,w,h);}x.drawImage(img,0,0,w,h);
+  const mime=png?"image/png":"image/jpeg";const blob=await new Promise(r=>c.toBlob(r,mime,0.9));const buf=await blob.arrayBuffer();
+  const id="F"+uid().slice(-6);await dbPut("data",figKey(id),{buf,mime,at:now()});FIGS()[id]={name:file.name,w,h,width:80,at:now()};await figPreload();return id;}finally{URL.revokeObjectURL(url);}}
+/* buildDoc: [그림:ID] 설명 → 실제 그림 */
+{const _bd=buildDoc;buildDoc=function(){const keep={},order=[];try{(S.design.chapters||[]).forEach(c=>{const w=S.writing[c.ch_id];if(!w||!w.text)return;keep[c.ch_id]=w.text;
+    w.text=w.text.split("\n").map(l=>{const m=l.trim().match(/^\[그림(?::([A-Za-z0-9_-]+))?\]\s*(.*)$/);if(m){order.push(m[1]||null);return `[그림] ${m[2]}`;}if(/^\[?그림\]?\s*[:：]/.test(l.trim()))order.push(null);return l;}).join("\n");});
+   const mdl=_bd.apply(this,arguments);let k=0;
+   (mdl.blocks||[]).forEach(b=>{if(b.type==="figure"){const id=order[k++];if(id&&FIGS()[id]){b.img=id;b.width=FIGS()[id].width||80;}}});
+   const withImg=new Set((mdl.blocks||[]).filter(b=>b.type==="figure"&&b.img).map(b=>b.n));
+   if(mdl.issues)mdl.issues=mdl.issues.filter(x=>!(x.check==="그림 자리"&&withImg.has(+((x.detail.match(/그림 (\d+)/)||[])[1]))));
+   (mdl.blocks||[]).forEach(b=>{if(b.type==="figure"&&!b.img&&order.length)0;});
+   return mdl;}finally{Object.entries(keep).forEach(([id,t])=>{S.writing[id].text=t;});}};}
+{const _p=printHtml;printHtml=function(model){let h=_p.apply(this,arguments);const figs=(model.blocks||[]).filter(b=>b.type==="figure");let k=0;
+  return h.replace(/<div class="fig">\[그림 자리\]<\/div>/g,m=>{const b=figs[k++];if(b&&b.img&&FIGC[b.img])return `<div class="figimg" style="text-align:center;margin:10px 0 4px;break-inside:avoid"><img src="${FIGC[b.img].url}" alt="${esc(b.caption||"그림")}" style="max-width:${b.width||80}%;height:auto"></div>`;return m;});};}
+/* Word(.docx)에 그림 넣기 */
+let DXIMG=null;
+{const _bx=bodyXml;bodyXml=function(model){let x=_bx.apply(this,arguments);if(!DXIMG)return x;const figs=(model.blocks||[]).filter(b=>b.type==="figure");let k=0;
+  return x.replace(/<w:p>(?:(?!<w:p>)[\s\S])*?\[그림 자리 — Word에서 이미지 삽입\][\s\S]*?<\/w:p>/g,m=>{const b=figs[k++];const F=b&&b.img&&FIGS()[b.img],C=b&&b.img&&FIGC[b.img];if(!F||!C)return m;
+    const n=DXIMG.length+1,rid="rIdAWimg"+n,ext=C.mime==="image/png"?"png":"jpeg",fn=`awimg${n}.${ext==="png"?"png":"jpg"}`;DXIMG.push({rid,fn,bytes:C.bytes,ext});
+    const cx=Math.round(5040000*(b.width||80)/100),cy=Math.round(cx*F.h/F.w);
+    return `<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/></w:pPr><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${900+n}" name="그림 ${b.n}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${900+n}" name="${fn}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;});};}
+{const _z=zipStore;zipStore=function(files,mime){if(DXIMG&&DXIMG.length&&/wordprocessingml/.test(mime||"")){const dec=d=>typeof d==="string"?d:new TextDecoder().decode(d);
+   files=files.map(f=>{if(f.name==="word/_rels/document.xml.rels"){let r=dec(f.data);r=r.replace("</Relationships>",DXIMG.map(i=>`<Relationship Id="${i.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${i.fn}"/>`).join("")+"</Relationships>");return {name:f.name,data:r};}
+     if(f.name==="[Content_Types].xml"){let c=dec(f.data);if(!/Extension="png"/i.test(c))c=c.replace("<Types",'<Types').replace(/(<Types[^>]*>)/,'$1<Default Extension="png" ContentType="image/png"/>');if(!/Extension="jpg"/i.test(c))c=c.replace(/(<Types[^>]*>)/,'$1<Default Extension="jpg" ContentType="image/jpeg"/>');return {name:f.name,data:c};}return f;});
+   files=files.concat(DXIMG.map(i=>({name:"word/media/"+i.fn,data:i.bytes})));}return _z.call(this,files,mime);};}
+{const _b=buildDocx;buildDocx=async function(model){await figPreload();DXIMG=[];try{return await _b.apply(this,arguments);}finally{DXIMG=null;}};}
+
+/* ---- 편집 칸 도구막대 ---- */
+function tblAt(ta){const v=ta.value,pos=ta.selectionStart;const lines=v.split("\n");let off=0,li=0;for(;li<lines.length;li++){if(pos<=off+lines[li].length)break;off+=lines[li].length+1;}
+  const isT=l=>/^\s*\|.*\|\s*$/.test(l||"");let s=li,e=li;if(!isT(lines[li])){if(/^\[?표\]?\s*[:：]?/.test((lines[li]||"").trim())&&isT(lines[li+1])){s=li+1;e=li+1;}else return null;}
+  while(s>0&&isT(lines[s-1]))s--;while(e<lines.length-1&&isT(lines[e+1]))e++;let cs=s,cap="";const pl=(lines[s-1]||"").trim().match(/^\[?표\]?\s*[:：]?\s*(.*)$/);if(s>0&&pl&&/^\[?표/.test((lines[s-1]||"").trim())){cs=s-1;cap=pl[1];}
+  const rows=parseTableRows(lines.slice(s,e+1));const start=lines.slice(0,cs).join("\n").length+(cs?1:0),end=lines.slice(0,e+1).join("\n").length;return {rows,cap,start,end};}
+function insertAt(ta,text,range){const v=ta.value;let a=range?range.start:ta.selectionStart,b=range?range.end:ta.selectionEnd;const pre=v.slice(0,a),post=v.slice(b);
+  const lead=range||!pre||/\n\n$/.test(pre)?"":/\n$/.test(pre)?"\n":"\n\n",tail=range||!post||/^\n\n/.test(post)?"":/^\n/.test(post)?"\n":"\n\n";
+  ta.value=pre+lead+text+tail+post;const c=(pre+lead+text).length;ta.focus();ta.setSelectionRange(c,c);ta.dispatchEvent(new Event("input",{bubbles:true}));ta.dispatchEvent(new Event("change",{bubbles:true}));edPersist(ta);}
+function edPersist(ta){try{if(ta.id==="w_text"){const w=S.writing[DS.ch]||S.writing[dsChapter(DS.ch).ch_id];if(w){w.text=ta.value;w.updated=now();try{syncCitations(w);}catch(e){}save();}}else if(ta.id==="fx_text"){const x=fxList().find(y=>y.k===FX().sel);if(x){fxSet(x,ta.value,"표·그림 넣기 전");flush();}}}catch(e){console.warn(e);}}
+function modal(html){let m=$("#awmodal");if(m)m.remove();m=document.createElement("div");m.id="awmodal";m.className="awmodal";m.innerHTML=`<div class="awm-box" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(m);m.addEventListener("mousedown",e=>{if(e.target===m)m.remove();});
+  const k=e=>{if(e.key==="Escape"){m.remove();document.removeEventListener("keydown",k);}};document.addEventListener("keydown",k);return m;}
+function tableDialog(ta){const ex=tblAt(ta);let rows=ex?ex.rows.map(r=>r.slice()):[["항목","내용","비고"],["","",""],["","",""]],cap=ex?ex.cap:"";
+  const m=modal(`<div class="awm-h"><h2>${ex?"표 고치기":"표 넣기"}</h2><button class="awm-x" aria-label="닫기">×</button></div>
+   <label for="tb_cap">표 제목</label><input id="tb_cap" placeholder="예: 『Dictionarium』의 판본별 서지 사항" value="${esc(cap)}">
+   <div class="tb-tools"><span>행 <button class="btn sm" data-tb="r-">−</button><b id="tb_r"></b><button class="btn sm" data-tb="r+">＋</button></span><span>열 <button class="btn sm" data-tb="c-">−</button><b id="tb_c"></b><button class="btn sm" data-tb="c+">＋</button></span><span class="hint">첫 줄은 머리줄(굵게)로 나옵니다</span></div>
+   <div class="tb-grid" id="tb_grid"></div>
+   <details class="tb-paste"><summary>엑셀·한글·워드에서 복사한 표 붙여넣기</summary><textarea id="tb_paste" rows="4" placeholder="여기에 붙여넣으면 위 칸에 자동으로 채워집니다 (탭으로 나뉜 표, | 표 모두 가능)"></textarea></details>
+   <div class="awm-a"><button class="btn" data-x>취소</button><button class="btn primary" id="tb_ok">${ex?"표 바꾸기":"표 넣기"}</button></div>`);
+  const draw=()=>{const C=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<C)r.push("");return r;});$("#tb_r").textContent=rows.length;$("#tb_c").textContent=C;
+    $("#tb_grid").style.gridTemplateColumns=`repeat(${C},minmax(90px,1fr))`;$("#tb_grid").innerHTML=rows.map((r,ri)=>r.map((c,ci)=>`<input class="${ri?"":"th"}" data-rc="${ri},${ci}" value="${esc(c)}" aria-label="${ri+1}행 ${ci+1}열">`).join("")).join("");
+    m.querySelectorAll("[data-rc]").forEach(i=>i.oninput=()=>{const [r,c]=i.dataset.rc.split(",").map(Number);rows[r][c]=i.value;});};
+  draw();m.querySelector(".awm-x").onclick=m.querySelector("[data-x]").onclick=()=>m.remove();
+  m.querySelectorAll("[data-tb]").forEach(b=>b.onclick=()=>{const C=rows[0].length,a=b.dataset.tb;if(a==="r+")rows.push(Array(C).fill(""));if(a==="r-"&&rows.length>2)rows.pop();if(a==="c+")rows.forEach(r=>r.push(""));if(a==="c-"&&C>1)rows.forEach(r=>r.pop());draw();});
+  $("#tb_paste").oninput=e=>{const t=e.target.value.replace(/\r/g,"").trim();if(!t)return;let rr=/\|/.test(t.split("\n")[0])?parseTableRows(t.split("\n")):t.split("\n").map(l=>l.split("\t").map(x=>x.trim()));rr=rr.filter(r=>r.some(c=>c));if(rr.length){rows=rr;draw();e.target.value="";toast(`${rows.length}행 ${rows[0].length}열 표를 채웠습니다.`);}};
+  $("#tb_ok").onclick=()=>{const cl=c=>String(c||"").replace(/\|/g,"／").replace(/\n/g," ").trim();const C=rows[0].length;const md=rows.map(r=>"| "+r.map(cl).join(" | ")+" |");md.splice(1,0,"|"+Array(C).fill(" --- |").join(""));
+    const t=$("#tb_cap").value.trim();insertAt(ta,`[표] ${t}\n${md.join("\n")}`,ex?{start:ex.start,end:ex.end}:null);m.remove();toast(ex?"표를 고쳤습니다.":"표를 넣었습니다. 원고에서는 표 번호와 제목이 자동으로 붙습니다.");};
+  setTimeout(()=>{const f=m.querySelector('[data-rc="0,0"]');if(f)f.focus();},30);}
+function figureDialog(ta){let file=null,url="";const m=modal(`<div class="awm-h"><h2>그림 넣기</h2><button class="awm-x" aria-label="닫기">×</button></div>
+   <div class="fg-drop" id="fg_drop" tabindex="0" role="button"><span id="fg_prev"><b>그림 파일을 끌어다 놓거나 눌러서 고르세요</b><span class="hint">PNG · JPG · GIF — 사진, 도표 캡처, 판본 이미지 등</span></span><input type="file" id="fg_file" accept="image/*" hidden></div>
+   <label for="fg_cap">그림 설명</label><input id="fg_cap" placeholder="예: 『Dictionarium Annamiticum』(1651) 표제지">
+   <label for="fg_w">크기</label><select id="fg_w"><option value="50">본문 폭의 50%</option><option value="70">70%</option><option value="80" selected>80%</option><option value="100">100%</option></select>
+   <div class="awm-a"><button class="btn" data-x>취소</button><button class="btn primary" id="fg_ok" disabled>그림 넣기</button></div>`);
+  const pick=f=>{if(!f||!/^image\//.test(f.type))return toast("그림 파일(이미지)만 넣을 수 있습니다.");file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$("#fg_prev").innerHTML=`<img src="${url}" alt=""><span class="hint">${esc(f.name)}</span>`;$("#fg_ok").disabled=false;if(!$("#fg_cap").value)$("#fg_cap").value=f.name.replace(/\.[^.]+$/,"");};
+  const dz=$("#fg_drop"),fi=$("#fg_file");dz.onclick=()=>fi.click();dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click();}};fi.onchange=()=>pick(fi.files[0]);
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add("over");};dz.ondragleave=()=>dz.classList.remove("over");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");pick(e.dataTransfer.files[0]);};
+  m.querySelector(".awm-x").onclick=m.querySelector("[data-x]").onclick=()=>{if(url)URL.revokeObjectURL(url);m.remove();};
+  $("#fg_ok").onclick=async()=>{const b=$("#fg_ok");b.disabled=true;b.textContent="넣는 중…";try{const id=await figImport(file);FIGS()[id].width=+$("#fg_w").value;await flush();insertAt(ta,`[그림:${id}] ${$("#fg_cap").value.trim()}`);if(url)URL.revokeObjectURL(url);m.remove();toast("그림을 넣었습니다. 미리보기·PDF·Word 원고에 실제 그림으로 들어갑니다.");}catch(e){toast(e.message);b.disabled=false;b.textContent="그림 넣기";}};}
+const EDBAR_ICO={tbl:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="#EAF1FD" stroke="#3A6FD0" stroke-width="1.4"/><path d="M2.5 7.8h15M2.5 12h15M7.5 3.5v13M12.5 3.5v13" stroke="#3A6FD0" stroke-width="1.2"/></svg>',
+ fig:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="#E9F7F0" stroke="#2E8B5E" stroke-width="1.4"/><circle cx="7" cy="8" r="1.6" fill="#2E8B5E"/><path d="M3.5 15l4.5-4.5 3 3 2.5-2.5 3.5 3.5" fill="none" stroke="#2E8B5E" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
+function edbar(){["#w_text","#fx_text"].forEach(sel=>{const ta=$(sel);if(!ta||ta.dataset.edbar||ta.disabled)return;if(sel==="#fx_text"&&/^abs_/.test((S.finalRev||{}).sel||"abs_ko"))return;ta.dataset.edbar="1";
+  const bar=document.createElement("div");bar.className="edbar";bar.innerHTML=`<button type="button" class="btn sm" data-ed="tbl">${EDBAR_ICO.tbl}<span>표 넣기</span></button><button type="button" class="btn sm" data-ed="fig">${EDBAR_ICO.fig}<span>그림 넣기</span></button><span class="hint">커서 자리에 들어갑니다 · 표 안에 커서를 두고 누르면 그 표를 고칩니다</span>`;
+  ta.before(bar);const tb=bar.querySelector('[data-ed="tbl"] span');const upd=()=>{tb.textContent=tblAt(ta)?"표 고치기":"표 넣기";};["click","keyup","select"].forEach(ev=>ta.addEventListener(ev,upd));
+  bar.querySelector('[data-ed="tbl"]').onclick=()=>tableDialog(ta);bar.querySelector('[data-ed="fig"]').onclick=()=>figureDialog(ta);});}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{edbar();if(S&&Object.keys(FIGS()).some(id=>!FIGC[id]))figPreload().then(n=>{if(n&&(current==="manuscript"||current==="output"||current==="write")){const y=scrollY;render();scrollTo(0,y);}});}catch(e){console.warn(e);}return x;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
