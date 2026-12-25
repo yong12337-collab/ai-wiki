@@ -1989,6 +1989,7 @@ td.mvtd{min-width:200px;max-width:300px}.mvsum{margin:0 0 8px}
 .subnav .sv-grp .subchev2{margin-right:2px}
 
 #menu .subnav button[data-sv="manage"]{padding-left:25px}
+#view .srcgroup{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
 </style></head>
 <body>
 <div class="app">
@@ -9417,6 +9418,8 @@ const SV_IC={
   if(pb)pb.onclick=()=>{NV.l1=!NV.l1;if(!NV.l1)NV.l2=false;renderMenu();};}catch(e){console.warn(e);}return x;};}
 /* 서가 관리 화면 제목 아이콘도 서가 모양으로 */
 {const _d=decorateTitle;decorateTitle=function(){const r=_d.apply(this,arguments);try{if(current==="manage"){const p=document.querySelector("#view .ptico");if(p&&!p.dataset.shelf){const old=p.querySelector("svg");const col=old?(old.style.stroke||old.style.color):"";p.innerHTML=SV_IC.manage;const sv=p.firstChild;sv.setAttribute("width","24");sv.setAttribute("height","24");if(col){sv.style.color=col;sv.style.stroke=col;}p.dataset.shelf="1";}}}catch(e){}return r;};}
+
+/* p134: 자료 검색·가져오기 버튼 묶음의 겉 테두리·바탕 없앰 */
 
 /* ---------- 시작 ---------- */
 (async()=>{
