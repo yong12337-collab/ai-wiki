@@ -2008,6 +2008,10 @@ td.tytd{white-space:nowrap}
 .wstage.st-form .ws-title,.wstage.st-form .prep,.wstage.st-form .savebar,.wstage.st-form .wgrid,.wstage.st-form .ws-abs,.wstage.st-form .ws-refs,.wstage.st-form .ws-type,.wstage.st-form > .wsbar{display:none!important}
 .wstage.st-form .ws-form,.wstage.st-form .ws-form *{pointer-events:auto!important}
 .wstage.st-form .ws-form{opacity:1!important;filter:none!important}
+.fmstat{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#F6FAF7;border:1px solid #DCEFE3;font-size:.9rem}
+.fmstat ul{margin:6px 0 0;padding-left:18px}.fmstat li{margin:2px 0}
+.fmpend{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FFF8EA;border:1px solid #F3D9A6;color:#8A5A06}
+.fmhint{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#F2F7FE;border:1px solid #D7E3F4;font-size:.85rem;color:#2F4A75}
 </style></head>
 <body>
 <div class="app">
@@ -9508,10 +9512,33 @@ if(typeof MG.type==="undefined")MG.type="all";
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{
   document.querySelectorAll('#view [data-et="evaluate"],#rv_reeval').forEach(b=>b.remove());document.querySelectorAll('#view .notice, #view p').forEach(n=>{if(/아직 AI 평가가 없습니다/.test(n.textContent)){const card=n.closest('section.card');n.remove();if(card&&!card.textContent.trim())card.remove();}});document.querySelectorAll('#view .segtabs').forEach(t=>{const bs=t.querySelectorAll('[data-et]');if(bs.length===1&&!t.querySelector('[data-et]:not([data-et="revise"])'))t.remove();});
   const e=$("#wsb_eval");if(e){e.textContent=e.classList.contains("btn-next")?"→":"다음: 수정·보완 →";e.title="다음: 수정·보완";e.setAttribute("aria-label","다음: 수정·보완");}
-  document.querySelectorAll('#view [data-wjump="evaluate"]').forEach(b=>{b.dataset.wjump="revise";b.innerHTML=b.innerHTML.replace(/AI 평가/g,"수정·보완");});
+  document.querySelectorAll('#view [data-wjump="evaluate"]').forEach(b=>{if(b.dataset.p139)return;b.dataset.p139="1";const bb=b.querySelector('.mst b, b');const sm=b.querySelector('.mst small, small');if(bb)bb.textContent="수정·보완";if(sm)sm.textContent="장별 수정안 만들기";});
   document.querySelectorAll("#view a, #view b").forEach(a=>{if(/^AI 평가$/.test(a.textContent.trim()))a.textContent="수정·보완";});
   if(current==="output"&&WST==="form"){document.querySelectorAll('#view a[data-mtgo="form"]').forEach(a=>{const p=a.parentElement;if(p)p.innerHTML="학교 공식 서식(여백·글꼴·표지 배치)은 아래 <b>양식 가져오기</b>에 학교에서 받은 HWP·HWPX·PDF 양식 파일을 올려 맞춥니다.";});const st=document.querySelector("#view .wstage");if(st){st.classList.remove("ws-locked");st.querySelectorAll(":scope > .wsbar").forEach(w=>w.style.setProperty("display","none","important"));st.querySelectorAll(".ws-form .notice").forEach(n=>{if(/잠겨|확정/.test(n.textContent))n.remove();});}}
  }catch(e){}return x;};}
+
+/* ===== p140: 양식 가져오기 — 지금 적용된 양식 표시 · 파일 종류별 안내(HWP/HWPX/PDF) · 적용 안 한 AI 결과는 넘어갈 때 적용 여부 묻기 ===== */
+function fmtStatus(){const f=S.format||{},r=S.aiFmt;const L=[];
+  if(f.hwpx)L.push(`<li>✓ <b>한글 양식 파일</b> ${esc(f.hwpx.name)} — 한글(HWPX)로 내려받을 때 이 파일의 스타일을 씁니다</li>`);
+  if(f.template&&f.template.use)L.push(`<li>✓ <b>워드 양식 파일</b> ${esc(f.template.name)} — 워드(DOCX)로 내려받을 때 이 파일의 스타일을 씁니다</li>`);
+  if(r&&r.applied)L.push(`<li>✓ <b>AI가 읽은 양식</b> ${esc(r.src||"")} — ${fmtTime(r.applied)}에 적용</li>`);
+  L.push(`<li>지금 값: ${esc(f.paper||"-")} · ${esc(f.font||"-")} ${esc(String(f.size||"-"))}pt · 줄 간격 ${esc(String(f.line||"-"))}% · 여백 위${f.mt??"-"}/아래${f.mb??"-"}/왼${f.ml??"-"}/오른${f.mr??"-"}mm</li>`);
+  const pend=r&&!r.applied?`<p class="fmpend">AI가 파악한 양식이 <b>아직 적용되지 않았습니다.</b> 아래 표를 확인하고 <b>이 양식 적용</b>을 누르세요.</p>`:"";
+  return `<div class="fmstat"><b>현재 적용된 양식</b><ul>${L.join("")}</ul>${pend}<p class="hint" style="margin:4px 0 0">미리보기와 출력은 언제나 이 값으로 만듭니다.</p></div>`;}
+function fileHint(files){const n=[...files].map(f=>f.name.toLowerCase());const o=[];
+  if(n.some(x=>/\.hwp$/.test(x)))o.push("<b>HWP</b>는 서식을 그대로 읽을 수 없어 바로 적용되지 않습니다. <b>AI로 양식 파악하기</b>를 누르면 파일 안의 규정(용지·글꼴·여백·장절 번호 등)을 읽어 오고, 확인 뒤 <b>이 양식 적용</b>으로 반영합니다. 서식까지 그대로 쓰려면 한글에서 <b>다른 이름으로 저장 → HWPX</b>로 저장해 올리세요(올리는 즉시 적용).");
+  if(n.some(x=>/\.(hwpx|docx|dotx)$/.test(x)))o.push("<b>HWPX·DOCX</b>는 올리는 즉시 내려받기 양식으로 적용됩니다. 글꼴·여백 같은 값도 맞추려면 <b>AI로 양식 파악하기</b>를 함께 누르세요.");
+  if(n.some(x=>/\.pdf$/.test(x)))o.push("<b>PDF</b>는 <b>AI로 양식 파악하기</b>로 읽은 뒤 <b>이 양식 적용</b>을 눌러야 반영됩니다.");
+  return o.map(t=>`<p class="fmhint">${t}</p>`).join("");}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(WST!=="form")return x;const box=document.querySelector("#view .ws-form .aifbox");if(!box)return x;
+  if(!box.querySelector(".fmstat"))box.insertAdjacentHTML("beforebegin",fmtStatus());
+  const fi=$("#aif_files");if(fi&&!fi.dataset.p140){fi.dataset.p140="1";const row=fi.closest(".row");
+    const show=list=>{let h=box.querySelector(".fmhints");if(!h){h=document.createElement("div");h.className="fmhints";row.insertAdjacentElement("afterend",h);}h.innerHTML=fileHint(list);};
+    if(AIF.files.length)show(AIF.files);fi.addEventListener("change",()=>{show(fi.files);setTimeout(()=>{if(current==="output"&&WST==="form"){const y=window.scrollY;render();window.scrollTo(0,y);}},900);});}
+}catch(e){console.warn(e);}return x;};}
+/* 적용 안 한 AI 결과를 두고 다른 탭으로 넘어가면 묻기 */
+document.addEventListener("click",async e=>{const t=e.target.closest("#view [data-mt]");if(!t||current!=="output"||WST!=="form"||t.dataset.mt==="form")return;const r=S.aiFmt;if(!r||r.applied)return;
+  if(confirm("AI가 파악한 양식을 아직 적용하지 않았습니다.\n지금 적용하고 넘어갈까요? (취소하면 적용하지 않고 넘어갑니다)")){e.stopImmediatePropagation();e.preventDefault();const k=t.dataset.mt;await aifApply();setTimeout(()=>{const n=document.querySelector(`#view [data-mt="${k}"]`);if(n)n.click();},350);}},true);
 
 /* ---------- 시작 ---------- */
 (async()=>{
