@@ -9755,6 +9755,7 @@ const TPL_PROMPT=`
  - text의 견본 값은 자리표시로 바꾸세요: {title} 논문 제목, {subtitle} 부제, {title_en} 영문 제목, {degree} 석사·박사(둘 중 고르는 표시 포함), {univ} 대학교 이름, {school} 대학원 이름, {dept} 학과·전공, {name} 저자 성명, {advisor} 지도교수 성명, {year} 연도, {month} 월, {day} 일. 학교·대학원 이름처럼 양식에 고정으로 인쇄되는 말이라도 대학교·대학원 이름이면 자리표시를 쓰세요.
  - 치수 표시(↑ 3㎝ ↓, ←→, 점선 화살표), '서식 (1)' 같은 서식 번호, 쪽 테두리·지면 설명 같은 안내 문구는 text에 넣지 마세요. 그 치수가 줄 사이 간격을 뜻하면 다음 줄의 gap_mm(앞 줄 끝에서의 간격, 첫 줄은 쪽 맨 위 여백에서의 간격)로 옮기세요.
  - 글자 크기가 표시되어 있으면 size(pt)에, 가운데·왼쪽·오른쪽 정렬은 align(center|left|right)에, 글자 사이를 띄워 쓴 줄(예: '석 사 학 위 논 문', '홍 길 동')은 spaced:true로 하고 text는 붙여 쓰세요.
+ - 도형안 문단의 'y=NN%'는 그 견본 쪽(테두리) 안에서의 세로 위치입니다(맨 위 0%, 맨 아래 100%). front_pages의 각 줄에 그 줄이 나온 견본 문단의 위치를 "y_pct"(숫자)로 넣으세요. 자리표시로 바꾼 줄도 원래 견본 줄의 y를 넣고, 알 수 없으면 null.
  - 쪽 아래쪽에 붙어 있는 묶음(예: 대학교·대학원·학과·성명이 쪽 하단에 놓인 경우)은 그 묶음 첫 줄에 "bottom":true 를 넣으세요(그 줄 앞의 빈 공간은 프로그램이 채웁니다).
  - '한국외국어대학교 대학원'처럼 대학교와 대학원 이름이 한 줄이면 "{univ} {school}"로 쓰세요.
  - 심사위원 서명 줄은 "심사위원 ________ (인)"처럼 그대로, 같은 줄이 여러 번이면 여러 줄로.
@@ -9774,17 +9775,26 @@ async function hwpxRich(buf){const f=await unzip(buf);const hd=td.decode(f["Cont
   const AL={CENTER:"가운데",LEFT:"왼쪽",RIGHT:"오른쪽",JUSTIFY:"양쪽",DISTRIBUTE:"배분"};const out=[];let page="";
   Object.keys(f).filter(n=>/^Contents\/section\d+\.xml$/.test(n)).sort().forEach(n=>{const x=td.decode(f[n]);
     const pp=x.match(/<hp:pagePr\b[^>]*width="(\d+)"[^>]*height="(\d+)"/);if(pp&&!page){RICH_PAGE=[Math.round(+pp[1]/283.465),Math.round(+pp[2]/283.465)];}if(pp&&!page)page=`(이 파일 자체의 용지: ${Math.round(+pp[1]/283.465)}×${Math.round(+pp[2]/283.465)}mm — 안내 문서라면 논문 용지와 다를 수 있음)`;
-    /* 문단마다(도형 안 문단 포함) 글자와 서식 */
-    const re=/<hp:p\b([^>]*)>([\s\S]*?)<\/hp:p>/g;let m;const seen=new Set();
+    /* 문단마다(도형 안 문단 포함) 글자와 서식 — 견본 쪽(묶음 도형) 안에서의 세로 위치(y%)도 계산 */
+    const SH=new Set(["rect","container","ellipse","polygon","curve","arc","connectLine","textart","pic"]);const kid=(e,n)=>{for(const c of e.children)if(c.localName===n)return c;return null;};const num=(e,a)=>+((e&&e.getAttribute(a))||0);
+    let dom=null;try{dom=new DOMParser().parseFromString(x,"application/xml");if(dom.getElementsByTagName("parsererror").length)dom=null;}catch(e){dom=null;}
+    if(dom){const ps=[...dom.getElementsByTagName("hp:p")];
+      for(const p of ps){const ts=[...p.getElementsByTagName("hp:t")].filter(t=>{let q=t.parentNode;while(q&&q.localName!=="p")q=q.parentNode;return q===p;});const t=ts.map(z=>z.textContent).join("").trim();if(!t)continue;
+        const pr=p.getAttribute("paraPrIDRef"),run=[...p.getElementsByTagName("hp:run")].find(r=>{let q=r.parentNode;while(q&&q.localName!=="p")q=q.parentNode;return q===p;});const cr=run&&run.getAttribute("charPrIDRef");const c=CH[cr]||{};
+        const shapes=[];let q=p.parentNode;while(q&&q.nodeType===1){if(SH.has(q.localName))shapes.push(q);q=q.parentNode;}
+        let ytag="";if(shapes.length>=2){const frame=shapes[shapes.length-1];const fsz=kid(frame,"curSz"),fo=kid(frame,"orgSz");const fh=num(fsz,"height")||num(fo,"height");
+          if(fh>0){let y=0;for(let i=0;i<shapes.length-1;i++)y+=num(kid(shapes[i],"offset"),"y");const box=shapes[0];const bh=num(kid(box,"curSz"),"height")||num(kid(box,"orgSz"),"height");
+            const sl=p.parentNode;const sib=sl?[...sl.children].filter(z=>z.localName==="p"):[p];const k=Math.max(0,sib.indexOf(p)),n=Math.max(1,sib.length);y+=bh*(k+0.5)/n;
+            ytag=` y=${Math.max(0,Math.min(100,Math.round(y/fh*1000)/10))}%`;}}
+        out.push(`[${c.pt?c.pt+"pt":"?"}${PA[pr]?" "+(AL[PA[pr]]||PA[pr]):""}${c.b?" 굵게":""}${shapes.length?" 도형안":""}${ytag}] ${t}`);}}
+    else{const re=/<hp:p\b([^>]*)>([\s\S]*?)<\/hp:p>/g;let m;
     while((m=re.exec(x))){const body=m[2];if(/<hp:p\b/.test(body)){re.lastIndex=m.index+5;continue;}
       const t=[...body.matchAll(/<hp:t>([\s\S]*?)<\/hp:t>/g)].map(y=>y[1].replace(/<[^>]+>/g,"")).join("").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").trim();if(!t)continue;
-      const pr=(m[1].match(/paraPrIDRef="(\d+)"/)||[])[1],cr=(body.match(/charPrIDRef="(\d+)"/)||[])[1];const c=CH[cr]||{};const before=x.slice(Math.max(0,m.index-1500),m.index);
-      const inShape=/<hp:drawText\b/.test(before)&&before.lastIndexOf("<hp:drawText")>before.lastIndexOf("</hp:drawText>");
-      const k=t+"|"+m.index;if(seen.has(k))continue;seen.add(k);
-      out.push(`[${c.pt?c.pt+"pt":"?"}${PA[pr]?" "+(AL[PA[pr]]||PA[pr]):""}${c.b?" 굵게":""}${inShape?" 도형안":""}] ${t}`);}});
+      const pr=(m[1].match(/paraPrIDRef="(\d+)"/)||[])[1],cr=(body.match(/charPrIDRef="(\d+)"/)||[])[1];const c=CH[cr]||{};
+      out.push(`[${c.pt?c.pt+"pt":"?"}${PA[pr]?" "+(AL[PA[pr]]||PA[pr]):""}${c.b?" 굵게":""}] ${t}`);}}});
   /* 잡음 줄이기: 선·화살표만 있는 줄은 빼고, 같은 서식의 한 글자 줄이 이어지면(세로 글자) 한 줄로 */
   const L=[];for(const ln of out){const m=ln.match(/^(\[[^\]]*\]) (.*)$/);if(!m)continue;const [_,tag,t]=m;if(/^[↑↓∣|←→\-−―─\s.·]+$/.test(t))continue;
-    const pv=L[L.length-1];if(pv&&pv.tag===tag&&[...t].length===1&&pv.one){pv.t+=t;continue;}L.push({tag,t,one:[...t].length===1});}
+    const bt=tag.replace(/ y=[\d.]+%/,"");const pv=L[L.length-1];if(pv&&pv.bt===bt&&[...t].length===1&&pv.one){pv.t+=t;continue;}L.push({tag,bt,t,one:[...t].length===1});}
   return (page?page+"\n":"")+L.map(x=>`${x.tag}${x.one||x.t.length<=12&&/^\S+$/.test(x.t)&&x.joined?" (세로·낱자)":""} ${x.t}`).join("\n");}
 async function docxRich(buf){const f=await unzip(buf);const x=td.decode(f["word/document.xml"]||new Uint8Array());const out=[];
   const sec=x.match(/<w:pgSz[^>]*w:w="(\d+)"[^>]*w:h="(\d+)"/);if(sec)out.push(`(이 파일의 용지: ${Math.round(+sec[1]/56.7)}×${Math.round(+sec[2]/56.7)}mm)`);
@@ -9805,7 +9815,7 @@ aiReadFormat=async function(){if(!G.apiKey)throw new Error("AI 양식 파악은 
   if(paper&&!(res.doc_kind==="guide"))res.paper_mm=paper;if(RICH_PAGE)res.file_page_mm=RICH_PAGE;res.at=now();res.src=[...AIF.files.map(f=>f.name),AIF.rules.trim()?"투고 규정":""].filter(Boolean).join(", ");return res;};
 /* 읽은 틀 → 서식 값 */
 const TPL_FIELDS=["title","subtitle","title_en","degree","univ","school","dept","name","advisor","year","month","day"];
-function tplClean(r){const fp=(Array.isArray(r.front_pages)?r.front_pages:[]).map(p=>({name:String(p&&p.name||"표지").slice(0,30),lines:(Array.isArray(p&&p.lines)?p.lines:[]).map(l=>({text:String(l&&l.text||"").replace(/[↑↓←→∣]/g,"").trim().slice(0,200),size:(+l.size>=6&&+l.size<=40)?+l.size:null,align:["center","left","right"].includes(l.align)?l.align:"center",bold:!!l.bold,spaced:!!l.spaced,gap:(+l.gap_mm>0&&+l.gap_mm<200)?+l.gap_mm:0,bottom:!!l.bottom})).filter(l=>l.text||l.gap)})).filter(p=>p.lines.some(l=>l.text));
+function tplClean(r){const fp=(Array.isArray(r.front_pages)?r.front_pages:[]).map(p=>({name:String(p&&p.name||"표지").slice(0,30),lines:(Array.isArray(p&&p.lines)?p.lines:[]).map(l=>({text:String(l&&l.text||"").replace(/[↑↓←→∣]/g,"").trim().slice(0,200),size:(+l.size>=6&&+l.size<=40)?+l.size:null,align:["center","left","right"].includes(l.align)?l.align:"center",bold:!!l.bold,spaced:!!l.spaced,gap:(+l.gap_mm>0&&+l.gap_mm<200)?+l.gap_mm:0,bottom:!!l.bottom,y:(l.y_pct!=null&&+l.y_pct>=0&&+l.y_pct<=100)?+l.y_pct:null})).filter(l=>l.text||l.gap)})).filter(p=>p.lines.some(l=>l.text));
   /* 대학원 이름만 있고 대학교 이름 자리가 없으면 함께 */
   fp.forEach(p=>{const all=p.lines.map(l=>l.text).join(" ");if(!/\{univ\}/.test(all))p.lines.forEach(l=>{if(/^\{school\}$/.test(l.text.trim()))l.text="{univ} {school}";});});
   /* 축소 견본에서 읽은 크기는 실제 용지 비율만큼 키움 */
@@ -9821,7 +9831,7 @@ function tplClean(r){const fp=(Array.isArray(r.front_pages)?r.front_pages:[]).ma
   const row=(l,v)=>`<tr><th>${l}</th><td>${v}</td><td class="hint"></td></tr>`;
   if(r.doc_kind===undefined&&r.front_pages===undefined){h+=row("⚠ 확인",'<span class="tag warn">이 결과는 예전 방식으로 읽은 것이라 표지·속표지 같은 본문 앞 서식이 없습니다.</span> 양식 파일을 <b>다시 선택</b>하고 <b>AI로 양식 파악하기</b>를 다시 누르세요.');return h;}
   h+=row("문서 종류",esc(K[t.kind]));
-  h+=row("본문 앞 서식",(t.scaled?`<p class="hint" style="margin:0 0 4px">견본이 실제 용지보다 작게 그려져 있어 글자 크기를 ${t.scaled}배로 키웠습니다. 규정의 정확한 활자 크기가 있으면 '투고 규정' 칸에 붙여 넣고 다시 파악하세요.</p>`:"")+(t.front.length?t.front.map((p,i)=>`<details class="tplpg"><summary>${i+1}. ${esc(p.name)} <span class="hint">${p.lines.filter(l=>l.text).length}줄</span></summary><ol>${p.lines.filter(l=>l.text).map(l=>`<li><span class="tag">${l.size?l.size+"pt":"-"} · ${{center:"가운데",left:"왼쪽",right:"오른쪽"}[l.align]}${l.bold?" · 굵게":""}${l.spaced?" · 띄어쓰기":""}${l.gap?` · 위 ${l.gap}mm`:""}${l.bottom?" · 쪽 아래로":""}</span> ${esc(l.text)}</li>`).join("")}</ol></details>`).join(""):'<span class="tag warn">AI가 본문 앞 서식을 찾지 못했습니다</span> — 기본 제목 쪽을 씁니다'));
+  h+=row("본문 앞 서식",(t.scaled?`<p class="hint" style="margin:0 0 4px">견본이 실제 용지보다 작게 그려져 있어 글자 크기를 ${t.scaled}배로 키웠습니다. 규정의 정확한 활자 크기가 있으면 '투고 규정' 칸에 붙여 넣고 다시 파악하세요.</p>`:"")+(t.front.length?t.front.map((p,i)=>`<details class="tplpg"><summary>${i+1}. ${esc(p.name)} <span class="hint">${p.lines.filter(l=>l.text).length}줄</span></summary><ol>${p.lines.filter(l=>l.text).map(l=>`<li><span class="tag">${l.size?l.size+"pt":"-"} · ${{center:"가운데",left:"왼쪽",right:"오른쪽"}[l.align]}${l.bold?" · 굵게":""}${l.spaced?" · 띄어쓰기":""}${l.gap?` · 위 ${l.gap}mm`:""}${l.bottom?" · 쪽 아래로":""}${l.y!=null?` · 위치 ${l.y}%`:""}</span> ${esc(l.text)}</li>`).join("")}</ol></details>`).join(""):'<span class="tag warn">AI가 본문 앞 서식을 찾지 못했습니다</span> — 기본 제목 쪽을 씁니다'));
   const s=t.sizes;h+=row("제목·각주 크기",`장 ${s.chapter||"-"} · 절 ${s.section||"-"} · 소절 ${s.subsection||"-"} · 각주 ${s.footnote||"-"} pt`);
   if(t.order)h+=row("구성 순서",esc(t.order.join(" → ")));}catch(e){}return h;};}
 /* 자리표시 채우기 */
@@ -9833,7 +9843,10 @@ function tplPages(){const t=(S.format||{}).tpl;if(!t||!t.front||!t.front.length)
   const availH=pm[1]-(+f.mt||25)-(+f.mb||25)-8,availW=pm[0]-(+f.ml||25)-(+f.mr||25),bodyPt=+f.size||10;
   /* 긴 제목이 여러 줄로 넘어가 쪽을 넘기지 않게, 넘칠 것 같으면 줄 사이 간격을 비율대로 줄임 */
   const estH=l=>{const pt=l.size||bodyPt,em=pt*0.3528;const w=[...String(l.t)].reduce((a,c)=>a+(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff\u3000-\u303f\uff00-\uffef『』「」]/.test(c)?1:0.55),0)*em;return Math.max(1,Math.ceil(w/availW))*em*1.6;};
-  return t.front.map(p=>{const lines=p.lines.map(l=>Object.assign({},l,{t:tplLine(l,V)})).filter(l=>l.t.trim()||l.gap);const gaps=lines.reduce((a,l)=>a+(l.gap||0),0),txt=lines.reduce((a,l)=>a+estH(l),0);
+  return t.front.map(p=>{const lines=p.lines.map(l=>Object.assign({},l,{t:tplLine(l,V)})).filter(l=>l.t.trim()||l.gap);
+    /* 견본의 세로 위치(y%)가 있으면 그 위치에 맞춰 간격을 계산(쪽 전체 높이 기준) */
+    if(lines.filter(l=>l.y!=null).length>=2){const mt=+f.mt||25;let bottom=0;lines.forEach(l=>{const h=estH(l);if(l.y!=null){const top=l.y/100*pm[1]-mt-h/2;l.gap=Math.max(0,Math.round((top-bottom)*10)/10);}bottom+=(l.gap||0)+h;});lines.forEach(l=>{l.bottom=false;});}
+    const gaps=lines.reduce((a,l)=>a+(l.gap||0),0),txt=lines.reduce((a,l)=>a+estH(l),0);
     if(gaps>0&&gaps+txt>availH){const k=Math.max(0,(availH-txt)/gaps);lines.forEach(l=>{if(l.gap)l.gap=Math.round(l.gap*k*10)/10;});}
     /* 쪽 아래에 붙는 묶음: 남는 공간을 그 앞에 */
     const bi=lines.findIndex(l=>l.bottom);if(bi>0){const used=lines.reduce((a,l)=>a+(l.gap||0)+estH(l),0);const free=availH-used;if(free>0)lines[bi].gap=Math.round(((lines[bi].gap||0)+free)*10)/10;}
