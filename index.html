@@ -2049,6 +2049,16 @@ td.tytd{white-space:nowrap}
 .rvfrow{gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}.rvfrow input{flex:1;min-width:160px}
 #rvmodal .rvm-live{font-weight:700;color:#167A45}
 #rvmodal .rvm-mode{display:flex;flex-direction:column;gap:6px;text-align:left;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#FFFBEF;border:1px solid #F3E6BF;font-size:14px}#rvmodal .rvm-mode label{display:flex;gap:8px;align-items:flex-start}
+#rvmodal .rvm-mode{gap:8px!important}
+#rvmodal .rvm-mh{font-size:14px;margin-bottom:2px}
+#rvmodal .rvm-opt{display:flex!important;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #EFE4C4;cursor:pointer}
+#rvmodal .rvm-opt:has(input:checked){border-color:#13B366;box-shadow:0 0 0 2px rgba(19,179,102,.15)}
+#rvmodal .rvm-opt input{margin-top:3px;flex:0 0 auto}
+#rvmodal .rvm-ot{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#rvmodal .rvm-o1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#rvmodal .rvm-o1 b{font-size:14.5px}#rvmodal .rvm-o1 em{font-style:normal;font-weight:700;color:#167A45;white-space:nowrap;font-size:14px}
+#rvmodal .rvm-ot small{color:#6B6B6B;font-size:13px}
+#rvmodal .rvm-ex{font-size:12.5px;color:#7A6A3A;background:#FFF8E6;border-radius:8px;padding:6px 8px;line-height:1.55}
 </style></head>
 <body>
 <div class="app">
@@ -9659,7 +9669,9 @@ async function rvReflect(){if(RV2BUSY)return;const W=rvWork(),sv=RV2S();const J=
   window.__rvCost=chCost;const sc=TA.reduce((a,x)=>a+secCost(x),0);
   const rows=J.map(c=>{const ci=S.design.chapters.indexOf(c)+1;return `<label class="rvm-item"><input type="checkbox" data-rvj="${esc(c.ch_id)}" data-cost="${chCost(c).toFixed(3)}" checked><span><b>${ci}장 다시 구성</b> <span class="hint">장 전체 의견: ${esc(rvNoteOf(c.ch_id).slice(0,40))}${rvNoteOf(c.ch_id).length>40?"…":""}</span></span><em>약 $${chCost(c).toFixed(2)}</em></label>`;}).join("")
     +(TA.length?`<label class="rvm-item"><input type="checkbox" data-rvj="__sec" data-cost="${sc.toFixed(3)}" checked><span><b>절 단위 수정 ${TA.length}개 절</b> <span class="hint">절 의견 ${TA.filter(x=>rvNoteOf(x.key)).length}${rvGlobal()?` · 전체 관점 ${TA.filter(x=>!rvNoteOf(x.key)).length}`:""}</span></span><em>약 $${sc.toFixed(2)}</em></label>`:"");
-  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`반영할 것만 체크하세요. <span class="hint">이미 반영한 곳은 의견이 바뀌지 않으면 목록에 나오지 않습니다.</span>`,`${J.length?`<div class="rvm-mode"><b>장 다시 구성 방식</b><label><input type="radio" name="rvmode" value="place" ${RVMODE!=="write"?"checked":""}> 원래 문장 그대로 새 목차에 재배치 <span class="hint">빠르고 저렴 · 장마다 약 $${J.reduce((a,c)=>a+chCostP(c),0)/J.length>=0?(J.reduce((a,c)=>a+chCostP(c),0)/J.length).toFixed(2):"0"}</span></label><label><input type="radio" name="rvmode" value="write" ${RVMODE==="write"?"checked":""}> 새 목차에 맞게 AI가 절마다 다듬어 다시 쓰기 <span class="hint">분량 줄이기·합치기에 적합 · 장마다 약 $${(J.reduce((a,c)=>a+chCostW(c),0)/J.length).toFixed(2)}</span></label></div>`:""}<div class="rvm-list">${rows}</div><p class="rvm-sum">예상 비용 합계 <b id="rvm_tot"></b> <span class="hint">(${esc(G.model||"")} 기준 대략치 · 실제는 원고 길이에 따라 달라집니다)</span></p>`);
+  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`반영할 것만 체크하세요. <span class="hint">이미 반영한 곳은 의견이 바뀌지 않으면 목록에 나오지 않습니다.</span>`,`${J.length?`<div class="rvm-mode"><b class="rvm-mh">장 다시 구성 방식</b>
+<label class="rvm-opt"><input type="radio" name="rvmode" value="place" ${RVMODE!=="write"?"checked":""}><span class="rvm-ot"><span class="rvm-o1"><b>원래 문장 그대로 새 목차에 재배치</b><em>장마다 약 $${(J.reduce((a,c)=>a+chCostP(c),0)/J.length).toFixed(2)}</em></span><small>빠르고 저렴 · 문장은 손대지 않고 문단 위치만 바꿉니다</small><span class="rvm-ex">예) 원래 1.3절에 있던 문단 세 개가 새 목차의 1.2.1 아래로 문장 그대로 옮겨지고, 새 절 첫머리에 필요하면 한두 문장의 도입문만 붙습니다.</span></span></label>
+<label class="rvm-opt"><input type="radio" name="rvmode" value="write" ${RVMODE==="write"?"checked":""}><span class="rvm-ot"><span class="rvm-o1"><b>새 목차에 맞게 AI가 절마다 다듬어 다시 쓰기</b><em>장마다 약 $${(J.reduce((a,c)=>a+chCostW(c),0)/J.length).toFixed(2)}</em></span><small>분량 줄이기·합치기에 적합 · 문장이 새로 쓰입니다</small><span class="rvm-ex">예) 결론의 절 11개 분량을 3장으로 줄이라는 의견이면, 겹치는 문단을 합치고 요약해 새 절마다 자연스럽게 이어지는 글로 다시 씁니다.</span></span></label></div>`:""}<div class="rvm-list">${rows}</div><p class="rvm-sum">예상 비용 합계 <b id="rvm_tot"></b> <span class="hint">(${esc(G.model||"")} 기준 대략치 · 실제는 원고 길이에 따라 달라집니다)</span></p>`);
   const mr=document.querySelector("#rvmodal input[name=rvmode]:checked");if(mr)RVMODE=mr.value;
   if(!ok)return;const pick=new Set([...document.querySelectorAll("#rvmodal [data-rvj]")].filter(b=>b.checked).map(b=>b.dataset.rvj));
   const J2=J.filter(c=>pick.has(c.ch_id)),T2=pick.has("__sec")?TA.slice():[];if(!J2.length&&!T2.length){rvModalClose();toast("고른 항목이 없어 반영하지 않았습니다.");return;}
