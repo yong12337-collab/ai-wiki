@@ -2040,6 +2040,13 @@ td.tytd{white-space:nowrap}
 #rvmodal .rvm-bar{height:8px;border-radius:99px;background:#EEF5F1;overflow:hidden;margin:12px 0 6px}#rvmodal .rvm-bar i{display:block;height:100%;background:linear-gradient(90deg,#2FD27F,#0E9F8E);transition:width .3s}
 #rvmodal .rvm-done{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2FD27F,#0E9F8E);box-shadow:0 6px 18px rgba(19,179,102,.35)}
 #rvmodal .rvm-all{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F6FAF8;font-size:14px;text-align:left}
+#rvmodal .rvm-done.bad{background:linear-gradient(135deg,#F2994A,#D9534F);box-shadow:0 6px 18px rgba(217,83,79,.3)}
+#rvmodal .rvm-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px;text-align:left;max-height:40vh;overflow:auto}
+#rvmodal .rvm-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#F6FAF8;border:1px solid #E3F1E8;font-size:14px}
+#rvmodal .rvm-item span{flex:1;line-height:1.5}#rvmodal .rvm-item em{font-style:normal;font-weight:700;color:#167A45;white-space:nowrap}
+#rvmodal .rvm-sum{margin-top:8px}#rvmodal .rvm-box{width:min(560px,94vw)}
+.rvfind{margin-bottom:16px}.rvfind summary{cursor:pointer;list-style:none}.rvfind summary::-webkit-details-marker{display:none}
+.rvfrow{gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}.rvfrow input{flex:1;min-width:160px}
 </style></head>
 <body>
 <div class="app">
@@ -9586,30 +9593,59 @@ const rvNoteOf=k=>String(RN()[k]||"").trim();
 const rvGlobal=()=>String(S.revGlobal||"").trim();
 const rvSig=x=>{const own=rvNoteOf(x.key),ch=x.chapter?"":rvNoteOf(x.ch.ch_id),g=rvGlobal();return own||ch||g?own+"||"+ch+"||"+g:"";};
 const rvHasNote=x=>!!(rvNoteOf(x.key)||(!x.chapter&&rvNoteOf(x.ch.ch_id)));
-const rvPending=(all)=>rvWork().filter(x=>{const n=rvSig(x);if(!n||RV2A()[x.key]===hashT(n))return false;return rvHasNote(x)||(all&&rvGlobal());});
+/* 장 전체 의견이 있는 장은 장 단위로 한 번에 다시 구성(절 삭제·통합·다른 장으로 옮기기 가능) */
+const rvChSig=c=>{const n=rvNoteOf(c.ch_id);if(!n)return "";const sec=units().filter(x=>x.ch===c&&!x.head).map(x=>rvNoteOf(x.key)).filter(Boolean).join("|");return n+"||"+sec+"||"+rvGlobal();};
+const rvChJobs=()=>S.design.chapters.filter(c=>{const g=rvChSig(c);return g&&RV2A()["ch:"+c.ch_id]!==hashT(g);});
+const rvPending=(all)=>{const J=new Set(rvChJobs().map(c=>c.ch_id));return rvWork().filter(x=>!J.has(x.ch.ch_id)).filter(x=>{const n=rvSig(x);if(!n||RV2A()[x.key]===hashT(n))return false;return rvHasNote(x)||(all&&rvGlobal());});};
 let RV2BUSY=false;
 function rvModal(html){let m=document.getElementById("rvmodal");if(!m){m=document.createElement("div");m.id="rvmodal";document.body.appendChild(m);}m.innerHTML=`<div class="rvm-box" role="dialog" aria-modal="true">${html}</div>`;m.style.display="flex";return m;}
 function rvModalClose(){const m=document.getElementById("rvmodal");if(m)m.style.display="none";}
 function rvAsk(title,body,extra){return new Promise(res=>{const m=rvModal(`<h3>${title}</h3><p>${body}</p>${extra||""}<div class="rvm-btns"><button class="btn" id="rvm_no">아니오</button><button class="btn rvai" id="rvm_yes">예</button></div>`);
-  m.querySelector("#rvm_no").onclick=()=>{rvModalClose();res(false);};m.querySelector("#rvm_yes").onclick=()=>{res(true);};});}
-async function rvReflect(){if(RV2BUSY)return;const W=rvWork(),sv=RV2S();const done=W.filter(x=>sv[x.key]).length;const T0=rvPending(false),TA=rvPending(true);
-  if(!TA.length){const ok=await rvAsk("반영할 수정 의견이 없습니다","저장된 수정 의견이 없습니다.<br>지금 원고 그대로 <b>논문 확인</b>으로 넘어갈까요?");if(!ok)return;rvModalClose();WST="final";go("write");return;}
+  m.querySelector("#rvm_no").onclick=()=>{rvModalClose();res(false);};const up=()=>{const t=document.getElementById("rvm_tot");if(!t)return;const v=[...m.querySelectorAll("[data-rvj]")].filter(b=>b.checked).reduce((a,b)=>a+(+b.dataset.cost||0),0);t.textContent="약 $"+v.toFixed(2);};m.querySelectorAll("[data-rvj]").forEach(b=>b.onchange=up);up();m.querySelector("#rvm_yes").onclick=()=>{res(true);};});}
+async function rvChapterRewrite(c){const D=S.design,ci=D.chapters.indexOf(c),w=S.writing[c.ch_id],src=String(w.text||"");const n=bodyChars(src);
+  const secNotes=units().filter(x=>x.ch===c&&!x.head&&rvNoteOf(x.key)).map(x=>`- ${x.label}: ${rvNoteOf(x.key)}`).join("\n");
+  const others=D.chapters.map((x,i)=>`${i+1}장 ${x.title.replace(NUM_PREFIX,"")}`).join(" / ");
+  const prompt=`${projectContext()}\n연구 목적: ${D.fields.purpose.value}\n핵심 관점: ${D.fields.view.value}\n논문 전체 장 구성: ${others}\n\n지금 다시 구성할 장: ${ci+1}장 「${c.title.replace(NUM_PREFIX,"")}」 (현재 공백 제외 약 ${n}자)\n\n저자의 장 전체 수정 의견(가장 중요, 반드시 그대로 실행): ${rvNoteOf(c.ch_id)}\n${secNotes?`이 장의 절별 저자 의견:\n${secNotes}\n`:""}${rvGlobal()?`전체 수정·보완 관점: ${rvGlobal()}\n`:""}\n현재 장 원고:\n<<<\n${src}\n>>>\n\n규칙:\n- 저자 의견대로 이 장을 다시 구성하세요. 절을 없애거나 합치거나 순서를 바꾸는 것도 의견에 따르면 됩니다. 쪽수 지시가 있으면 아래한글 1쪽을 공백 포함 약 1,700자로 계산해 맞추고, 분량 지시가 없으면 원래 분량을 유지하세요.\n- 절을 남길 때는 각 절 제목을 한 줄에 '### 제목' 형식으로 쓰세요(번호는 쓰지 마세요). 절 없이 한 덩어리로 쓰라는 의견이면 절 제목 없이 본문만 쓰세요. 장 제목은 쓰지 마세요.\n- 남기는 내용의 [@문헌id] 인용 표시와 [^각주] 는 그대로 유지하세요. 줄이거나 옮기면서 빠지는 내용의 각주는 함께 빠져도 됩니다. 문헌에 없는 내용을 지어내지 마세요.\n- 저자 의견에 따라 이 장에서 빼는 내용 중 다른 장에 넣을 만한 것이 있으면, 본문 맨 끝에 '@@MOVE 장번호@@' 한 줄을 쓰고 그 아래에 그 장에 덧붙일 문단을 쓰세요(여러 장이면 반복). 없으면 쓰지 마세요.\n- 마크다운(굵게·목록)은 쓰지 말고 문단은 빈 줄로 나누세요. 설명 없이 결과만 출력하세요.`;
+  const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const tgt=want?(+want[1])*1700:n;
+  const out=stripTxt(await callClaude(prompt,Math.min(32000,Math.round(tgt*1.6)+3000)));if(G.lastStop==="max_tokens")throw new Error("응답이 너무 길어 중간에 잘렸습니다. 장 의견에 분량을 줄여 달라고 적거나 다시 시도하세요.");
+  const parts=out.split(/^\s*@@MOVE\s*(\d+)\s*@@\s*$/m);const body=parts[0].trim();if(bodyChars(body)<200)throw new Error("다시 구성한 장이 너무 짧게 나왔습니다. 다시 시도하세요.");
+  const p=secSplit(body);const txt=p.secs.length?secJoin(ci,p):body;
+  saveVersion(c.ch_id,"장 다시 구성 전");w.text=txt;w.updated=now();try{syncCitations(w);reviewChapter(c.ch_id);}catch(e){}saveVersion(c.ch_id,"수정·보완(장 다시 구성)");
+  const moved=[];for(let i=1;i<parts.length;i+=2){const k=+parts[i]-1,t=String(parts[i+1]||"").trim();const tc=D.chapters[k];if(!tc||tc===c||!t)continue;const tw=S.writing[tc.ch_id]=S.writing[tc.ch_id]||{text:"",versions:[],citations:[],flags:[]};
+    saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣기 전`);tw.text=(String(tw.text||"").trim()+"\n\n"+t).trim();tw.updated=now();try{syncCitations(tw);}catch(e){}saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣음`);moved.push(k+1);}
+  /* 옛 절 의견은 새 구성에 녹였으므로 정리하고, 새 절은 확인·반영된 것으로 표시 */
+  Object.keys(RN()).forEach(k=>{if(k.startsWith(c.ch_id+"#"))delete RN()[k];});Object.keys(RV2S()).forEach(k=>{if(k.startsWith(c.ch_id+"#"))delete RV2S()[k];});
+  RV2A()["ch:"+c.ch_id]=hashT(rvChSig(c));units().filter(x=>x.ch===c&&!x.head).forEach(x=>{RV2S()[x.key]=now();const g=rvSig(x);if(g)RV2A()[x.key]=hashT(g);});
+  return {changed:src.replace(/\s/g,"")!==txt.replace(/\s/g,""),moved,secs:p.secs.length};}
+async function rvReflect(){if(RV2BUSY)return;const W=rvWork(),sv=RV2S();const J=rvChJobs(),TA=rvPending(true);let total=J.length+TA.length;
+  if(!total){const ok=await rvAsk("반영할 수정 의견이 없습니다","저장된 수정 의견이 없거나 모두 반영했습니다.<br>지금 원고 그대로 <b>논문 확인</b>으로 넘어갈까요?");if(!ok)return;rvModalClose();WST="final";go("write");return;}
   if(!G.apiKey){rvModal(`<h3>Claude API 키가 필요합니다</h3><p>AI가 수정하려면 연결 설정에서 Claude API 키를 넣어야 합니다. 키 없이 고치려면 '직접 고치기'를 쓰세요.</p><div class="rvm-btns"><button class="btn" id="rvm_x">닫기</button></div>`).querySelector("#rvm_x").onclick=rvModalClose;return;}
-  const own=TA.filter(x=>rvNoteOf(x.key)).length,chn=TA.filter(x=>!rvNoteOf(x.key)&&!x.chapter&&rvNoteOf(x.ch.ch_id)).length,gl=TA.length-own-chn;
-  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`AI가 고칠 절 <b>${TA.length}</b>개 <span class="hint">(절 의견 ${own} · 장 전체 의견 ${chn}${gl?` · 전체 관점 ${gl}`:""})</span>${rvGlobal()?"<br>전체 수정·보완 관점은 고치는 모든 절에 함께 반영됩니다.":""}<br><span class="hint">절마다 Claude를 한 번씩 부릅니다. 고치기 전 글은 버전 기록에 남고, 이미 반영한 절은 의견이 바뀌지 않으면 다시 고치지 않습니다.</span>`);if(!ok)return;
-  const T=TA;
-  RV2BUSY=true;let n=0;const fail=[];
-  const prog=(i,x)=>rvModal(`<div class="rvm-spin" aria-hidden="true"></div><h3>AI가 수정·반영하는 중입니다…</h3><p><b>${i}/${T.length}</b> · 「${esc(x.label)}」</p><div class="rvm-bar"><i style="width:${Math.round((i-1)/T.length*100)}%"></i></div><p class="hint">창을 닫거나 다른 화면으로 옮기지 마세요.</p>`);
-  for(const [i,x] of T.entries()){prog(i+1,x);
-    try{const u=unitOf(x.key);if(!u)continue;const t=await makeProposal(u,{presets:new Set(),common:rvGlobal()?`전체 수정·보완 관점(모든 절에 반영): ${rvGlobal()}`:"",extra:"",useAI:false});setUnitText(unitOf(x.key),t);delete RP()[x.key];RV2A()[x.key]=hashT(rvSig(x));n++;await flush();}
-    catch(e){fail.push(x.label);logSync("write","수정·보완","error",`${x.label}: ${e.message}`);}}
-  RV2BUSY=false;logSync("write","수정·보완","ok",`수정 의견 ${n}/${T.length}개 반영`);S.revDone={at:now()};try{takeSnapshot("수정·보완 반영",true,"revise");}catch(e){}await flush();
-  const m=rvModal(`<div class="rvm-done" aria-hidden="true">✓</div><h3>완료되었습니다</h3><p>${n}개 절을 수정·반영했습니다.${fail.length?`<br><span class="tag warn">${fail.length}개 실패: ${esc(fail.slice(0,3).join(", "))}${fail.length>3?" 등":""}</span> 다시 누르면 실패한 절만 반영합니다.`:""}</p><div class="rvm-btns">${fail.length?'<button class="btn" id="rvm_stay">수정·보완에 머물기</button>':""}<button class="btn rvai" id="rvm_go">논문 확인에서 보기 →</button></div>`);
-  const st=m.querySelector("#rvm_stay");if(st)st.onclick=()=>{rvModalClose();render();};m.querySelector("#rvm_go").onclick=()=>{rvModalClose();WST="final";go("write");};}
+  const pr=PRICE[G.model]||PRICE["claude-sonnet-5-5"];const usd=(i,o)=>(i*pr[0]+o*pr[1])/1e6;
+  const chCost=c=>{const t=String((S.writing[c.ch_id]||{}).text||"").length;const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const o=want?(+want[1])*1700:t;return usd((t+4000)/1.2,o/1.2);};
+  const secCost=x=>{const t=String(x.text||"").length;return usd((t+6000)/1.2,t/1.2);};
+  const sc=TA.reduce((a,x)=>a+secCost(x),0);
+  const rows=J.map(c=>{const ci=S.design.chapters.indexOf(c)+1;return `<label class="rvm-item"><input type="checkbox" data-rvj="${esc(c.ch_id)}" data-cost="${chCost(c).toFixed(3)}" checked><span><b>${ci}장 다시 구성</b> <span class="hint">장 전체 의견: ${esc(rvNoteOf(c.ch_id).slice(0,40))}${rvNoteOf(c.ch_id).length>40?"…":""}</span></span><em>약 $${chCost(c).toFixed(2)}</em></label>`;}).join("")
+    +(TA.length?`<label class="rvm-item"><input type="checkbox" data-rvj="__sec" data-cost="${sc.toFixed(3)}" checked><span><b>절 단위 수정 ${TA.length}개 절</b> <span class="hint">절 의견 ${TA.filter(x=>rvNoteOf(x.key)).length}${rvGlobal()?` · 전체 관점 ${TA.filter(x=>!rvNoteOf(x.key)).length}`:""}</span></span><em>약 $${sc.toFixed(2)}</em></label>`:"");
+  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`반영할 것만 체크하세요. <span class="hint">이미 반영한 곳은 의견이 바뀌지 않으면 목록에 나오지 않습니다.</span>`,`<div class="rvm-list">${rows}</div><p class="rvm-sum">예상 비용 합계 <b id="rvm_tot"></b> <span class="hint">(${esc(G.model||"")} 기준 대략치 · 실제는 원고 길이에 따라 달라집니다)</span></p>`);
+  if(!ok)return;const pick=new Set([...document.querySelectorAll("#rvmodal [data-rvj]")].filter(b=>b.checked).map(b=>b.dataset.rvj));
+  const J2=J.filter(c=>pick.has(c.ch_id)),T2=pick.has("__sec")?TA.slice():[];if(!J2.length&&!T2.length){rvModalClose();toast("고른 항목이 없어 반영하지 않았습니다.");return;}
+  J.length=0;J.push(...J2);TA.length=0;TA.push(...T2);
+  total=J.length+TA.length;RV2BUSY=true;let n=0,chg=0,step=0;const fail=[],notes=[];let lastErr="";
+  const prog=(lab)=>{step++;rvModal(`<div class="rvm-spin" aria-hidden="true"></div><h3>AI가 수정·반영하는 중입니다…</h3><p><b>${step}/${total}</b> · 「${esc(lab)}」</p><div class="rvm-bar"><i style="width:${Math.round((step-1)/total*100)}%"></i></div><p class="hint">${/장 다시 구성/.test(lab)?"장 전체를 다시 쓰고 있어 몇 분 걸릴 수 있습니다. ":""}창을 닫거나 다른 화면으로 옮기지 마세요.</p>`);};
+  for(const c of J){const ci=S.design.chapters.indexOf(c)+1;prog(`${ci}장 다시 구성`);
+    try{const r=await rvChapterRewrite(c);n++;if(r.changed)chg++;notes.push(`${ci}장: ${r.secs?`절 ${r.secs}개로 구성`:"절 없이 한 덩어리로 구성"}${r.moved.length?` · ${r.moved.join(", ")}장으로 일부 내용 옮김`:""}`);await flush();}
+    catch(e){fail.push(`${ci}장`);lastErr=e.message;logSync("write","수정·보완","error",`${ci}장 다시 구성: ${e.message}`);}}
+  for(const x of TA){prog(x.label);
+    try{const u=unitOf(x.key);if(!u)continue;const before=u.text;const t=await makeProposal(u,{presets:new Set(),common:rvGlobal()?`전체 수정·보완 관점(모든 절에 반영): ${rvGlobal()}`:"",extra:"",useAI:false});setUnitText(unitOf(x.key),t);if(String(t).replace(/\s/g,"")!==String(before).replace(/\s/g,""))chg++;delete RP()[x.key];RV2A()[x.key]=hashT(rvSig(x));n++;await flush();}
+    catch(e){fail.push(x.label);lastErr=e.message;logSync("write","수정·보완","error",`${x.label}: ${e.message}`);}}
+  RV2BUSY=false;logSync("write","수정·보완",n?"ok":"error",`대상 ${total}곳 · 반영 ${n}곳(본문 변경 ${chg}곳) · 실패 ${fail.length}곳${lastErr?` — ${lastErr}`:""}`);if(n)S.revDone={at:now()};try{takeSnapshot("수정·보완 반영",true,"revise");}catch(e){}await flush();
+  const m=rvModal(`<div class="rvm-done${n?"":" bad"}" aria-hidden="true">${n?"✓":"!"}</div><h3>${n?"완료되었습니다":"반영하지 못했습니다"}</h3><p>대상 ${total}곳 중 <b>${n}</b>곳 반영 · 본문이 실제로 바뀐 곳 <b>${chg}</b>곳${n-chg?` · 거의 그대로 ${n-chg}곳`:""}${notes.length?`<br><span class="hint">${esc(notes.join(" / "))}</span>`:""}${fail.length?`<br><span class="tag warn">실패 ${fail.length}곳: ${esc(fail.slice(0,3).join(", "))}${fail.length>3?" 등":""}</span><br><span class="hint">실패 이유: ${esc(lastErr)}</span><br>다시 누르면 실패한 곳만 반영합니다.`:""}</p><div class="rvm-btns">${fail.length?'<button class="btn" id="rvm_stay">수정·보완에 머물기</button>':""}${n?'<button class="btn rvai" id="rvm_go">논문 확인에서 보기 →</button>':""}</div>`);
+  const st=m.querySelector("#rvm_stay");if(st)st.onclick=()=>{rvModalClose();REV.sel="";render();};const gg=m.querySelector("#rvm_go");if(gg)gg.onclick=()=>{rvModalClose();REV.sel="";WST="final";go("write");};}
 /* 화면 */
 {const _v=VIEWS.revise;VIEWS.revise=()=>{let h=_v();
   h=h.replace(/<section class="card rvbatch">[\s\S]*?<\/section>(?=<div class="wsbar)/,"");
-  h=h.replace(/(<h1>[^<]*<\/h1>)/,"$1"+wjTabs("evaluate")+`<section class="card rvglobal"><div class="row" style="justify-content:space-between"><label for="rv_global">🧭 <b>전체 수정·보완 관점</b> <span class="hint">— 논문 전체에 걸쳐 고칠 방향을 적으면 모든 절에 반영됩니다</span></label><span class="row" style="gap:8px"><span class="hint" id="rv_gsaved">${rvGlobal()?"저장됨":""}</span><button class="btn sm rvsave" id="rv_gsave">저장</button></span></div><textarea id="rv_global" rows="3" placeholder="예: 용어를 하나로 통일하고, 단정적인 표현은 근거와 함께 쓰며, 문단 사이 연결을 자연스럽게 해 주세요.">${esc(S.revGlobal||"")}</textarea></section>`);return h;};}
+  h=h.replace(/(<h1>[^<]*<\/h1>)/,"$1"+wjTabs("evaluate")+`<section class="card rvglobal"><div class="row" style="justify-content:space-between"><label for="rv_global">🧭 <b>전체 수정·보완 관점</b> <span class="hint">— 논문 전체에 걸쳐 고칠 방향을 적으면 모든 절에 반영됩니다</span></label><span class="row" style="gap:8px"><span class="hint" id="rv_gsaved">${rvGlobal()?"저장됨":""}</span><button class="btn sm rvsave" id="rv_gsave">저장</button></span></div><textarea id="rv_global" rows="3" placeholder="예: 용어를 하나로 통일하고, 단정적인 표현은 근거와 함께 쓰며, 문단 사이 연결을 자연스럽게 해 주세요.">${esc(S.revGlobal||"")}</textarea></section>`+`<details class="card rvfind"><summary>🔎 <b>찾아 바꾸기</b> <span class="hint">— 원고 전체에서 같은 말을 한꺼번에 바꿉니다. AI를 쓰지 않아 비용이 들지 않습니다.</span></summary>
+    <div class="row rvfrow"><input type="text" id="rv_f" placeholder="찾을 말 (예: RQ1)"><span aria-hidden="true">→</span><input type="text" id="rv_r" placeholder="바꿀 말 (예: 첫째 질문)"><button class="btn sm" id="rv_fcount">찾기</button><button class="btn sm rvsave" id="rv_fgo">모두 바꾸기</button></div><p class="hint" id="rv_fmsg">절 제목·본문·각주를 모두 찾습니다(장 제목은 연구 설계에서 바꿉니다). 바꾸기 전 글은 버전 기록에 남습니다.</p></details>`);return h;};}
 function rvDecorate(){if(current!=="revise")return;const W=rvWork(),sv=RV2S(),u=unitOf(REV.sel);
   const h1=document.querySelector("#view h1");if(h1){const n=[...h1.childNodes].reverse().find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent="수정·보완";}
   document.querySelectorAll("#view .rvbatch, #view .evmini-sum").forEach(e=>e.remove());
@@ -9623,11 +9659,18 @@ function rvDecorate(){if(current!=="revise")return;const W=rvWork(),sv=RV2S(),u=
   const ns=$("#rv_nsaved");if(ns&&u){const a=RV2A()[u.key],n=u.head?"":rvSig(u);ns.innerHTML=n&&a===hashT(n)?'<span class="tag good">AI 반영됨</span>':(sv[u.key]||(u.head&&rvNoteOf(u.key)))?'<span class="tag">✓ 저장됨</span>':"";}
   document.querySelectorAll("#view .rvi[data-rvsel]").forEach(b=>{const k=b.dataset.rvsel,sm=b.querySelector("small");if(!sm||sm.querySelector(".rvok"))return;const x=unitOf(k);if(!x)return;const own=rvNoteOf(k),n=x.head?"":rvSig(x);
     sm.insertAdjacentHTML("beforeend",(sv[k]?'<em class="rvok">✓</em>':"")+(own?(x.head?'<em class="rvmemo">장 의견</em>':RV2A()[k]===hashT(n)?'<em class="rvmemo done">반영됨</em>':'<em class="rvmemo">수정 의견</em>'):""));});
-  const done=W.filter(x=>sv[x.key]).length,np=rvPending(true).length,all=done===W.length;
+  const done=W.filter(x=>sv[x.key]).length,np=rvPending(true).length+rvChJobs().length,all=done===W.length;
   const bar=document.querySelector("#view .wsbar");if(bar){bar.classList.toggle("saved",all);
-    bar.innerHTML=`<span class="hint rvprog">확인 <b>${done}/${W.length}</b>절 · AI가 고칠 절 <b>${np}</b>개${all?" · 모든 절을 저장했습니다":""}</span><span class="row"><button class="btn rvsave" id="rv_save1" ${RV2BUSY?"disabled":""}>저장</button><button class="btn primary btn-next" id="rv_next1" ${RV2BUSY?"disabled":""}>다음</button><button class="btn rvai rvglow" id="rv_ai" ${RV2BUSY?"disabled":""} title="지금까지 저장한 수정 의견으로 AI가 원고를 고칩니다">AI로 수정 및 반영하기</button></span>`;
+    bar.innerHTML=`<span class="hint rvprog">확인 <b>${done}/${W.length}</b>절 · AI가 고칠 곳 <b>${np}</b>곳${all?" · 모든 절을 저장했습니다":""}</span><span class="row"><button class="btn rvsave" id="rv_save1" ${RV2BUSY?"disabled":""}>저장</button><button class="btn primary btn-next" id="rv_next1" ${RV2BUSY?"disabled":""}>다음</button><button class="btn rvai rvglow" id="rv_ai" ${RV2BUSY?"disabled":""} title="지금까지 저장한 수정 의견으로 AI가 원고를 고칩니다">AI로 수정 및 반영하기</button></span>`;
     $("#rv_save1").onclick=rvSave;$("#rv_next1").onclick=rvNext;$("#rv_ai").onclick=rvReflect;}
-  const gs=$("#rv_gsave"),gt=$("#rv_global");if(gs&&gt&&!gs.dataset.b){gs.dataset.b="1";const sv=async()=>{S.revGlobal=gt.value.trim();await flush();const t=$("#rv_gsaved");if(t)t.textContent=S.revGlobal?"저장됨":"";const pb=document.querySelectorAll("#view .rvprog b")[1];if(pb)pb.textContent=rvPending(true).length;};
+  const fc=$("#rv_fcount"),fg=$("#rv_fgo");if(fc&&!fc.dataset.b){fc.dataset.b="1";const cnt=()=>{const f=$("#rv_f").value;if(!f)return null;const per=[];let tot=0;S.design.chapters.forEach((c,i)=>{const t=String((S.writing[c.ch_id]||{}).text||"");const k=t.split(f).length-1;if(k){per.push(`${i+1}장 ${k}곳`);tot+=k;}});return {tot,per};};
+    const msg=t=>{const m=$("#rv_fmsg");if(m)m.innerHTML=t;};
+    fc.onclick=()=>{const r=cnt();if(!r)return msg("찾을 말을 넣으세요.");msg(r.tot?`<b>${r.tot}곳</b> 찾음 · ${esc(r.per.join(", "))}`:"찾지 못했습니다.");};
+    fg.onclick=async()=>{const f=$("#rv_f").value,to=$("#rv_r").value;const r=cnt();if(!r)return msg("찾을 말을 넣으세요.");if(!r.tot)return msg("찾지 못했습니다.");
+      if(!confirm(`「${f}」 ${r.tot}곳을 「${to}」(으)로 모두 바꿀까요?\n(${r.per.join(", ")})\n바꾸기 전 글은 버전 기록에 남습니다.`))return;
+      S.design.chapters.forEach(c=>{const w=S.writing[c.ch_id];if(!w||!String(w.text||"").includes(f))return;saveVersion(c.ch_id,`찾아 바꾸기 전 (${f}→${to})`);w.text=String(w.text).split(f).join(to);w.updated=now();try{syncCitations(w);}catch(e){}});
+      logSync("write","찾아 바꾸기","ok",`${f} → ${to} · ${r.tot}곳`);await flush();toast(`${r.tot}곳을 바꿨습니다.`);const y=window.scrollY;render();window.scrollTo(0,y);const d=document.querySelector("#view .rvfind");if(d)d.open=true;const m2=$("#rv_fmsg");if(m2)m2.innerHTML=`✓ 「${esc(f)}」 ${r.tot}곳을 「${esc(to)}」(으)로 바꿨습니다.`;};}
+  const gs=$("#rv_gsave"),gt=$("#rv_global");if(gs&&gt&&!gs.dataset.b){gs.dataset.b="1";const sv=async()=>{S.revGlobal=gt.value.trim();await flush();const t=$("#rv_gsaved");if(t)t.textContent=S.revGlobal?"저장됨":"";const pb=document.querySelectorAll("#view .rvprog b")[1];if(pb)pb.textContent=rvPending(true).length+rvChJobs().length;};
     gs.onclick=async()=>{await sv();toast(S.revGlobal?"전체 수정·보완 관점을 저장했습니다.":"전체 관점을 비웠습니다.");};let tm;gt.oninput=()=>{clearTimeout(tm);tm=setTimeout(sv,600);};}}
 async function rvSave(){if(RV2BUSY)return;const u=unitOf(REV.sel);if(!u)return;const nt=$("#rv_note");const v=nt?nt.value.trim():rvNoteOf(u.key);
   if(v)RN()[u.key]=v;else delete RN()[u.key];if(!u.head)RV2S()[u.key]=now();await flush();
