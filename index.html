@@ -9911,6 +9911,56 @@ async function tplPostDocx(blob){const P=tplPages(),f=S.format||{};if(!P.length)
 {const _b=aifBox;aifBox=function(){return _b().replace(/그 학회지에 실린 <b>논문 PDF 한두 편<\/b>\(또는 한글·워드 파일\)을 올리고, 있으면 <b>투고 규정<\/b>을 붙여 넣으세요\. AI가 용지·글꼴·첫 장 배치·장절 번호·인용·참고문헌 형식을 파악합니다\./,"학교·학회에서 받은 <b>양식 파일</b>(한글·워드·PDF — 빈 양식 틀, 작성 규정·서식 안내서, 실린 논문 모두 가능)을 올리고, 있으면 <b>투고 규정</b>을 붙여 넣으세요. AI가 용지·글꼴·장절 번호·인용·참고문헌 형식과 <b>표지·속표지·심사청구서·인준지 같은 본문 앞 서식</b>까지 파악합니다.");};}
 {const _h=fileHint;fileHint=function(files){return _h(files).replace("<b>HWPX·DOCX</b>는 올리는 즉시 내려받기 양식으로 적용됩니다. 글꼴·여백 같은 값도 맞추려면 <b>AI로 양식 파악하기</b>를 함께 누르세요.","<b>HWPX·DOCX</b>는 <b>AI로 양식 파악하기</b>를 누르면 파일의 글자 크기·정렬까지 읽어, 표지·속표지·심사청구서·인준지 같은 본문 앞 서식과 제목·각주 크기를 파악합니다. 빈 양식 틀이면 그 파일을 한글 틀로 쓰고, 작성 규정·서식 안내 문서면 읽은 규정으로 새로 만듭니다.");};}
 
+/* ===== p145: 한글(HWPX) 출력 정돈 — 글꼴 하나로 통일, 각주 9pt·전용 문단, 장·절·소절 제목 서식, 목차·참고문헌 문단 정리 ===== */
+function hwpxParaMake(hd,o){return hwpxAddPr(hd,"paraPr","paraProperties",b=>{let x=b.replace(/<hh:align horizontal="[A-Z]+"/g,`<hh:align horizontal="${o.align||"JUSTIFY"}"`)
+  .replace(/(<hc:intent value=")-?\d+/g,`$1${Math.round(o.indent||0)}`).replace(/(<hc:left value=")-?\d+/g,`$1${Math.round(o.left||0)}`).replace(/(<hc:right value=")-?\d+/g,"$10")
+  .replace(/(<hc:prev value=")-?\d+/g,`$1${Math.round(o.prev||0)}`).replace(/(<hc:next value=")-?\d+/g,`$1${Math.round(o.next||0)}`)
+  .replace(/(<hh:lineSpacing type=")[A-Z_]+(" value=")\d+/g,`$1PERCENT$2${Math.round(o.line||160)}`).replace(/<hh:heading type="[A-Z]+"/g,'<hh:heading type="NONE"')
+  .replace(/keepWithNext="\d"/g,`keepWithNext="${o.keep?1:0}"`).replace(/widowOrphan="\d"/g,'widowOrphan="1"');return x;});}
+function hwpxTidy(hd,sec,o){
+  /* 1) 글꼴 통일 */
+  const F=o.font||"함초롬바탕",serif=!/고딕|Gothic|sans/i.test(F);
+  hd=hd.replace(/(<hh:font\b[^>]*\bface=")[^"]*"/g,`$1${xesc(F)}"`).replace(/familyType="FCAT_[A-Z]+"/g,`familyType="${serif?"FCAT_MYUNGJO":"FCAT_GOTHIC"}"`);
+  /* 2) 역할별 글자·문단 모양 */
+  const B=o.body||10,L=o.line||160;const C={};let id;
+  [["body",B,false],["fn",o.fn||9,false],["h1",o.h1||B+3,true],["h2",o.h2||B+1,true],["h3",o.h3||B,true]].forEach(([k,pt,bold])=>{[hd,id]=hwpxChar(hd,pt,bold);C[k]=id;});
+  const P={};[["body",{align:"JUSTIFY",indent:B*200,line:L}],["fn",{align:"JUSTIFY",line:130}],["h1",{align:"CENTER",next:B*240,line:L,keep:1}],["h2",{align:"LEFT",prev:B*180,next:B*80,line:L,keep:1}],
+   ["h3",{align:"LEFT",prev:B*110,next:B*40,line:L,keep:1}],["toc1",{align:"LEFT",prev:B*60,line:L}],["toc2",{align:"LEFT",left:B*200,line:L}],["ref",{align:"JUSTIFY",indent:-B*200,left:B*200,next:B*30,line:L}],["plain",{align:"JUSTIFY",line:L}]].forEach(([k,v])=>{[hd,id]=hwpxParaMake(hd,v);P[k]=id;});
+  if([...Object.values(C),...Object.values(P)].some(v=>v==null))return [hd,sec];
+  /* 바탕글·개요 스타일도 같은 모양을 가리키게(한글에서 스타일로 고칠 때 일관되게) */
+  const st=(name,pp,cc)=>{hd=hd.replace(new RegExp(`(<hh:style\\b[^>]*name="${name}"[^>]*?)paraPrIDRef="\\d+"([^>]*?)charPrIDRef="\\d+"`),`$1paraPrIDRef="${pp}"$2charPrIDRef="${cc}"`);};st("바탕글",P.body,C.body);st("개요 1",P.h1,C.h1);st("개요 2",P.h2,C.h2);
+  /* 3) 문단마다 역할 판단 */
+  const doc=new DOMParser().parseFromString(sec,"application/xml");if(doc.getElementsByTagName("parsererror").length)return [hd,sec];
+  const root=doc.documentElement;const tops=[...root.children].filter(e=>e.localName==="p");
+  const own=(p,tag)=>[...p.getElementsByTagName(tag)].filter(e=>{let q=e.parentNode;while(q&&q.localName!=="p")q=q.parentNode;return q===p;});
+  const text=p=>own(p,"hp:t").map(t=>t.textContent).join("");
+  const setP=(p,pp,cc)=>{p.setAttribute("paraPrIDRef",pp);if(cc!=null)own(p,"hp:run").forEach(r=>r.setAttribute("charPrIDRef",cc));};
+  /* 표지(본문 앞 서식)는 그대로: 첫 '개요' 제목(목차·초록·장) 전까지 */
+  const first=tops.findIndex(p=>/^[12]$/.test(p.getAttribute("styleIDRef")||""));let region="body";
+  const H3=/^(\d{1,2}\.|\(\d{1,2}\)|[가-하]\.|\d+\.\d+\.\d+\.?)\s+\S.{0,58}$/;
+  tops.forEach((p,i)=>{if(first<0||i<first||i===0)return;const s=p.getAttribute("styleIDRef")||"0",t=text(p).trim();
+    if(s==="1"){setP(p,P.h1,C.h1);region=/^목\s*차$|^차\s*례$|^Contents$/i.test(t)?"toc":/^참\s*고\s*문\s*헌|^References|^Bibliography/i.test(t)?"ref":"body";return;}
+    if(s==="2"){setP(p,P.h2,C.h2);return;}
+    if(region==="toc"){const ts=own(p,"hp:t");const ind=/^\s{2,}/.test(ts.map(z=>z.textContent).join(""));if(ts[0])ts[0].textContent=ts[0].textContent.replace(/^\s+/,"");setP(p,ind?P.toc2:P.toc1,C.body);return;}
+    if(region==="ref"){setP(p,P.ref,C.body);return;}
+    if(t&&H3.test(t)&&!/[다요]\.$|[.。]$/.test(t)){setP(p,P.h3,C.h3);return;}
+    if(/^(주제어|핵심어|Key ?words)\s*[:：]/i.test(t)){setP(p,P.plain,C.body);return;}
+    setP(p,P.body,C.body);});
+  /* 글자 크기를 바꿨으니 예전 줄 배치 정보는 지워 한글이 다시 계산하게 */
+  [...doc.getElementsByTagName("hp:linesegarray")].forEach(e=>e.parentNode.removeChild(e));
+  /* 4) 각주·미주: 전용 글자(9pt)·문단 */
+  [...doc.getElementsByTagName("hp:footNote"),...doc.getElementsByTagName("hp:endNote")].forEach(n=>{[...n.getElementsByTagName("hp:p")].forEach(p=>{p.setAttribute("paraPrIDRef",P.fn);[...p.getElementsByTagName("hp:run")].forEach(r=>r.setAttribute("charPrIDRef",C.fn));});});
+  sec='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+new XMLSerializer().serializeToString(root);return [hd,sec];}
+async function hwpxTidyBlob(blob,o){const files=await unzip(await blob.arrayBuffer());let hd=td.decode(files["Contents/header.xml"]),sec=td.decode(files["Contents/section0.xml"]);
+  [hd,sec]=hwpxTidy(hd,sec,o);
+  if(new DOMParser().parseFromString(sec,"application/xml").getElementsByTagName("parsererror").length||new DOMParser().parseFromString(hd,"application/xml").getElementsByTagName("parsererror").length)return blob;
+  files["Contents/header.xml"]=te.encode(hd);files["Contents/section0.xml"]=te.encode(sec);const order=["mimetype",...Object.keys(files).filter(n=>n!=="mimetype"&&!n.endsWith("/"))];
+  return zipStore(order.map(n=>({name:n,data:files[n]})),"application/hwp+zip");}
+function tidyOpts(){const f=S.format||{},b=+f.size||10;return {font:(FONTS[f.font]||[null,f.font||"함초롬바탕"])[1]||"함초롬바탕",body:b,line:+f.line||160,fn:+f.fnSize||9,h1:+f.hChapter||b+3,h2:+f.hSection||b+1,h3:+f.hSub||b};}
+{const _h=buildHwpx;buildHwpx=async function(m){const b=await _h.apply(this,arguments);
+  /* 학교·학회 '빈 양식 틀'을 그대로 쓰는 경우엔 그 틀의 스타일을 존중하고 각주 크기만 맞춤 */
+  const f=S.format||{};if(f.hwpx&&!f.hwpxGuide)return b;try{return await hwpxTidyBlob(b,tidyOpts());}catch(e){console.warn("hwpxTidy",e);return b;}};}
+
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
