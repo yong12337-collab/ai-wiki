@@ -2003,6 +2003,11 @@ td.tytd{white-space:nowrap}
 #view table.mgt td.reason,#view table.mgt td.mvtd{font-size:14px}
 #view table.mgt th:nth-child(2),#view table.mgt td:nth-child(2){width:30%}
 #view #mg_q{box-sizing:border-box;width:200px!important;flex:0 0 200px;padding:8px 12px!important;margin-left:10px;border-radius:14px}
+.everr{color:#B54141;font-weight:600}
+/* 양식 적용 탭에는 양식 관련 칸만 */
+.wstage.st-form .ws-title,.wstage.st-form .prep,.wstage.st-form .savebar,.wstage.st-form .wgrid,.wstage.st-form .ws-abs,.wstage.st-form .ws-refs,.wstage.st-form .ws-type,.wstage.st-form > .wsbar{display:none!important}
+.wstage.st-form .ws-form,.wstage.st-form .ws-form *{pointer-events:auto!important}
+.wstage.st-form .ws-form{opacity:1!important;filter:none!important}
 </style></head>
 <body>
 <div class="app">
@@ -9485,6 +9490,28 @@ if(typeof MG.type==="undefined")MG.type="all";
   document.querySelectorAll("#view tr[data-mg]").forEach(tr=>{const td=tr.children[0],ck=tr.querySelector(".mg_ck");if(!td||!ck)return;
     td.onclick=e=>{e.stopPropagation();if(e.target!==ck){ck.checked=!ck.checked;ck.dispatchEvent(new Event("change",{bubbles:true}));}};});
   const p=document.querySelector("#view .ptico");if(p){p.style.background="#F6EEE6";p.style.boxShadow="inset 0 0 0 1px #E8D9C8";const sv=p.querySelector("svg");if(sv){sv.style.color="#8A5A35";sv.style.stroke="#8A5A35";}}}catch(e){console.warn(e);}return r;};}
+
+/* ===== p138: AI 평가 — 실패 원인 표시 · 과부하·응답 잘림 자동 재시도 ===== */
+{const _re=runEval;runEval=async function(onlyChanged){EVP.err="";const _cc=callClaude;
+  callClaude=async function(prompt,mt){const wantJSON=/반드시 JSON만/.test(String(prompt));let last;
+    for(let a=0;a<4;a++){let t;try{t=await _cc(prompt+(a&&wantJSON?"\n\n(앞 응답이 잘렸거나 형식이 맞지 않았습니다. 각 항목을 더 짧게 써서 JSON만 다시 출력하세요.)":""),wantJSON&&a?Math.max(mt||4000,6000):mt);}
+      catch(e){last=e;const m=String(e.message||"");if(/overload|529|429|rate|5\d\d|네트워크/i.test(m)&&a<3){EVP.msg=`잠시 붐벼서 다시 시도하는 중… (${a+1}/3)`;evRefresh();await new Promise(z=>setTimeout(z,(/429|rate/i.test(m)?15000:5000)*(a+1)));continue;}throw e;}
+      if(!wantJSON)return t;try{parseJSON(t);return t;}catch(e){last=new Error("AI 응답을 읽지 못했습니다(응답이 너무 길어 잘렸을 수 있습니다)");if(a>=1)throw last;}}
+    throw last;};
+  try{return await _re(onlyChanged);}catch(e){EVP.err=String(e.message||e);throw e;}finally{callClaude=_cc;}};}
+{const _v=VIEWS.evaluate;VIEWS.evaluate=()=>{let h=_v();if(EVP.err&&!EVP.busy)h=h.replace("아직 평가하지 않았습니다.",`<span class="everr">평가하지 못했습니다 — ${esc(EVP.err)}</span>`).replace(/(<span class="hint" id="ev_msg" role="status">)([^<]*차 평가[^<]*)(<\/span>)/,`$1$2 · <span class="everr">마지막 시도 실패: ${esc(EVP.err)}</span>$3`);return h;};}
+
+/* ===== p139: ① AI 평가 기능 제거(수정·보완만 남김) ② 양식 적용 — 저장 잠금 풀기·양식과 상관없는 칸 숨기기 ===== */
+/* ① */
+{const _g=go;go=function(v){if(v==="evaluate")v="revise";return _g.apply(this,[v].concat([].slice.call(arguments,1)));};}
+{const _v=VIEWS.revise;VIEWS.revise=()=>_v().replace(/<button role="tab" data-et="evaluate"[^>]*>[\s\S]*?<\/button>/,"").replace(/<h1>평가 및 수정·보완<\/h1><p class="lead">[\s\S]*?<\/p>/,'<h1>수정·보완</h1><p class="lead">장을 골라 고칠 방향(문장 다듬기·논리 보강·인용 보강 등)을 정하면 AI가 수정안을 만들고, 고치기 전과 비교한 뒤 적용합니다.</p>').replace(/<button class="btn[^"]*" id="rv_reeval">[^<]*<\/button>/,"");}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{
+  document.querySelectorAll('#view [data-et="evaluate"],#rv_reeval').forEach(b=>b.remove());document.querySelectorAll('#view .notice, #view p').forEach(n=>{if(/아직 AI 평가가 없습니다/.test(n.textContent)){const card=n.closest('section.card');n.remove();if(card&&!card.textContent.trim())card.remove();}});document.querySelectorAll('#view .segtabs').forEach(t=>{const bs=t.querySelectorAll('[data-et]');if(bs.length===1&&!t.querySelector('[data-et]:not([data-et="revise"])'))t.remove();});
+  const e=$("#wsb_eval");if(e){e.textContent=e.classList.contains("btn-next")?"→":"다음: 수정·보완 →";e.title="다음: 수정·보완";e.setAttribute("aria-label","다음: 수정·보완");}
+  document.querySelectorAll('#view [data-wjump="evaluate"]').forEach(b=>{b.dataset.wjump="revise";b.innerHTML=b.innerHTML.replace(/AI 평가/g,"수정·보완");});
+  document.querySelectorAll("#view a, #view b").forEach(a=>{if(/^AI 평가$/.test(a.textContent.trim()))a.textContent="수정·보완";});
+  if(current==="output"&&WST==="form"){document.querySelectorAll('#view a[data-mtgo="form"]').forEach(a=>{const p=a.parentElement;if(p)p.innerHTML="학교 공식 서식(여백·글꼴·표지 배치)은 아래 <b>양식 가져오기</b>에 학교에서 받은 HWP·HWPX·PDF 양식 파일을 올려 맞춥니다.";});const st=document.querySelector("#view .wstage");if(st){st.classList.remove("ws-locked");st.querySelectorAll(":scope > .wsbar").forEach(w=>w.style.setProperty("display","none","important"));st.querySelectorAll(".ws-form .notice").forEach(n=>{if(/잠겨|확정/.test(n.textContent))n.remove();});}}
+ }catch(e){}return x;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
