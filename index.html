@@ -2019,6 +2019,9 @@ td.tytd{white-space:nowrap}
 .wstage.st-form > section.card + section.card,.wstage.st-form > .card + .card{margin-top:18px!important}
 #view .wsbar .btn.rvgo{background:#EAF1FD!important;color:#2F5FB8!important;border:1px solid #CFE0FA!important;font-weight:700;padding:10px 18px;border-radius:999px}
 #view .wsbar .btn.rvgo:hover{background:#DCE9FC}
+#view .wsbar .btn.rvsave{background:#FDECEC!important;color:#C8372D!important;border:1px solid #F5C9C5!important;font-weight:700}
+#view .wsbar .btn.rvai{background:#E8F7EE!important;color:#167A45!important;border:1px solid #BFE6CD!important;font-weight:700}
+#view .wsbar .btn.rvai:disabled{background:#F3F3F3!important;color:#A8A8A8!important;border-color:#E4E4E4!important;cursor:not-allowed}
 </style></head>
 <body>
 <div class="app">
@@ -9569,7 +9572,7 @@ async function rvReflect(){const T=rvPending();
   if(!T.length){S.revDone={at:now()};await flush();toast("새로 반영할 수정 의견이 없어 지금 원고 그대로 논문 확인으로 넘어갑니다.");WST="final";go("write");return;}
   if(!G.apiKey)return toast("AI가 의견을 반영하려면 Claude API 키가 있어야 합니다. 키 없이 고치려면 '직접 고치기'를 쓰세요.");
   if(!confirm(`수정 의견이 적힌 ${T.length}개 절을 AI가 고쳐 원고에 바로 반영합니다.\n(절마다 Claude를 한 번씩 부릅니다. 고치기 전 글은 버전 기록에 남습니다.)\n\n계속할까요?`))return;
-  RV2BUSY=true;let ok=0;const fail=[];const say=t=>{const h=document.querySelector("#view .wsbar .rvprog");if(h)h.textContent=t;};const btn=$("#rv_savenext");if(btn){btn.disabled=true;}
+  RV2BUSY=true;let ok=0;const fail=[];const say=t=>{const h=document.querySelector("#view .wsbar .rvprog");if(h)h.textContent=t;};document.querySelectorAll("#rv_save1,#rv_next1,#rv_ai").forEach(b=>b.disabled=true);
   for(const [i,x] of T.entries()){say(`${i+1}/${T.length} 「${x.label}」 반영 중…`);
     try{const u=unitOf(x.key);if(!u)continue;const t=await makeProposal(u,{presets:new Set(),common:"",extra:"",useAI:false});setUnitText(unitOf(x.key),t);delete RP()[x.key];RV2A()[x.key]=hashT(rvSig(x));ok++;await flush();}
     catch(e){fail.push(x.label);logSync("write","수정·보완","error",`${x.label}: ${e.message}`);}}
@@ -9588,22 +9591,21 @@ function rvDecorate(){if(current!=="revise")return;const W=rvWork(),sv=RV2S(),u=
   document.querySelectorAll('#view [data-wjump="evaluate"] small').forEach(e=>e.textContent="절별 수정 의견 반영");
   ["label[for=rv_extra]","#rv_extra","#rv_one"].forEach(s=>{const e=document.querySelector("#view "+s);if(e)e.remove();});
   const md=$("#rv_mode");if(md){const row=md.closest("div.row");const hs=row&&row.querySelector(":scope > span.hint");if(hs)hs.textContent="고칠 내용을 위에 적고 저장하면, 모든 절을 확인한 뒤 AI가 한꺼번에 반영합니다. 직접 고친 본문은 바로 저장됩니다.";}
-  const lb=document.querySelector('#view label[for="rv_note"]');if(lb&&u)lb.innerHTML=`✍️ <b>이 ${u.chapter&&!u.head?"장":u.head?"장 전체":"절"}의 수정 의견</b> <span class="hint">— 고치고 싶은 내용을 적고 <b>저장하고 다음</b>을 누르세요. 고칠 것이 없으면 비워 두고 누르면 됩니다.</span>`;
+  const lb=document.querySelector('#view label[for="rv_note"]');if(lb&&u)lb.innerHTML=`✍️ <b>이 ${u.chapter&&!u.head?"장":u.head?"장 전체":"절"}의 수정 의견</b> <span class="hint">— 고치고 싶은 내용을 적고 <b>저장</b>을 누르세요. 고칠 것이 없으면 비워 둔 채 <b>저장</b>하세요. 모든 절을 저장하면 <b>AI로 반영하기</b>가 열립니다.</span>`;
   const nt=$("#rv_note");if(nt)nt.placeholder="예: 이 절의 논지를 더 분명히 하고, 겹치는 문단은 줄여 주세요.";
   const ns=$("#rv_nsaved");if(ns&&u){const a=RV2A()[u.key],n=u.head?"":rvSig(u);ns.innerHTML=n&&a===hashT(n)?'<span class="tag good">AI 반영됨</span>':(sv[u.key]||(u.head&&rvNoteOf(u.key)))?'<span class="tag">✓ 저장됨</span>':"";}
   document.querySelectorAll("#view .rvi[data-rvsel]").forEach(b=>{const k=b.dataset.rvsel,sm=b.querySelector("small");if(!sm||sm.querySelector(".rvok"))return;const x=unitOf(k);if(!x)return;const own=rvNoteOf(k),n=x.head?"":rvSig(x);
     sm.insertAdjacentHTML("beforeend",(sv[k]?'<em class="rvok">✓</em>':"")+(own?(x.head?'<em class="rvmemo">장 의견</em>':RV2A()[k]===hashT(n)?'<em class="rvmemo done">반영됨</em>':'<em class="rvmemo">수정 의견</em>'):""));});
   const done=W.filter(x=>sv[x.key]).length,np=rvPending().length,all=done===W.length;
   const bar=document.querySelector("#view .wsbar");if(bar){bar.classList.toggle("saved",all);
-    bar.innerHTML=`<span class="hint rvprog">확인 <b>${done}/${W.length}</b>절 · 반영할 수정 의견 <b>${np}</b>개${all?" · 모든 절을 확인했습니다":""}</span><span class="row"><button class="btn rvgo" id="rv_savenext" ${RV2BUSY?"disabled":""}>${all?"저장하고 AI 반영 → 논문 확인":"저장하고 다음 →"}</button></span>`;
-    $("#rv_savenext").onclick=rvSaveNext;}}
-async function rvSaveNext(){if(RV2BUSY)return;const u=unitOf(REV.sel);const W=rvWork(),sv=RV2S();const nt=$("#rv_note");
-  if(u){const v=nt?nt.value.trim():rvNoteOf(u.key);if(v)RN()[u.key]=v;else delete RN()[u.key];
-    if(!u.head)sv[u.key]=sv[u.key]||now();await flush();}
-  const L=units();const i=L.findIndex(x=>x.key===REV.sel);
-  const nxt=L.slice(i+1).find(x=>!x.head&&!sv[x.key])||L.find(x=>!x.head&&!sv[x.key]);
-  if(nxt){REV.sel=nxt.key;REV.mode="view";toast(u&&!u.head?"저장했습니다.":"장 전체 의견을 저장했습니다.");render();const p=document.querySelector("#view .rvpanel");if(p)p.scrollIntoView({block:"start"});const t=document.querySelector(`#view .rvi[data-rvsel="${CSS.escape(nxt.key)}"]`);if(t)t.scrollIntoView({block:"nearest"});return;}
-  render();if(confirm(`모든 절(${W.length}개)을 확인했습니다.\n반영할 수정 의견 ${rvPending().length}개를 AI가 원고에 반영하고 논문 확인으로 넘어갈까요?`))rvReflect();}
+    bar.innerHTML=`<span class="hint rvprog">확인 <b>${done}/${W.length}</b>절 · 반영할 수정 의견 <b>${np}</b>개${all?" · 모든 절을 저장했습니다":" · 모든 절을 저장하면 AI 반영이 열립니다"}</span><span class="row"><button class="btn rvsave" id="rv_save1" ${RV2BUSY?"disabled":""}>저장</button><button class="btn primary btn-next" id="rv_next1" ${RV2BUSY?"disabled":""}>다음</button><button class="btn rvai" id="rv_ai" ${all&&!RV2BUSY?"":"disabled"} title="${all?"수정 의견을 AI가 원고에 반영하고 논문 확인으로 넘어갑니다":`모든 절을 저장하면 열립니다 (${done}/${W.length})`}">AI로 반영하기</button></span>`;
+    $("#rv_save1").onclick=rvSave;$("#rv_next1").onclick=rvNext;$("#rv_ai").onclick=()=>{if(rvWork().every(x=>RV2S()[x.key]))rvReflect();};}}
+async function rvSave(){if(RV2BUSY)return;const u=unitOf(REV.sel);if(!u)return;const nt=$("#rv_note");const v=nt?nt.value.trim():rvNoteOf(u.key);
+  if(v)RN()[u.key]=v;else delete RN()[u.key];if(!u.head)RV2S()[u.key]=now();await flush();
+  const W=rvWork();const left=W.filter(x=>!RV2S()[x.key]).length;toast(u.head?"장 전체 의견을 저장했습니다.":left?`저장했습니다. 남은 절 ${left}개`:"모든 절을 저장했습니다. AI로 반영하기를 누르세요.");
+  const y=window.scrollY;render();window.scrollTo(0,y);}
+function rvNext(){if(RV2BUSY)return;const L=units();const i=L.findIndex(x=>x.key===REV.sel);const nxt=L.slice(i+1).find(x=>!x.head);
+  if(!nxt)return toast("마지막 절입니다.");REV.sel=nxt.key;REV.mode="view";render();const p=document.querySelector("#view .rvpanel");if(p)p.scrollIntoView({block:"start"});const t=document.querySelector(`#view .rvi[data-rvsel="${CSS.escape(nxt.key)}"]`);if(t)t.scrollIntoView({block:"nearest"});}
 /* 단계 이동: 전체 집필 → 수정·보완 → 논문 확인 → 통합 집필 */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#view #wsb_next");if(b&&current==="write"&&WST==="body"){e.stopImmediatePropagation();e.preventDefault();go("revise");}},true);
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{rvDecorate();
