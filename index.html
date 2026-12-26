@@ -9732,6 +9732,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     document.querySelectorAll("#view p, #view .hint").forEach(p=>{if(/AI 초안을 확인했으면/.test(p.textContent)&&!p.dataset.p142){p.dataset.p142="1";p.innerHTML="수정·보완에서 반영한 원고입니다. 확인했으면 <b>통합 집필</b>로 넘어가세요.";}});}
  }catch(err){console.warn(err);}return x;};}
 
+/* ===== p143: 통합 집필 'AI 최종 다듬기' — 긴 장은 막음(앞 3만 자만 보내고 1만6천 토큰 안에 장 전체를 다시 받는 구조라 잘리거나 뒷부분이 사라질 위험) ===== */
+const FX_MAX=12000;
+{const _r=fxRun;fxRun=async function(x,focus,note){if(x&&x.kind==="ch"){const n=String(fxGet(x)||"").length;if(n>FX_MAX)throw new Error(`이 장은 ${n.toLocaleString()}자로 길어서 한 번에 다듬으면 응답이 잘리거나 뒷부분이 빠질 수 있어 막았습니다(비용이 나가지 않았습니다). 장을 고치려면 수정·보완에서 절 의견이나 장 의견으로 반영하세요.`);}return _r.apply(this,arguments);};}
+{const _c=fxCheck;fxCheck=async function(x){if(x&&x.kind==="ch"){const n=String(fxGet(x)||"").length;if(n>30000)throw new Error(`이 장은 ${n.toLocaleString()}자라 앞 3만 자만 점검됩니다. 수정·보완에서 절 단위로 확인하세요.`);}return _c.apply(this,arguments);};}
+/* 화면: 긴 장이면 버튼 옆에 안내, 다듬기 버튼 비활성 */
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(current==="manuscript"&&MSV.tab==="edit"){const L=fxList(),F=FX(),it=L.find(y=>y.k===F.sel);const b=$("#fx_run");
+  if(it&&it.kind==="ch"&&b){const n=String(fxGet(it)||"").length;if(n>FX_MAX){b.disabled=true;b.title="장이 길어 이곳에서는 다듬을 수 없습니다";const m=$("#fx_msg");if(m&&!m.textContent.trim())m.innerHTML=`이 장은 ${n.toLocaleString()}자로 길어 <b>AI 최종 다듬기</b>를 막았습니다. 장 수정은 <b>수정·보완</b>에서 하세요. 직접 고쳐 저장하는 것은 그대로 됩니다.`;}}}}catch(e){}return x;};}
+
 /* ---------- 시작 ---------- */
 (async()=>{
   $("#view").innerHTML=`<p class="hint">불러오는 중…</p>`;
