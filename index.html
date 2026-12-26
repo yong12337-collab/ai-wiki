@@ -2012,6 +2012,13 @@ td.tytd{white-space:nowrap}
 .fmstat ul{margin:6px 0 0;padding-left:18px}.fmstat li{margin:2px 0}
 .fmpend{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FFF8EA;border:1px solid #F3D9A6;color:#8A5A06}
 .fmhint{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#F2F7FE;border:1px solid #D7E3F4;font-size:.85rem;color:#2F4A75}
+/* p142 */
+.rvi small .rvok{font-style:normal;color:#167A45;font-weight:700;margin-left:6px}
+.rvi small .rvmemo{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:#FFF4D6;color:#8A6400;margin-left:6px}
+.rvi small .rvmemo.done{background:#E6F7EE;color:#167A45}
+.wstage.st-form > section.card + section.card,.wstage.st-form > .card + .card{margin-top:18px!important}
+#view .wsbar .btn.rvgo{background:#EAF1FD!important;color:#2F5FB8!important;border:1px solid #CFE0FA!important;font-weight:700;padding:10px 18px;border-radius:999px}
+#view .wsbar .btn.rvgo:hover{background:#DCE9FC}
 </style></head>
 <body>
 <div class="app">
@@ -9539,6 +9546,71 @@ function fileHint(files){const n=[...files].map(f=>f.name.toLowerCase());const o
 /* 적용 안 한 AI 결과를 두고 다른 탭으로 넘어가면 묻기 */
 document.addEventListener("click",async e=>{const t=e.target.closest("#view [data-mt]");if(!t||current!=="output"||WST!=="form"||t.dataset.mt==="form")return;const r=S.aiFmt;if(!r||r.applied)return;
   if(confirm("AI가 파악한 양식을 아직 적용하지 않았습니다.\n지금 적용하고 넘어갈까요? (취소하면 적용하지 않고 넘어갑니다)")){e.stopImmediatePropagation();e.preventDefault();const k=t.dataset.mt;await aifApply();setTimeout(()=>{const n=document.querySelector(`#view [data-mt="${k}"]`);if(n)n.click();},350);}},true);
+
+/* ===== p141: 대시보드 '연결 문제' — 없앤 기능(AI 평가)의 옛 오류와 이미 다시 성공한 오류는 표시하지 않음 ===== */
+{const _s=systemStatus;systemStatus=function(){const keep=S.log;try{const L=S.log||[];
+  S.log=L.filter((l,i)=>{if(l.result!=="error")return true;if(/AI 평가/.test(l.action||""))return false;
+    return !L.slice(0,i).some(n=>n.result==="ok"&&n.target===l.target&&n.action===l.action);});
+  return _s.apply(this,arguments);}finally{S.log=keep;}};}
+
+/* ===== p142: 수정·보완 개편 — 절마다 수정 의견 저장하고 다음 → 모두 확인하면 AI가 반영 → 논문 확인 → 통합 집필
+   순서: 준비 › 초록 › 전체 집필 › 수정·보완 › 논문 확인 · 일괄 수정안 없앰 · 제목 '수정·보완' ===== */
+CTAB_DEF.evaluate[0]="수정·보완";CTAB_DEF.evaluate[1]="절별 수정 의견 반영";
+CTAB_DEF.final[1]="수정 반영 원고 확인";
+function wjTabs(on){const T=[["prep","준비"],["abs","초록"],["body","전체 집필"],["evaluate","수정·보완"],["final","논문 확인"]];
+  return `<div class="hubtabs wstabs" role="tablist" aria-label="챕터별 집필 단계">${T.map(([k,t])=>`<button role="tab" data-wjump="${k}" aria-selected="${on===k}"><span class="ht"><b>${t}</b></span></button>`).join("")}</div>`;}
+const RV2S=()=>{S.revSaved=S.revSaved||{};return S.revSaved;};const RV2A=()=>{S.revApplied=S.revApplied||{};return S.revApplied;};
+const rvWork=()=>units().filter(x=>!x.head);
+const rvNoteOf=k=>String(RN()[k]||"").trim();
+const rvSig=x=>{const own=rvNoteOf(x.key),ch=x.chapter?"":rvNoteOf(x.ch.ch_id);return own||ch?own+"||"+ch:"";};
+const rvPending=()=>rvWork().filter(x=>{const n=rvSig(x);return n&&RV2A()[x.key]!==hashT(n);});
+let RV2BUSY=false;
+async function rvReflect(){const T=rvPending();
+  if(!T.length){S.revDone={at:now()};await flush();toast("새로 반영할 수정 의견이 없어 지금 원고 그대로 논문 확인으로 넘어갑니다.");WST="final";go("write");return;}
+  if(!G.apiKey)return toast("AI가 의견을 반영하려면 Claude API 키가 있어야 합니다. 키 없이 고치려면 '직접 고치기'를 쓰세요.");
+  if(!confirm(`수정 의견이 적힌 ${T.length}개 절을 AI가 고쳐 원고에 바로 반영합니다.\n(절마다 Claude를 한 번씩 부릅니다. 고치기 전 글은 버전 기록에 남습니다.)\n\n계속할까요?`))return;
+  RV2BUSY=true;let ok=0;const fail=[];const say=t=>{const h=document.querySelector("#view .wsbar .rvprog");if(h)h.textContent=t;};const btn=$("#rv_savenext");if(btn){btn.disabled=true;}
+  for(const [i,x] of T.entries()){say(`${i+1}/${T.length} 「${x.label}」 반영 중…`);
+    try{const u=unitOf(x.key);if(!u)continue;const t=await makeProposal(u,{presets:new Set(),common:"",extra:"",useAI:false});setUnitText(unitOf(x.key),t);delete RP()[x.key];RV2A()[x.key]=hashT(rvSig(x));ok++;await flush();}
+    catch(e){fail.push(x.label);logSync("write","수정·보완","error",`${x.label}: ${e.message}`);}}
+  RV2BUSY=false;logSync("write","수정·보완","ok",`수정 의견 ${ok}/${T.length}개 반영`);
+  if(fail.length){await flush();toast(`${ok}개 반영, ${fail.length}개 실패(${fail.slice(0,3).join(", ")}${fail.length>3?" 등":""}). 다시 누르면 실패한 절만 다시 반영합니다.`);render();return;}
+  S.revDone={at:now()};try{takeSnapshot("수정·보완 반영",true,"revise");}catch(e){}await flush();toast(`수정 의견 ${ok}개를 반영했습니다. 논문 확인에서 확인하세요.`);WST="final";go("write");}
+/* 화면 */
+{const _v=VIEWS.revise;VIEWS.revise=()=>{let h=_v();
+  h=h.replace(/<section class="card rvbatch">[\s\S]*?<\/section>(?=<div class="wsbar)/,"");
+  h=h.replace(/(<h1>[^<]*<\/h1>)/,"$1"+wjTabs("evaluate"));return h;};}
+function rvDecorate(){if(current!=="revise")return;const W=rvWork(),sv=RV2S(),u=unitOf(REV.sel);
+  const h1=document.querySelector("#view h1");if(h1){const n=[...h1.childNodes].reverse().find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent="수정·보완";}
+  document.querySelectorAll("#view .rvbatch, #view .evmini-sum").forEach(e=>e.remove());
+  document.querySelectorAll("#view .rvpanel > .card .notice, #view section.card > p.notice").forEach(n=>{if(/AI 평가/.test(n.textContent))n.closest("section.card").remove();});
+  document.querySelectorAll("#view > p, #view .wstabs ~ p").forEach(p=>{if(/AI 평가/.test(p.textContent))p.remove();});
+  document.querySelectorAll('#view [data-wjump="evaluate"] small').forEach(e=>e.textContent="절별 수정 의견 반영");
+  ["label[for=rv_extra]","#rv_extra","#rv_one"].forEach(s=>{const e=document.querySelector("#view "+s);if(e)e.remove();});
+  const md=$("#rv_mode");if(md){const row=md.closest("div.row");const hs=row&&row.querySelector(":scope > span.hint");if(hs)hs.textContent="고칠 내용을 위에 적고 저장하면, 모든 절을 확인한 뒤 AI가 한꺼번에 반영합니다. 직접 고친 본문은 바로 저장됩니다.";}
+  const lb=document.querySelector('#view label[for="rv_note"]');if(lb&&u)lb.innerHTML=`✍️ <b>이 ${u.chapter&&!u.head?"장":u.head?"장 전체":"절"}의 수정 의견</b> <span class="hint">— 고치고 싶은 내용을 적고 <b>저장하고 다음</b>을 누르세요. 고칠 것이 없으면 비워 두고 누르면 됩니다.</span>`;
+  const nt=$("#rv_note");if(nt)nt.placeholder="예: 이 절의 논지를 더 분명히 하고, 겹치는 문단은 줄여 주세요.";
+  const ns=$("#rv_nsaved");if(ns&&u){const a=RV2A()[u.key],n=u.head?"":rvSig(u);ns.innerHTML=n&&a===hashT(n)?'<span class="tag good">AI 반영됨</span>':(sv[u.key]||(u.head&&rvNoteOf(u.key)))?'<span class="tag">✓ 저장됨</span>':"";}
+  document.querySelectorAll("#view .rvi[data-rvsel]").forEach(b=>{const k=b.dataset.rvsel,sm=b.querySelector("small");if(!sm||sm.querySelector(".rvok"))return;const x=unitOf(k);if(!x)return;const own=rvNoteOf(k),n=x.head?"":rvSig(x);
+    sm.insertAdjacentHTML("beforeend",(sv[k]?'<em class="rvok">✓</em>':"")+(own?(x.head?'<em class="rvmemo">장 의견</em>':RV2A()[k]===hashT(n)?'<em class="rvmemo done">반영됨</em>':'<em class="rvmemo">수정 의견</em>'):""));});
+  const done=W.filter(x=>sv[x.key]).length,np=rvPending().length,all=done===W.length;
+  const bar=document.querySelector("#view .wsbar");if(bar){bar.classList.toggle("saved",all);
+    bar.innerHTML=`<span class="hint rvprog">확인 <b>${done}/${W.length}</b>절 · 반영할 수정 의견 <b>${np}</b>개${all?" · 모든 절을 확인했습니다":""}</span><span class="row"><button class="btn rvgo" id="rv_savenext" ${RV2BUSY?"disabled":""}>${all?"저장하고 AI 반영 → 논문 확인":"저장하고 다음 →"}</button></span>`;
+    $("#rv_savenext").onclick=rvSaveNext;}}
+async function rvSaveNext(){if(RV2BUSY)return;const u=unitOf(REV.sel);const W=rvWork(),sv=RV2S();const nt=$("#rv_note");
+  if(u){const v=nt?nt.value.trim():rvNoteOf(u.key);if(v)RN()[u.key]=v;else delete RN()[u.key];
+    if(!u.head)sv[u.key]=sv[u.key]||now();await flush();}
+  const L=units();const i=L.findIndex(x=>x.key===REV.sel);
+  const nxt=L.slice(i+1).find(x=>!x.head&&!sv[x.key])||L.find(x=>!x.head&&!sv[x.key]);
+  if(nxt){REV.sel=nxt.key;REV.mode="view";toast(u&&!u.head?"저장했습니다.":"장 전체 의견을 저장했습니다.");render();const p=document.querySelector("#view .rvpanel");if(p)p.scrollIntoView({block:"start"});const t=document.querySelector(`#view .rvi[data-rvsel="${CSS.escape(nxt.key)}"]`);if(t)t.scrollIntoView({block:"nearest"});return;}
+  render();if(confirm(`모든 절(${W.length}개)을 확인했습니다.\n반영할 수정 의견 ${rvPending().length}개를 AI가 원고에 반영하고 논문 확인으로 넘어갈까요?`))rvReflect();}
+/* 단계 이동: 전체 집필 → 수정·보완 → 논문 확인 → 통합 집필 */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#view #wsb_next");if(b&&current==="write"&&WST==="body"){e.stopImmediatePropagation();e.preventDefault();go("revise");}},true);
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{rvDecorate();
+  if(current==="write"&&WST==="body"){const n=$("#wsb_next");if(n){n.title="다음: 수정·보완";n.setAttribute("aria-label","다음: 수정·보완");}}
+  if(current==="write"&&WST==="final"){const e=$("#wsb_eval");if(e){e.title="다음: 통합 집필";e.setAttribute("aria-label","다음: 통합 집필");if(!e.classList.contains("btn-next"))e.textContent="다음: 통합 집필 →";e.onclick=()=>{MSV.tab="edit";go("manuscript");};}
+    document.querySelectorAll("#view p, #view .hint").forEach(p=>{if(/AI 초안을 확인했으면/.test(p.textContent)&&!p.dataset.p142){p.dataset.p142="1";p.innerHTML="수정·보완에서 반영한 원고입니다. 확인했으면 <b>통합 집필</b>로 넘어가세요.";}});}
+ }catch(err){console.warn(err);}return x;};}
 
 /* ---------- 시작 ---------- */
 (async()=>{
