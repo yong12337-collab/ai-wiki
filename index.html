@@ -9842,8 +9842,14 @@ function tplLine(l,V){let t=l.text.replace(/\{(\w+)\}/g,(m,k)=>TPL_FIELDS.includ
 function tplPages(){const t=(S.format||{}).tpl;if(!t||!t.front||!t.front.length)return [];const V=tplVals(),f=S.format||{};const pm=PAPERS[f.paper]||[210,297];
   const availH=pm[1]-(+f.mt||25)-(+f.mb||25)-8,availW=pm[0]-(+f.ml||25)-(+f.mr||25),bodyPt=+f.size||10;
   /* 긴 제목이 여러 줄로 넘어가 쪽을 넘기지 않게, 넘칠 것 같으면 줄 사이 간격을 비율대로 줄임 */
-  const estH=l=>{const pt=l.size||bodyPt,em=pt*0.3528;const w=[...String(l.t)].reduce((a,c)=>a+(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff\u3000-\u303f\uff00-\uffef『』「」]/.test(c)?1:0.55),0)*em;return Math.max(1,Math.ceil(w/availW))*em*1.6;};
-  return t.front.map(p=>{const lines=p.lines.map(l=>Object.assign({},l,{t:tplLine(l,V)})).filter(l=>l.t.trim()||l.gap);
+  const estH=l=>{const pt=l.size||bodyPt,em=pt*0.3528;const w=[...String(l.t)].reduce((a,c)=>a+(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff\u3000-\u303f\uff00-\uffef『』「」]/.test(c)?1:0.55),0)*em;return Math.max(1,Math.ceil(w/availW))*em*1.4;};
+  /* 값이 비어 있는 자리표시만 있는 줄(예: 지도교수 없이 '지도 교수')은 빼고, 날짜 줄은 빈칸 양식 모양으로 둠 */
+  const emptyOnly=l=>{const ks=[...l.text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).filter(k=>!["year","month","day"].includes(k));return ks.length>0&&ks.every(k=>!String(V[k]||"").trim());};
+  /* 긴 제목·부제·영문 제목은 줄 수 한도를 넘지 않게 글자를 조금씩 줄임(원래 크기의 70%까지) */
+  const nLines=l=>{const pt=l.size||bodyPt,em=pt*0.3528;const w=[...String(l.t)].reduce((a,c)=>a+(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff\u3000-\u303f\uff00-\uffef『』「」]/.test(c)?1:0.5),0)*em;return Math.max(1,Math.ceil(w/availW));};
+  const maxL=l=>/\{(title_en|subtitle)\}/.test(l.text)?3:2;
+  return t.front.map(p=>{const lines=p.lines.filter(l=>!emptyOnly(l)).map(l=>Object.assign({},l,{t:tplLine(l,V)})).filter(l=>l.t.trim()||l.gap);
+    lines.forEach(l=>{if(!l.size)return;const s0=l.size;while(nLines(l)>maxL(l)&&l.size>s0*0.7)l.size=Math.round((l.size-0.5)*2)/2;});
     /* 견본의 세로 위치(y%)가 있으면 그 위치에 맞춰 간격을 계산(쪽 전체 높이 기준) */
     if(lines.filter(l=>l.y!=null).length>=2){const mt=+f.mt||25;let bottom=0;lines.forEach(l=>{const h=estH(l);if(l.y!=null){const top=l.y/100*pm[1]-mt-h/2;l.gap=Math.max(0,Math.round((top-bottom)*10)/10);}bottom+=(l.gap||0)+h;});lines.forEach(l=>{l.bottom=false;});}
     const gaps=lines.reduce((a,l)=>a+(l.gap||0),0),txt=lines.reduce((a,l)=>a+estH(l),0);
@@ -9858,7 +9864,7 @@ function tplPages(){const t=(S.format||{}).tpl;if(!t||!t.front||!t.front.length)
 {const _p=printHtml;printHtml=function(model){const P=(model.blocks||[]).filter(b=>b.type==="fpage");const f=S.format||{};
   let h=_p(P.length?Object.assign({},model,{blocks:model.blocks.filter(b=>b.type!=="fpage")}):model);
   const css=[];if(f.hChapter)css.push(`h2.h1{font-size:${f.hChapter}pt!important}`);if(f.hSection)css.push(`h3.h2{font-size:${f.hSection}pt!important}`);if(f.hSub)css.push(`h4.h3{font-size:${f.hSub}pt!important}`);if(f.fnSize)css.push(`.notes p{font-size:${f.fnSize}pt!important}`);
-  if(P.length){const pm=PAPERS[f.paper]||[210,297];css.push(`.fpg{break-after:page;page-break-after:always;text-align:center;height:${pm[1]-(+f.mt||25)-(+f.mb||25)-6}mm;overflow:hidden;box-sizing:border-box}.fpg p{margin:0;line-height:1.6;text-indent:0}.fpg.fpgl{break-after:auto;page-break-after:auto}`);}
+  if(P.length){const pm=PAPERS[f.paper]||[210,297];css.push(`.fpg{break-after:page;page-break-after:always;text-align:center;height:${pm[1]-(+f.mt||25)-(+f.mb||25)-6}mm;overflow:hidden;box-sizing:border-box}.fpg p{margin:0;line-height:1.4;text-indent:0}.fpg.fpgl{break-after:auto;page-break-after:auto}`);}
   if(css.length)h=h.replace("</style>",css.join("")+"</style>");
   if(P.length){const pg=P.map((p,pi)=>`<section class="fpg${pi===P.length-1?" fpgl":""}" aria-label="${esc(p.name)}">${p.lines.map(l=>`<p style="margin-top:${l.gap||0}mm;text-align:${l.align};${l.size?`font-size:${l.size}pt;`:""}${l.bold?"font-weight:700;":""}">${esc(l.t)||"&nbsp;"}</p>`).join("")}</section>`).join("");
     h=/<body[^>]*>/.test(h)?h.replace(/<body[^>]*>/,x=>x+pg):pg+h;}
