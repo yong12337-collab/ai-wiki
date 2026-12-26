@@ -2048,6 +2048,7 @@ td.tytd{white-space:nowrap}
 .rvfind{margin-bottom:16px}.rvfind summary{cursor:pointer;list-style:none}.rvfind summary::-webkit-details-marker{display:none}
 .rvfrow{gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}.rvfrow input{flex:1;min-width:160px}
 #rvmodal .rvm-live{font-weight:700;color:#167A45}
+#rvmodal .rvm-mode{display:flex;flex-direction:column;gap:6px;text-align:left;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#FFFBEF;border:1px solid #F3E6BF;font-size:14px}#rvmodal .rvm-mode label{display:flex;gap:8px;align-items:flex-start}
 </style></head>
 <body>
 <div class="app">
@@ -9602,7 +9603,7 @@ let RV2BUSY=false;
 function rvModal(html){let m=document.getElementById("rvmodal");if(!m){m=document.createElement("div");m.id="rvmodal";document.body.appendChild(m);}m.innerHTML=`<div class="rvm-box" role="dialog" aria-modal="true">${html}</div>`;m.style.display="flex";return m;}
 function rvModalClose(){const m=document.getElementById("rvmodal");if(m)m.style.display="none";}
 function rvAsk(title,body,extra){return new Promise(res=>{const m=rvModal(`<h3>${title}</h3><p>${body}</p>${extra||""}<div class="rvm-btns"><button class="btn" id="rvm_no">아니오</button><button class="btn rvai" id="rvm_yes">예</button></div>`);
-  m.querySelector("#rvm_no").onclick=()=>{rvModalClose();res(false);};const up=()=>{const t=document.getElementById("rvm_tot");if(!t)return;const v=[...m.querySelectorAll("[data-rvj]")].filter(b=>b.checked).reduce((a,b)=>a+(+b.dataset.cost||0),0);t.textContent="약 $"+v.toFixed(2);};m.querySelectorAll("[data-rvj]").forEach(b=>b.onchange=up);up();m.querySelector("#rvm_yes").onclick=()=>{res(true);};});}
+  m.querySelector("#rvm_no").onclick=()=>{rvModalClose();res(false);};const up=()=>{const t=document.getElementById("rvm_tot");if(!t)return;const v=[...m.querySelectorAll("[data-rvj]")].filter(b=>b.checked).reduce((a,b)=>a+(+b.dataset.cost||0),0);t.textContent="약 $"+v.toFixed(2);};m.querySelectorAll("[data-rvj]").forEach(b=>b.onchange=up);m.querySelectorAll("input[name=rvmode]").forEach(r=>r.onchange=()=>{RVMODE=r.value;m.querySelectorAll("[data-rvj]").forEach(b=>{if(b.dataset.rvj==="__sec")return;const c=S.design.chapters.find(x=>x.ch_id===b.dataset.rvj);if(c&&window.__rvCost){const v=window.__rvCost(c);b.dataset.cost=v.toFixed(3);const em=b.closest("label").querySelector("em");if(em)em.textContent="약 $"+v.toFixed(2);}});up();});up();m.querySelector("#rvm_yes").onclick=()=>{res(true);};});}
 /* 장 다시 구성은 길어서 스트리밍으로 받음 — 잘림 방지 · 진행 글자 수 표시 */
 async function rvStream(prompt,maxTokens,onText){let last;
   for(let a=0;a<3;a++){let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":G.apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:G.model,max_tokens:maxTokens,stream:true,messages:[{role:"user",content:prompt}]})});}
@@ -9616,38 +9617,57 @@ async function rvStream(prompt,maxTokens,onText){let last;
     if(err){last=new Error(err);if(/overload/i.test(err)&&a<2){await new Promise(z=>setTimeout(z,6000*(a+1)));continue;}throw last;}
     G.apiVerified=true;G.apiError="";G.lastStop=stop;return text;}
   throw last;}
-async function rvChapterRewrite(c,onText){const D=S.design,ci=D.chapters.indexOf(c),w=S.writing[c.ch_id],src=String(w.text||"");const n=bodyChars(src);
+/* 장 다시 구성 — 한 번에 장 전체를 쓰지 않고 ①AI가 새 목차에 원고 문단을 배치하는 계획(JSON, 짧음) ②배치대로 조립.
+   mode "place": 원래 문장 그대로 재배치(+비어 있는 절의 짧은 도입문) — 저렴 / mode "write": 새 절마다 AI가 다듬어 씀 — 비용 큼 */
+function rvParas(src){const out=[];let head="";String(src).replace(/\r/g,"").split(/\n{2,}/).forEach(b=>{const t=b.trim();if(!t)return;const m=t.match(/^(#{2,4})\s+(.*)$/);if(m&&t.split("\n").length===1){head=m[2].replace(NUM_PREFIX,"");return;}out.push({id:"P"+(out.length+1),text:t,head});});return out;}
+async function rvChapterRewrite(c,onText,mode){const D=S.design,ci=D.chapters.indexOf(c),w=S.writing[c.ch_id],src=String(w.text||"");mode=mode||"place";
+  const P=rvParas(src);if(!P.length)throw new Error("이 장에 본문이 없습니다.");const byId=Object.fromEntries(P.map(x=>[x.id,x]));
   const secNotes=units().filter(x=>x.ch===c&&!x.head&&rvNoteOf(x.key)).map(x=>`- ${x.label}: ${rvNoteOf(x.key)}`).join("\n");
   const others=D.chapters.map((x,i)=>`${i+1}장 ${x.title.replace(NUM_PREFIX,"")}`).join(" / ");
-  const prompt=`${projectContext()}\n연구 목적: ${D.fields.purpose.value}\n핵심 관점: ${D.fields.view.value}\n논문 전체 장 구성: ${others}\n\n지금 다시 구성할 장: ${ci+1}장 「${c.title.replace(NUM_PREFIX,"")}」 (현재 공백 제외 약 ${n}자)\n\n저자의 장 전체 수정 의견(가장 중요, 반드시 그대로 실행): ${rvNoteOf(c.ch_id)}\n${secNotes?`이 장의 절별 저자 의견:\n${secNotes}\n`:""}${rvGlobal()?`전체 수정·보완 관점: ${rvGlobal()}\n`:""}\n현재 장 원고:\n<<<\n${src}\n>>>\n\n규칙:\n- 저자 의견대로 이 장을 다시 구성하세요. 절을 없애거나 합치거나 순서를 바꾸는 것도 의견에 따르면 됩니다. 쪽수 지시가 있으면 아래한글 1쪽을 공백 포함 약 1,700자로 계산해 맞추고, 분량 지시가 없으면 원래 분량을 유지하세요.\n- 저자 의견에 새 목차(절·소절 구성)가 있으면 그 목차를 제목 문구까지 그대로 따르세요. 절 제목은 한 줄에 '### 제목', 그 아래 소절 제목은 한 줄에 '#### 제목' 형식으로 쓰고 번호는 쓰지 마세요(번호는 자동으로 붙습니다). 저자 목차에서 '1.2.1'처럼 세 자리 번호이거나 절 아래 '-'로 적힌 항목은 소절('####')입니다. 현재 원고의 내용은 새 목차에서 알맞은 절·소절로 옮겨 흡수하고, 새 목차에만 있고 원고에 내용이 없는 소절은 원고와 문헌에 있는 내용으로만 채우세요.\n- 절 없이 한 덩어리로 쓰라는 의견이면 절 제목 없이 본문만 쓰세요. 장 제목은 쓰지 마세요.\n- 남기는 내용의 [@문헌id] 인용 표시와 [^각주] 는 그대로 유지하세요. 줄이거나 옮기면서 빠지는 내용의 각주는 함께 빠져도 됩니다. 문헌에 없는 내용을 지어내지 마세요.\n- 저자 의견에 따라 이 장에서 빼는 내용 중 다른 장에 넣을 만한 것이 있으면, 본문 맨 끝에 '@@MOVE 장번호@@' 한 줄을 쓰고 그 아래에 그 장에 덧붙일 문단을 쓰세요(여러 장이면 반복). 없으면 쓰지 마세요.\n- 마크다운(굵게·목록)은 쓰지 말고 문단은 빈 줄로 나누세요. 설명 없이 결과만 출력하세요.`;
-  const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const tgt=want?(+want[1])*1700:n;
-  const out=stripTxt(await rvStream(prompt,Math.min(48000,Math.max(8000,Math.round(tgt*1.6)+4000)),onText));if(G.lastStop==="max_tokens")throw new Error("응답이 너무 길어 중간에 잘렸습니다. 장 의견에 분량을 줄여 달라고 적거나 다시 시도하세요.");
-  const parts=out.split(/^\s*@@MOVE\s*(\d+)\s*@@\s*$/m);const body=parts[0].trim();if(bodyChars(body)<200)throw new Error("다시 구성한 장이 너무 짧게 나왔습니다. 다시 시도하세요.");
-  const p=secSplit(body);const txt=p.secs.length?secJoin(ci,p):body;
+  let cur="";const listing=P.map(x=>{const h=x.head!==cur?`\n[원래 절: ${x.head||"(절 없음)"}]\n`:"";cur=x.head;return `${h}${x.id}: ${x.text.replace(/\n/g," ").slice(0,260)}${x.text.length>260?"…":""}`;}).join("\n");
+  onText&&onText("",`새 목차에 원고 문단을 배치하는 중… (문단 ${P.length}개)`);
+  const plan=parseJSON(await callClaude(`${projectContext()}\n논문 전체 장 구성: ${others}\n\n${ci+1}장 「${c.title.replace(NUM_PREFIX,"")}」을 저자 의견대로 다시 구성하려 합니다.\n저자의 장 전체 수정 의견(가장 중요, 반드시 그대로 따를 것): ${rvNoteOf(c.ch_id)}\n${secNotes?`이 장의 절별 저자 의견:\n${secNotes}\n`:""}${rvGlobal()?`전체 수정·보완 관점: ${rvGlobal()}\n`:""}\n현재 원고의 문단 목록(문단 번호: 앞부분 요약):\n${listing}\n\n할 일: 저자 의견의 새 목차를 그대로 만들고, 각 문단을 내용이 맞는 새 절·소절에 배치하세요.\n- 저자 목차의 절(예: 1.1)은 sections, 그 아래 '1.2.1'처럼 세 자리 번호이거나 '-'로 적힌 항목은 subs 입니다. title에는 번호 없이 저자가 쓴 제목 문구 그대로 쓰세요.\n- 모든 문단 번호는 정확히 한 곳에만 넣으세요: 절·소절의 paras, 다른 장으로 옮길 move, 저자 의견상 빼야 할 drop 중 하나. 옮길 곳이 마땅치 않으면 가장 가까운 절에 넣으세요.\n- 절 안에서는 읽기 자연스러운 순서로 문단 번호를 나열하세요.\n- 배치된 문단이 없거나 앞 절과 이어지는 연결이 필요한 절·소절에는 lead에 원고 내용만으로 1~3문장의 도입문을 쓰세요(지어내지 말 것). 필요 없으면 빈 문자열.\n반드시 JSON만 출력: {"sections":[{"title":"","lead":"","paras":["P1"],"subs":[{"title":"","lead":"","paras":["P2"]}]}],"move":[{"to":6,"paras":["P9"]}],"drop":["P10"]}`,6000));
+  const secs=(plan&&plan.sections||[]).filter(x=>x&&String(x.title||"").trim()||((x.paras||[]).length));if(!secs.length)throw new Error("AI가 새 목차 배치를 돌려주지 않았습니다. 다시 시도하세요.");
+  /* 빠진 문단은 바로 앞 문단이 간 곳 뒤에 넣어 내용 손실 방지 */
+  const used=new Set();const where={};const reg=(arr,slot)=>{arr.paras=(arr.paras||[]).filter(id=>byId[id]&&!used.has(id));arr.paras.forEach(id=>{used.add(id);where[id]=arr;});};
+  secs.forEach(s=>{reg(s);(s.subs||[]).forEach(t=>reg(t));});const moves=(plan.move||[]).map(m=>({to:+m.to,paras:(m.paras||[]).filter(id=>byId[id]&&!used.has(id)&&used.add(id))}));(plan.drop||[]).forEach(id=>{if(byId[id])used.add(id);});
+  let lost=0;P.forEach((x,i)=>{if(used.has(x.id))return;lost++;let j=i-1;while(j>=0&&!where[P[j].id])j--;const tgt=j>=0?where[P[j].id]:secs[0];const k=j>=0?tgt.paras.indexOf(P[j].id)+1:0;tgt.paras.splice(k,0,x.id);where[x.id]=tgt;used.add(x.id);});
+  const txtOf=ids=>ids.map(id=>byId[id].text).join("\n\n");
+  let out=[];
+  if(mode==="write"){const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const totalSrc=P.reduce((a,x)=>a+x.text.length,0)||1;const totalT=want?(+want[1])*1700:totalSrc;
+    for(const [k,s] of secs.entries()){const parts=[s,...(s.subs||[])];const srcLen=parts.reduce((a,x)=>a+txtOf(x.paras).length,0);const tg=Math.max(600,Math.round(totalT*srcLen/totalSrc));
+      const body=`[절] ${s.title}\n${s.lead?`(도입 방향: ${s.lead})\n`:""}${txtOf(s.paras)}\n\n${(s.subs||[]).map(t=>`[소절] ${t.title}\n${t.lead?`(도입 방향: ${t.lead})\n`:""}${txtOf(t.paras)}`).join("\n\n")}`;
+      onText&&onText("",`${k+1}/${secs.length} 「${s.title}」 쓰는 중…`);
+      const t=stripTxt(await rvStream(`${projectContext()}\n${ci+1}장 「${c.title.replace(NUM_PREFIX,"")}」의 한 절을 저자 의견대로 다시 씁니다.\n저자의 장 전체 수정 의견: ${rvNoteOf(c.ch_id)}\n${rvGlobal()?`전체 수정·보완 관점: ${rvGlobal()}\n`:""}\n이 절에 배치된 원고(이 내용만 근거로 쓸 것):\n<<<\n${body}\n>>>\n\n규칙: 첫 줄에 '### ${s.title}'를 쓰고, 소절이 있으면 각 소절을 '#### 소절 제목' 줄로 시작하세요(번호 없이, 위 제목 그대로). 배치된 원고의 내용을 빠짐없이 자연스럽게 이어 쓰되 저자 의견에 맞게 다듬으세요. [@문헌id] 인용 표시와 [^각주]는 그대로 유지하세요(분량을 줄이며 빠지는 내용의 각주는 함께 빠져도 됨). 문헌에 없는 내용을 지어내지 마세요. 분량은 공백 포함 약 ${tg}자. 마크다운(굵게·목록) 없이 문단은 빈 줄로 나누고, 설명 없이 결과만 출력하세요.`,Math.min(16000,Math.round(tg*1.4)+2000),x=>onText&&onText(x,`${k+1}/${secs.length} 「${s.title}」 쓰는 중…`)));
+      if(G.lastStop==="max_tokens")throw new Error(`「${s.title}」 응답이 잘렸습니다. 다시 시도하세요.`);let tt=t.trim();if(!/^###\s/.test(tt))tt=`### ${s.title}\n\n${tt}`;out.push(tt);}}
+  else{secs.forEach(s=>{const b=[`### ${s.title}`];if(s.lead)b.push(s.lead.trim());if(s.paras.length)b.push(txtOf(s.paras));(s.subs||[]).forEach(t=>{b.push(`#### ${t.title}`);if(t.lead)b.push(t.lead.trim());if(t.paras.length)b.push(txtOf(t.paras));if(!t.lead&&!t.paras.length)b.push("[작성 필요: 이 소절의 내용]");});if(!s.lead&&!s.paras.length&&!(s.subs||[]).length)b.push("[작성 필요: 이 절의 내용]");out.push(b.join("\n\n"));});}
+  const body=out.join("\n\n");const p=secSplit(body);const txt=p.secs.length?secJoin(ci,p):body;
   saveVersion(c.ch_id,"장 다시 구성 전");w.text=txt;w.updated=now();try{syncCitations(w);reviewChapter(c.ch_id);}catch(e){}saveVersion(c.ch_id,"수정·보완(장 다시 구성)");
-  const moved=[];for(let i=1;i<parts.length;i+=2){const k=+parts[i]-1,t=String(parts[i+1]||"").trim();const tc=D.chapters[k];if(!tc||tc===c||!t)continue;const tw=S.writing[tc.ch_id]=S.writing[tc.ch_id]||{text:"",versions:[],citations:[],flags:[]};
-    saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣기 전`);tw.text=(String(tw.text||"").trim()+"\n\n"+t).trim();tw.updated=now();try{syncCitations(tw);}catch(e){}saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣음`);moved.push(k+1);}
-  /* 옛 절 의견은 새 구성에 녹였으므로 정리하고, 새 절은 확인·반영된 것으로 표시 */
+  const moved=[];moves.forEach(m=>{const tc=D.chapters[m.to-1];if(!tc||tc===c||!m.paras.length)return;const tw=S.writing[tc.ch_id]=S.writing[tc.ch_id]||{text:"",versions:[],citations:[],flags:[]};
+    saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣기 전`);tw.text=(String(tw.text||"").trim()+"\n\n"+txtOf(m.paras)).trim();tw.updated=now();try{syncCitations(tw);}catch(e){}saveVersion(tc.ch_id,`${ci+1}장에서 옮긴 내용 넣음`);moved.push(m.to);});
   Object.keys(RN()).forEach(k=>{if(k.startsWith(c.ch_id+"#"))delete RN()[k];});Object.keys(RV2S()).forEach(k=>{if(k.startsWith(c.ch_id+"#"))delete RV2S()[k];});
   RV2A()["ch:"+c.ch_id]=hashT(rvChSig(c));units().filter(x=>x.ch===c&&!x.head).forEach(x=>{RV2S()[x.key]=now();const g=rvSig(x);if(g)RV2A()[x.key]=hashT(g);});
-  return {changed:src.replace(/\s/g,"")!==txt.replace(/\s/g,""),moved,secs:p.secs.length};}
+  const empty=(txt.match(/\[작성 필요/g)||[]).length;
+  return {changed:src.replace(/\s/g,"")!==txt.replace(/\s/g,""),moved,secs:p.secs.length,empty,lost};}
+let RVMODE="place";const P_LIM=1e9;
 async function rvReflect(){if(RV2BUSY)return;const W=rvWork(),sv=RV2S();const J=rvChJobs(),TA=rvPending(true);let total=J.length+TA.length;
   if(!total){const ok=await rvAsk("반영할 수정 의견이 없습니다","저장된 수정 의견이 없거나 모두 반영했습니다.<br>지금 원고 그대로 <b>논문 확인</b>으로 넘어갈까요?");if(!ok)return;rvModalClose();WST="final";go("write");return;}
   if(!G.apiKey){rvModal(`<h3>Claude API 키가 필요합니다</h3><p>AI가 수정하려면 연결 설정에서 Claude API 키를 넣어야 합니다. 키 없이 고치려면 '직접 고치기'를 쓰세요.</p><div class="rvm-btns"><button class="btn" id="rvm_x">닫기</button></div>`).querySelector("#rvm_x").onclick=rvModalClose;return;}
   const pr=PRICE[G.model]||PRICE["claude-sonnet-5-5"];const usd=(i,o)=>(i*pr[0]+o*pr[1])/1e6;
-  const chCost=c=>{const t=String((S.writing[c.ch_id]||{}).text||"").length;const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const o=want?(+want[1])*1700:t;return usd((t+4000)/1.2,o/1.2);};
-  const secCost=x=>{const t=String(x.text||"").length;return usd((t+6000)/1.2,t/1.2);};
-  const sc=TA.reduce((a,x)=>a+secCost(x),0);
+  const chCostP=c=>{const t=String((S.writing[c.ch_id]||{}).text||"").length;return usd(Math.min(t,P_LIM)*0.45+4000,2500);};const chCostW=c=>{const t=String((S.writing[c.ch_id]||{}).text||"").length;const want=/(\d+)\s*(쪽|장|페이지|매)/.exec(rvNoteOf(c.ch_id));const o=want?(+want[1])*1700:t;return chCostP(c)+usd(t*1.1+3000*8,o*1.3);};const chCost=c=>RVMODE==="write"?chCostW(c):chCostP(c);
+  const secCost=x=>{const t=String(x.text||"").length;return usd(t*1.1+6000,t*1.3);};
+  window.__rvCost=chCost;const sc=TA.reduce((a,x)=>a+secCost(x),0);
   const rows=J.map(c=>{const ci=S.design.chapters.indexOf(c)+1;return `<label class="rvm-item"><input type="checkbox" data-rvj="${esc(c.ch_id)}" data-cost="${chCost(c).toFixed(3)}" checked><span><b>${ci}장 다시 구성</b> <span class="hint">장 전체 의견: ${esc(rvNoteOf(c.ch_id).slice(0,40))}${rvNoteOf(c.ch_id).length>40?"…":""}</span></span><em>약 $${chCost(c).toFixed(2)}</em></label>`;}).join("")
     +(TA.length?`<label class="rvm-item"><input type="checkbox" data-rvj="__sec" data-cost="${sc.toFixed(3)}" checked><span><b>절 단위 수정 ${TA.length}개 절</b> <span class="hint">절 의견 ${TA.filter(x=>rvNoteOf(x.key)).length}${rvGlobal()?` · 전체 관점 ${TA.filter(x=>!rvNoteOf(x.key)).length}`:""}</span></span><em>약 $${sc.toFixed(2)}</em></label>`:"");
-  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`반영할 것만 체크하세요. <span class="hint">이미 반영한 곳은 의견이 바뀌지 않으면 목록에 나오지 않습니다.</span>`,`<div class="rvm-list">${rows}</div><p class="rvm-sum">예상 비용 합계 <b id="rvm_tot"></b> <span class="hint">(${esc(G.model||"")} 기준 대략치 · 실제는 원고 길이에 따라 달라집니다)</span></p>`);
+  const ok=await rvAsk("현재까지 저장된 내용을 기반으로 적용하시겠습니까?",`반영할 것만 체크하세요. <span class="hint">이미 반영한 곳은 의견이 바뀌지 않으면 목록에 나오지 않습니다.</span>`,`${J.length?`<div class="rvm-mode"><b>장 다시 구성 방식</b><label><input type="radio" name="rvmode" value="place" ${RVMODE!=="write"?"checked":""}> 원래 문장 그대로 새 목차에 재배치 <span class="hint">빠르고 저렴 · 장마다 약 $${J.reduce((a,c)=>a+chCostP(c),0)/J.length>=0?(J.reduce((a,c)=>a+chCostP(c),0)/J.length).toFixed(2):"0"}</span></label><label><input type="radio" name="rvmode" value="write" ${RVMODE==="write"?"checked":""}> 새 목차에 맞게 AI가 절마다 다듬어 다시 쓰기 <span class="hint">분량 줄이기·합치기에 적합 · 장마다 약 $${(J.reduce((a,c)=>a+chCostW(c),0)/J.length).toFixed(2)}</span></label></div>`:""}<div class="rvm-list">${rows}</div><p class="rvm-sum">예상 비용 합계 <b id="rvm_tot"></b> <span class="hint">(${esc(G.model||"")} 기준 대략치 · 실제는 원고 길이에 따라 달라집니다)</span></p>`);
+  const mr=document.querySelector("#rvmodal input[name=rvmode]:checked");if(mr)RVMODE=mr.value;
   if(!ok)return;const pick=new Set([...document.querySelectorAll("#rvmodal [data-rvj]")].filter(b=>b.checked).map(b=>b.dataset.rvj));
   const J2=J.filter(c=>pick.has(c.ch_id)),T2=pick.has("__sec")?TA.slice():[];if(!J2.length&&!T2.length){rvModalClose();toast("고른 항목이 없어 반영하지 않았습니다.");return;}
   J.length=0;J.push(...J2);TA.length=0;TA.push(...T2);
   total=J.length+TA.length;RV2BUSY=true;let n=0,chg=0,step=0;const fail=[],notes=[];let lastErr="";
   const prog=(lab)=>{step++;rvModal(`<div class="rvm-spin" aria-hidden="true"></div><h3>AI가 수정·반영하는 중입니다…</h3><p><b>${step}/${total}</b> · 「${esc(lab)}」</p><div class="rvm-bar"><i style="width:${Math.round((step-1)/total*100)}%"></i></div>${/장 다시 구성/.test(lab)?'<p class="rvm-live">요청 보내는 중…</p>':""}<p class="hint">${/장 다시 구성/.test(lab)?"장 전체를 다시 쓰고 있어 몇 분 걸릴 수 있습니다. ":""}창을 닫거나 다른 화면으로 옮기지 마세요.</p>`);};
   for(const c of J){const ci=S.design.chapters.indexOf(c)+1;prog(`${ci}장 다시 구성`);
-    try{const r=await rvChapterRewrite(c,t=>{const e=document.querySelector("#rvmodal .rvm-live");if(e)e.textContent=`쓰는 중… ${t.replace(/\s/g,"").length.toLocaleString()}자`;});n++;if(r.changed)chg++;notes.push(`${ci}장: ${r.secs?`절 ${r.secs}개로 구성`:"절 없이 한 덩어리로 구성"}${r.moved.length?` · ${r.moved.join(", ")}장으로 일부 내용 옮김`:""}`);await flush();}
+    try{const r=await rvChapterRewrite(c,(t,lab)=>{const e=document.querySelector("#rvmodal .rvm-live");if(e)e.textContent=(lab||"쓰는 중…")+(t?` ${t.replace(/\s/g,"").length.toLocaleString()}자`:"");},RVMODE);n++;if(r.changed)chg++;notes.push(`${ci}장: ${r.secs?`절 ${r.secs}개로 구성`:"절 없이 한 덩어리로 구성"}${r.moved.length?` · ${r.moved.join(", ")}장으로 일부 내용 옮김`:""}${r.empty?` · 내용을 채워야 할 곳 ${r.empty}곳([작성 필요] 표시)`:""}`);await flush();}
     catch(e){fail.push(`${ci}장`);lastErr=e.message;logSync("write","수정·보완","error",`${ci}장 다시 구성: ${e.message}`);}}
   for(const x of TA){prog(x.label);
     try{const u=unitOf(x.key);if(!u)continue;const before=u.text;const t=await makeProposal(u,{presets:new Set(),common:rvGlobal()?`전체 수정·보완 관점(모든 절에 반영): ${rvGlobal()}`:"",extra:"",useAI:false});setUnitText(unitOf(x.key),t);if(String(t).replace(/\s/g,"")!==String(before).replace(/\s/g,""))chg++;delete RP()[x.key];RV2A()[x.key]=hashT(rvSig(x));n++;await flush();}
