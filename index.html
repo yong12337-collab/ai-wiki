@@ -2063,6 +2063,11 @@ td.tytd{white-space:nowrap}
 /* p144 */
 .aiftable .tplpg{margin:2px 0}.aiftable .tplpg summary{cursor:pointer;font-weight:600}
 .aiftable .tplpg ol{margin:6px 0 8px 18px;padding:0;font-size:13px;line-height:1.7}.aiftable .tplpg .tag{font-size:11px;margin-right:4px}
+/* p146: 진행 단계 6칸 = 3×2 */
+.lsteps{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:1100px){.lsteps{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:640px){.lsteps{grid-template-columns:1fr!important}}
+.lstep .lttl small{display:block!important;margin-top:3px;font-size:12.5px;font-weight:600;color:#8A7F6A;letter-spacing:-.01em}
 </style></head>
 <body>
 <div class="app">
@@ -9960,6 +9965,18 @@ function tidyOpts(){const f=S.format||{},b=+f.size||10;return {font:(FONTS[f.fon
 {const _h=buildHwpx;buildHwpx=async function(m){const b=await _h.apply(this,arguments);
   /* 학교·학회 '빈 양식 틀'을 그대로 쓰는 경우엔 그 틀의 스타일을 존중하고 각주 크기만 맞춤 */
   const f=S.format||{};if(f.hwpx&&!f.hwpxGuide)return b;try{return await hwpxTidyBlob(b,tidyOpts());}catch(e){console.warn("hwpxTidy",e);return b;}};}
+
+/* ===== p146: 대문 '진행 단계'를 왼쪽 메뉴 6개와 같게 — 대시보드 › 연구 설계 › 자료 수집 › 자료 분석 › 챕터별 집필 › 통합 집필 (안의 세부 기능은 설명에) ===== */
+{const I=LSTEP_IC.slice();const GRID='<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>';
+  LSTEP_IC.splice(0,LSTEP_IC.length,GRID,I[4],I[1],I[2],I[5],I[7]);}
+H2_STEPS.splice(0,H2_STEPS.length,
+  ["대시보드","프로젝트·연결·진행 현황","논문 한 편마다 프로젝트를 만들고, Claude API·KCI·구글 드라이브 연결과 진행 현황을 한눈에 봅니다."],
+  ["연구 설계","제목·질문·목차·장별 관점","연구 제목·목적·연구 질문·목차와 장별 관점·분량을 정하고, Word·PDF로 내보낼 수 있습니다."],
+  ["자료 수집","자료 모으기 · 서가 관리","KCI·학술 검색과 PDF·목록 가져오기로 선행연구를 모으고, 서가에서 서지를 바로잡고 ★ 핵심 자료를 고릅니다."],
+  ["자료 분석","원문 읽기 · 검토 메모 · AI 분류 · 대시보드","원문을 읽고 검토 메모를 남기면, AI가 원문 전체를 분석·분류해 분석 대시보드의 결과표로 보여 줍니다."],
+  ["챕터별 집필","준비 · 초록 · 전체 집필 · 수정·보완 · 논문 확인","원문 분석과 나의 관점을 반영해 장별 초고를 쓰고, 절·장·전체 수정 의견을 AI가 한꺼번에 반영합니다."],
+  ["통합 집필","편집 · 참고문헌 · 양식 · 출력","학교·학회 양식 파일로 표지와 서식을 맞추고, 참고문헌을 점검해 한글·워드·PDF로 내려받습니다."]);
+H2_GO.splice(0,H2_GO.length,"dash","setup","collect","reading","write","manuscript");
 
 /* ---------- 시작 ---------- */
 (async()=>{
